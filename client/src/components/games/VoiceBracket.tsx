@@ -10,7 +10,7 @@ export const VoiceBracket: React.FC<{ state: any }> = ({ state }) => {
         <h4>{round.length === 1 ? '결승' : `${round.length * 2}강`}</h4>
         {round.map((m: any) => <div key={m.id} style={{ padding: 12, marginTop: 8, background: 'rgba(255,255,255,.05)', borderRadius: 10, border: state.currentRound === r && state.currentMatch === round.indexOf(m) && ['battle','voting'].includes(state.phase) ? '2px solid #818cf8' : '1px solid var(--border-glass)' }}>
           {[m.playerAId, m.playerBId].map((id, i) => <div key={i} style={{ padding: 4, color: id && m.winnerId === id ? '#6ee7b7' : id && (m.loserId === id || state.departed?.includes(id)) ? '#94a3b8' : 'inherit' }}>
-            {name(id)} {id && m.winnerId === id ? (r === state.bracket.length - 1 ? '🏆 우승' : '✓ 진출') : id && m.loserId === id ? '탈락' : ''}
+            {id ? name(id) : r === 0 ? '상대 없음' : `이전 라운드 ${round.indexOf(m) * 2 + i + 1}경기 승자`} {id && m.winnerId === id ? (r === state.bracket.length - 1 ? '🏆 우승' : '✓ 진출') : id && m.loserId === id ? '탈락' : ''}
           </div>)}
           {m.status === 'bye' && <small>부전승</small>}{m.status === 'walkover' && <small>상대 퇴장 / 기권</small>}
         </div>)}

@@ -321,7 +321,7 @@ export class RoomManager {
     const room = this.rooms.get(session.roomCode);
     if (!room) return { success: false, error: '방을 찾을 수 없습니다.' };
 
-    if (room.status === 'playing' || session.playerId !== room.hostId) return { success: false, error: '게임 종료 후 방장이 대기실로 돌아갈 수 있습니다.' };
+    if (session.playerId !== room.hostId) return { success: false, error: '방장만 함께 대기실로 돌아갈 수 있습니다.' };
     room.status = 'waiting';
     room.gameState = null;
 

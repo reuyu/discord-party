@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { VoiceBracket } from './VoiceBracket';
+import { getLocalizedGame } from '../../../../shared/gamesData';
 import { Room } from '../../../../shared/types';
 import { socket } from '../../socket';
 import { sounds } from '../../utils/audio';
@@ -12,7 +13,7 @@ interface Props {
 }
 
 export const VoiceBattleView: React.FC<Props> = ({ room, myPlayerId }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const state = room.gameState;
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -136,9 +137,9 @@ export const VoiceBattleView: React.FC<Props> = ({ room, myPlayerId }) => {
       <div className="glass-panel" style={{ padding: '16px 24px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
           <span className="badge-pill" style={{ background: '#6366F1', color: '#FFF' }}>
-            {t('inGameMatch', { current: state.roundIndex + 1, total: state.totalRounds })}
+            {t('inGameMatch', { current: state.phase === 'result' ? state.roundIndex : state.roundIndex + 1, total: state.totalRounds })}
           </span>
-          <h3 style={{ marginTop: '6px', fontSize: '1.2rem', fontWeight: 800 }}>🎙️ {t('voiceBattle') || 'Voice Battle'}</h3>
+          <h3 style={{ marginTop: '6px', fontSize: '1.2rem', fontWeight: 800 }}>{getLocalizedGame(room.gameInfo, language).title}</h3>
         </div>
 
         <div style={{ color: '#FBBF24', fontWeight: 800 }}>
