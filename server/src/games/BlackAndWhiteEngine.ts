@@ -91,7 +91,8 @@ export class BlackAndWhiteEngine extends BaseEngine {
 
       // 5승 먼저 달성 시 즉시 게임 종료
       if (state.scores[state.player1Id] >= 5 || state.scores[state.player2Id] >= 5 || state.roundNumber >= state.maxRounds) {
-        this.endGame(room, { scores: state.scores }, io);
+        const a = state.scores[state.player1Id], b = state.scores[state.player2Id];
+        this.endGame(room, { scores: state.scores, winnerId: a === b ? null : a > b ? state.player1Id : state.player2Id }, io);
         return;
       }
 

@@ -39,7 +39,7 @@ export const LiarGameView: React.FC<Props> = ({ room, myPlayerId }) => {
     if (state.phase !== 'voting' || myVote) return;
     sounds.playClick();
     socket.emit('game:action', {
-      type: 'vote_player',
+      type: 'submit_vote',
       payload: { targetPlayerId }
     });
   };
@@ -209,7 +209,7 @@ export const LiarGameView: React.FC<Props> = ({ room, myPlayerId }) => {
       )}
 
       {/* 3. 라이어 역전 정답 시도 페이즈 */}
-      {state.phase === 'liarGuess' && (
+      {(state.phase === 'liarGuess' || (isLiar && ['discussing', 'voting'].includes(state.phase))) && (
         <div className="glass-panel" style={{ padding: '36px 20px', marginBottom: '20px', textAlign: 'center', background: 'rgba(239,68,68,0.15)', borderColor: '#EF4444' }}>
           <h2 style={{ fontSize: '1.4rem', fontWeight: 900, color: '#F87171', marginBottom: '8px' }}>
             🚨 {state.liarId ? room.players.find(p => p.id === state.liarId)?.name : 'Liar'}

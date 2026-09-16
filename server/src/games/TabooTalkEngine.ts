@@ -23,6 +23,7 @@ export class TabooTalkEngine extends BaseEngine {
       round: 1,
       tabooAssignments,
       userTaboos,
+      roundStartTaboos: JSON.parse(JSON.stringify(userTaboos)),
       topics,
       topicIndex: 0,
       currentTopic: topics[0],
@@ -44,7 +45,7 @@ export class TabooTalkEngine extends BaseEngine {
     if (action.type === 'submit_custom_taboo' && state.phase === 'setting') {
       const word = (action.payload.word || '').trim();
       const targetId = action.payload.targetPlayerId;
-      if (!word || !targetId) return;
+      if (!word || !targetId || !state.alivePlayers.includes(playerId) || state.tabooAssignments[targetId] !== playerId || state.currentRoundSubmissions[playerId]) return;
 
       if (!state.userTaboos[targetId]) {
         state.userTaboos[targetId] = [];
@@ -68,7 +69,7 @@ export class TabooTalkEngine extends BaseEngine {
     if (action.type === 'report_taboo' && state.phase === 'talking') {
       const victimId = action.payload.victimPlayerId;
       const reportedWord = (action.payload.word || '').trim();
-      if (!victimId || victimId === playerId) return;
+      if (!victimId || victimId === playerId || !state.alivePlayers.includes(victimId)) return;
 
       const victimTaboos = state.userTaboos[victimId] || [];
       const matched = victimTaboos.find((t: string) => t.toLowerCase() === reportedWord.toLowerCase());
@@ -111,6 +112,7 @@ export class TabooTalkEngine extends BaseEngine {
         state.currentTopic = state.topics[state.topicIndex];
       }
       state.phase = 'setting';
+      state.roundStartTaboos = JSON.parse(JSON.stringify(state.userTaboos));
       state.currentRoundSubmissions = {};
       state.startedAt = Date.now();
       this.broadcastState(room, io);
@@ -128,7 +130,7 @@ export class TabooTalkEngine extends BaseEngine {
     }
 
     // 4. 게임 수동 종료
-    if (action.type === 'finish_game') {
+    if (action.type === 'finish_game' && playerId === room.hostId) {
       state.phase = 'gameEnd';
       const winnerId = state.alivePlayers[0] || room.players[0].id;
       this.endGame(room, { winnerId, caughtHistory: state.caughtHistory }, io);

@@ -66,14 +66,14 @@ export class BombPartyEngine extends BaseEngine {
 
     // 2. 억지 단어 이의제기 (생존자 & 탈락자 모두 신고 가능!)
     if (action.type === 'challenge_word') {
-      if (!state.lastWordSubmitterId || state.lastWordSubmitterId === playerId) return;
+      if (!state.lastWordSubmitterId || state.lastWordSubmitterId === playerId || !state.alivePlayers.includes(state.lastWordSubmitterId)) return;
       if (state.challengeVotes.includes(playerId)) return;
 
       state.challengeVotes.push(playerId);
       const voterCount = Math.max(1, room.players.length - 1);
 
       // 과반수 이상 의심 시 -> 제출자 폭탄 강제 반환 및 즉시 탈락!
-      if (state.challengeVotes.length >= Math.ceil(voterCount / 2)) {
+      if (state.challengeVotes.length > voterCount / 2) {
         const punishedId = state.lastWordSubmitterId;
         state.lives[punishedId] = 0;
         state.challengeVotes = [];
@@ -113,6 +113,9 @@ export class BombPartyEngine extends BaseEngine {
 
   private eliminatePlayer(room: Room, playerId: string, io: Server): void {
     const state = room.gameState;
+    const oldHolder = state.currentHolderId;
+    const oldIndex = state.alivePlayers.indexOf(playerId);
+    state.lives[playerId] = 0;
     if (!state.eliminatedPlayers.includes(playerId)) {
       state.eliminatedPlayers.push(playerId);
     }
@@ -123,9 +126,15 @@ export class BombPartyEngine extends BaseEngine {
       return;
     }
 
+    if (oldHolder !== playerId) {
+      state.currentHolderIndex = state.alivePlayers.indexOf(oldHolder);
+      this.broadcastState(room, io);
+      return;
+    }
+
     // 다음 생존자에게 폭탄 전달
     state.totalTurnsCount = (state.totalTurnsCount || 0) + 1;
-    state.currentHolderIndex = state.currentHolderIndex % state.alivePlayers.length;
+    state.currentHolderIndex = Math.max(0, oldIndex) % state.alivePlayers.length;
     state.currentHolderId = state.alivePlayers[state.currentHolderIndex];
     state.currentSyllable = this.getRandomSyllable();
     state.bombDurationSec = Math.max(0.5, +(10.0 - state.totalTurnsCount * 0.5).toFixed(1));

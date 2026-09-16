@@ -4,13 +4,8 @@ import { Room } from '../../../shared/types';
 import { Server } from 'socket.io';
 
 export class ClickerClashEngine extends BaseEngine {
-  private battleTimeouts: Map<string, NodeJS.Timeout> = new Map();
 
   onStart(room: Room): any {
-    if (this.battleTimeouts.has(room.code)) {
-      clearTimeout(this.battleTimeouts.get(room.code)!);
-      this.battleTimeouts.delete(room.code);
-    }
 
     const clicks: Record<string, number> = {};
     room.players.forEach(p => { clicks[p.id] = 0; });
@@ -39,16 +34,6 @@ export class ClickerClashEngine extends BaseEngine {
       state.phase = 'battle';
       state.startedAt = Date.now();
 
-      // 서버 자체 10.5초 자동 만료 안전 타이머
-      if (this.battleTimeouts.has(room.code)) {
-        clearTimeout(this.battleTimeouts.get(room.code)!);
-      }
-      const timeout = setTimeout(() => {
-        if (room.gameState?.phase === 'battle') {
-          this.finishBattle(room, io);
-        }
-      }, (state.timeLimitSec + 0.5) * 1000);
-      this.battleTimeouts.set(room.code, timeout);
 
       this.broadcastState(room, io);
       return;
@@ -71,10 +56,6 @@ export class ClickerClashEngine extends BaseEngine {
     const state = room.gameState;
     if (!state || state.phase === 'gameEnd') return;
 
-    if (this.battleTimeouts.has(room.code)) {
-      clearTimeout(this.battleTimeouts.get(room.code)!);
-      this.battleTimeouts.delete(room.code);
-    }
 
     let maxClicks = -1;
     let winnerId = room.players[0]?.id;
@@ -92,6 +73,7 @@ export class ClickerClashEngine extends BaseEngine {
   }
 
   onPlayerLeave(room: Room, playerId: string, io: Server): void {
+    delete room.gameState?.clicks?.[playerId];
     this.broadcastState(room, io);
   }
 }

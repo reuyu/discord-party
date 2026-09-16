@@ -41,7 +41,7 @@ export const TriviaQuizView: React.FC<Props> = ({ room, myPlayerId }) => {
   const isRevealed = state.phase === 'answer_reveal';
   const submittedCount = (state.submittedPlayerIds || []).length;
 
-  // 5초 동안 보기를 클릭 (선택 즉시 정답 공개 X, 선택 상태만 유지)
+  // 10초 동안 보기를 클릭 (선택 즉시 정답 공개 X, 선택 상태만 유지)
   const handleSelectChoice = (index: number) => {
     if (state.phase !== 'question') return;
     setSelectedChoice(index);
@@ -85,7 +85,7 @@ export const TriviaQuizView: React.FC<Props> = ({ room, myPlayerId }) => {
           {state.phase === 'question' && (
             <CountdownTimer
               startedAt={state.startedAt}
-              durationSec={state.timerSec || 5}
+              durationSec={state.timerSec || 10}
               onTimeout={handleTimeout}
             />
           )}
@@ -98,7 +98,7 @@ export const TriviaQuizView: React.FC<Props> = ({ room, myPlayerId }) => {
           {state.phase === 'question' ? (
             <>
               <Users size={16} />
-              <span>{language === 'ko' ? `⏱️ 5초 제한시간! 모두가 선택하면 정답과 각자의 선택이 공개됩니다 (${submittedCount} / ${room.players.length}명 선택 완료)` : `⏱️ 5s Limit! Choices revealed once everyone chooses (${submittedCount} / ${room.players.length} ready)`}</span>
+              <span>{language === 'ko' ? `⏱️ 10초 제한시간! 모두가 선택하면 정답과 각자의 선택이 공개됩니다 (${submittedCount} / ${room.players.length}명 선택 완료)` : `⏱️ 10s Limit! Choices revealed once everyone chooses (${submittedCount} / ${room.players.length} ready)`}</span>
             </>
           ) : (
             <>

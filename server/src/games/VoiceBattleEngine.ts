@@ -1,4 +1,3 @@
-// server/src/games/VoiceBattleEngine.ts
 import { BaseEngine, GameAction } from './BaseEngine';
 import { Room } from '../../../shared/types';
 import { Server } from 'socket.io';
@@ -6,134 +5,102 @@ import { REAL_DEFAULT_PACKS } from '../../../shared/defaultPacks';
 
 export class VoiceBattleEngine extends BaseEngine {
   onStart(room: Room, customPackData?: any): any {
-    const defaultData = REAL_DEFAULT_PACKS['voice-battle']?.[0]?.data || [
-      { character: '타짜 곽철용', line: '묻고 더블로 가!', hint: '중후하고 카리스마 넘치는 보이스' },
-      { character: '롤 야스오', line: '죽음은 바람과 같지, 늘 내 곁에 있으니.', hint: '고독한 검객' },
-      { character: '보노보노', line: '포로리야~ 나 때릴 거야?', hint: '혀 짧고 귀여운 목소리' },
-      { character: '아이언맨', line: 'I am Iron Man (핑거 스냅).', hint: '비장하고 낮게 깔린 톤' },
-      { character: '스펀지밥', line: '월요일 좋아~ 최고로 좋아~', hint: '하이톤의 긍정적인 웃음소리' }
-    ];
-    const rawMissions = customPackData?.length ? customPackData : defaultData;
-    // 중복 방지를 위한 셔플 덱
-    const shuffledMissions = [...rawMissions].sort(() => Math.random() - 0.5);
-
-    // 4인 이상 공평 라운드로빈 매치 페어 생성
-    const pairs: [string, string][] = [];
-    const n = room.players.length;
-    for (let i = 0; i < n; i++) {
-      for (let j = i + 1; j < n; j++) {
-        pairs.push([room.players[i].id, room.players[j].id]);
-      }
+    const missions = [...(customPackData?.length ? customPackData : REAL_DEFAULT_PACKS['voice-battle'][0].data)].sort(() => Math.random() - 0.5);
+    const ids = room.players.map(p => p.id);
+    for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+    const size = 2 ** Math.ceil(Math.log2(ids.length));
+    const bracket: any[][] = [];
+    for (let count = size / 2, round = 0; count >= 1; count /= 2, round++) {
+      bracket.push(Array.from({ length: count }, (_, i) => ({ id: `${round}-${i}`, playerAId: round === 0 ? ids[i] || null : null, playerBId: round === 0 ? ids[i + size / 2] || null : null, winnerId: null, loserId: null, status: 'pending' })));
     }
-    const matchPairs = pairs.length > 0 ? pairs.sort(() => Math.random() - 0.5) : [[room.players[0].id, (room.players[1] || room.players[0]).id]];
-
-    const firstPair = matchPairs[0];
-    const playerA = room.players.find(p => p.id === firstPair[0]) || room.players[0];
-    const playerB = room.players.find(p => p.id === firstPair[1]) || room.players[1] || room.players[0];
-    const currentMission = shuffledMissions[0];
-
-    const scores: Record<string, number> = {};
-    room.players.forEach(p => { scores[p.id] = 0; });
-
-    room.gameState = {
-      phase: 'battle', // battle -> voting -> result -> gameEnd
-      roundIndex: 0,
-      totalRounds: room.settings.rounds || 3,
-      playerAId: playerA.id,
-      playerBId: playerB.id,
-      matchPairs,
-      currentMission,
-      missions: shuffledMissions,
-      usedMissionIndices: [0],
-      currentTurn: 'A' as 'A' | 'B',
-      votes: {} as Record<string, 'A' | 'B'>,
-      scores
-    };
-
+    room.gameState = { phase: 'bracket', bracket, entrants: room.players.map(p => ({ id: p.id, name: p.name, avatar: p.avatar })), departed: [], eliminatedPlayers: [], currentRound: 0, currentMatch: 0, roundIndex: 0, totalRounds: ids.length - 1, missions, missionIndex: 0, currentMission: missions[0], votes: {}, scores: Object.fromEntries(ids.map(id => [id, 0])), currentTurn: 'A', rematchCount: 0 };
+    this.resolveByes(room);
     return room.gameState;
   }
-
-  handleAction(room: Room, playerId: string, action: GameAction, io: Server): void {
-    const state = room.gameState;
-    if (!state) return;
-
-    // 1. 발언 턴 넘기기 (현재 턴인 당사자 본인만 가능!)
-    if (action.type === 'finish_voice' && state.phase === 'battle') {
-      const isMyTurn = (state.currentTurn === 'A' && playerId === state.playerAId) ||
-                       (state.currentTurn === 'B' && playerId === state.playerBId);
-      if (!isMyTurn) return;
-
-      if (state.currentTurn === 'A') {
-        state.currentTurn = 'B';
-      } else {
-        // 둘 다 발언 완료 -> 청중 투표 전환
-        state.phase = 'voting';
-        state.votes = {};
-      }
-      this.broadcastState(room, io);
-      return;
-    }
-
-    // 2. 청중 투표 (대결 당사자 제외)
-    if (action.type === 'vote_voice' && state.phase === 'voting') {
-      if (playerId === state.playerAId || playerId === state.playerBId) return;
-      const choice = action.payload.choice as 'A' | 'B';
-      state.votes[playerId] = choice;
-
-      const voterCount = Math.max(1, room.players.length - 2);
-      if (Object.keys(state.votes).length >= voterCount) {
-        const votesA = Object.values(state.votes).filter(v => v === 'A').length;
-        const votesB = Object.values(state.votes).filter(v => v === 'B').length;
-
-        if (votesA === votesB) {
-          // 동점/무승부 시 새로운 중복되지 않는 미션으로 재승부(Rematch)!
-          state.phase = 'battle';
-          state.currentTurn = 'A';
-          state.votes = {};
-          state.currentMission = this.getUnusedMission(state);
-          state.rematchNotice = '🤝 무승부 발생! 새로운 미션으로 즉시 재승부를 시작합니다!';
-        } else {
-          const winnerId = votesA > votesB ? state.playerAId : state.playerBId;
-          state.scores[winnerId] = (state.scores[winnerId] || 0) + 100;
-          state.phase = 'result';
-          state.winnerId = winnerId;
+  private resolveByes(room: Room) {
+    const s = room.gameState;
+    for (let r = 0; r < s.bracket.length; r++) {
+      for (let i = 0; i < s.bracket[r].length; i++) {
+        const m = s.bracket[r][i];
+        if (m.status !== 'pending') continue;
+        if (r > 0) {
+          const [a, b] = [s.bracket[r-1][i*2], s.bracket[r-1][i*2+1]];
+          if (a.status === 'pending' || b.status === 'pending') continue;
+          m.playerAId = a.winnerId; m.playerBId = b.winnerId;
         }
-      }
-
-      this.broadcastState(room, io);
-      return;
-    }
-
-    // 3. 다음 매치 진행
-    if (action.type === 'next_match' && state.phase === 'result') {
-      if (state.roundIndex + 1 >= state.totalRounds) {
-        state.phase = 'gameEnd';
-        this.endGame(room, { scores: state.scores }, io);
-      } else {
-        state.roundIndex++;
-        // 공평 라운드로빈 큐에서 다음 1:1 대진 선택
-        const matchPairs = state.matchPairs || [];
-        const nextPair = matchPairs[state.roundIndex % matchPairs.length] || [room.players[0].id, room.players[1].id];
-        state.playerAId = nextPair[0];
-        state.playerBId = nextPair[1];
-        state.currentMission = this.getUnusedMission(state);
-        state.phase = 'battle';
-        state.currentTurn = 'A';
-        state.votes = {};
-        state.rematchNotice = null;
-        this.broadcastState(room, io);
+        const a = s.departed.includes(m.playerAId) ? null : m.playerAId;
+        const b = s.departed.includes(m.playerBId) ? null : m.playerBId;
+        if (!a || !b) { m.winnerId = a || b; m.loserId = m.playerAId && m.playerBId ? (a ? m.playerBId : m.playerAId) : null; m.status = r === 0 && (!m.playerAId || !m.playerBId) ? 'bye' : 'walkover'; }
       }
     }
   }
-
-  private getUnusedMission(state: any): any {
-    const missions = state.missions;
-    let nextIdx = (state.usedMissionIndices[state.usedMissionIndices.length - 1] + 1) % missions.length;
-    state.usedMissionIndices.push(nextIdx);
-    return missions[nextIdx];
+  private beginMatch(room: Room, io: Server) {
+    const s = room.gameState;
+    this.resolveByes(room);
+    for (let r = 0; r < s.bracket.length; r++) for (let i = 0; i < s.bracket[r].length; i++) {
+      const m = s.bracket[r][i];
+      if (m.status === 'pending' && m.playerAId && m.playerBId) {
+        s.currentRound = r; s.currentMatch = i;
+        s.playerAId = m.playerAId; s.playerBId = m.playerBId;
+        s.phase = 'battle'; s.currentTurn = 'A'; s.votes = {}; s.rematchCount = 0; s.rematchNotice = '';
+        s.currentMission = s.missions[s.missionIndex++ % s.missions.length];
+        this.broadcastState(room, io); return;
+      }
+    }
+    const winnerId = s.bracket.at(-1)[0].winnerId;
+    this.endGame(room, { winnerId }, io);
   }
-
-  onPlayerLeave(room: Room, playerId: string, io: Server): void {
+  private finishMatch(room: Room, winnerId: string, io: Server) {
+    const s = room.gameState, m = s.bracket[s.currentRound][s.currentMatch];
+    m.winnerId = winnerId; m.loserId = winnerId === m.playerAId ? m.playerBId : m.playerAId; m.status = 'done';
+    if (!s.eliminatedPlayers.includes(m.loserId)) s.eliminatedPlayers.push(m.loserId);
+    s.scores[winnerId] += 100; s.winnerId = winnerId; s.phase = 'result'; s.roundIndex++;
+    this.resolveByes(room);
     this.broadcastState(room, io);
+  }
+  private tally(room: Room, io: Server) {
+    const s = room.gameState;
+    const voters = room.players.filter(p => p.id !== s.playerAId && p.id !== s.playerBId);
+    if (!voters.every(p => s.votes[p.id])) return;
+    const a = voters.filter(p => s.votes[p.id] === 'A').length, b = voters.filter(p => s.votes[p.id] === 'B').length;
+    if (a === b && voters.length && s.rematchCount < 2) {
+      s.rematchCount++; s.phase = 'battle'; s.currentTurn = 'A'; s.votes = {};
+      s.currentMission = s.missions[s.missionIndex++ % s.missions.length];
+      s.rematchNotice = '동점입니다. 새 미션으로 재대결합니다. 3회 연속 동점은 추첨으로 결정합니다.';
+      this.broadcastState(room, io); return;
+    }
+    if (a === b) s.rematchNotice = voters.length ? '3회 연속 동점으로 추첨하여 승자를 결정했습니다.' : '관전자가 없어 추첨으로 승자를 결정했습니다.';
+    this.finishMatch(room, a === b ? Math.random() < 0.5 ? s.playerAId : s.playerBId : a > b ? s.playerAId : s.playerBId, io);
+  }
+  handleAction(room: Room, playerId: string, action: GameAction, io: Server) {
+    const s = room.gameState;
+    if (!s) return;
+    if ((action.type === 'start_tournament' && s.phase === 'bracket' || action.type === 'next_match' && s.phase === 'result') && playerId === room.hostId) { this.beginMatch(room, io); return; }
+    if (action.type === 'finish_voice' && s.phase === 'battle') {
+      if (playerId !== (s.currentTurn === 'A' ? s.playerAId : s.playerBId)) return;
+      if (s.currentTurn === 'A') s.currentTurn = 'B';
+      else { s.phase = 'voting'; s.votes = {}; this.tally(room, io); }
+      this.broadcastState(room, io);
+    }
+    if (action.type === 'vote_voice' && s.phase === 'voting') {
+      if ([s.playerAId, s.playerBId].includes(playerId) || !['A','B'].includes(action.payload?.choice)) return;
+      s.votes[playerId] = action.payload.choice;
+      this.tally(room, io); this.broadcastState(room, io);
+    }
+  }
+  onPlayerLeave(room: Room, playerId: string, io: Server) {
+    const s = room.gameState;
+    if (!s) return;
+    s.departed.push(playerId);
+    if (!s.eliminatedPlayers.includes(playerId)) s.eliminatedPlayers.push(playerId);
+    delete s.votes[playerId];
+    if (['battle','voting'].includes(s.phase) && [s.playerAId,s.playerBId].includes(playerId)) {
+      this.finishMatch(room, s.playerAId === playerId ? s.playerBId : s.playerAId, io);
+      s.bracket[s.currentRound][s.currentMatch].status = 'walkover';
+    }
+    this.resolveByes(room);
+    if (s.phase === 'voting') this.tally(room, io);
+    if (room.players.length <= 1) this.endGame(room, { winnerId: room.players[0]?.id || null }, io);
+    else this.broadcastState(room, io);
   }
 }

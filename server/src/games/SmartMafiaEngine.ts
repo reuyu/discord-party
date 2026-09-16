@@ -52,12 +52,14 @@ export class SmartMafiaEngine extends BaseEngine {
     const isAlive = state.alivePlayers.includes(playerId);
 
     // 1. 밤 액션 처리
-    if (state.phase === 'night' && isAlive) {
+    if (state.phase === 'night' && isAlive && ['mafia_kill', 'doctor_heal', 'police_inspect'].includes(action.type)) {
+      if (!state.alivePlayers.includes(action.payload?.targetId)) return;
       if (action.type === 'mafia_kill' && role === 'mafia') {
         state.nightActions.mafiaTarget = action.payload.targetId;
       } else if (action.type === 'doctor_heal' && role === 'doctor') {
         state.nightActions.doctorTarget = action.payload.targetId;
       } else if (action.type === 'police_inspect' && role === 'police') {
+        if (state.nightActions.policeTarget) return;
         const targetId = action.payload.targetId;
         state.nightActions.policeTarget = targetId;
         const targetPlayer = room.players.find(p => p.id === targetId);
@@ -116,6 +118,7 @@ export class SmartMafiaEngine extends BaseEngine {
 
     // 5. 1차 지목 투표 제출
     if (action.type === 'submit_trial_vote' && state.phase === 'vote_trial' && isAlive) {
+      if (!state.alivePlayers.includes(action.payload.targetId)) return;
       state.trialVotes[playerId] = action.payload.targetId;
 
       if (Object.keys(state.trialVotes).length >= state.alivePlayers.length) {
@@ -145,6 +148,7 @@ export class SmartMafiaEngine extends BaseEngine {
 
     // 6. 단두대 찬반 투표 제출
     if (action.type === 'submit_execution_vote' && state.phase === 'execution_vote' && isAlive) {
+      if (!['execute', 'spare'].includes(action.payload.vote)) return;
       state.executionVotes[playerId] = action.payload.vote; // 'execute' | 'spare'
 
       if (Object.keys(state.executionVotes).length >= state.alivePlayers.length) {

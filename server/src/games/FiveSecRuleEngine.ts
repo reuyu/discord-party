@@ -5,19 +5,7 @@ import { Server } from 'socket.io';
 import { REAL_DEFAULT_PACKS } from '../../../shared/defaultPacks';
 
 export class FiveSecRuleEngine extends BaseEngine {
-  private turnTimeout: NodeJS.Timeout | null = null;
-  private typingTimeout: NodeJS.Timeout | null = null;
-
   onStart(room: Room, customPackData?: any): any {
-    if (this.turnTimeout) {
-      clearTimeout(this.turnTimeout);
-      this.turnTimeout = null;
-    }
-    if (this.typingTimeout) {
-      clearTimeout(this.typingTimeout);
-      this.typingTimeout = null;
-    }
-
     const defaultMissions = REAL_DEFAULT_PACKS['five-sec-rule']?.[0]?.data || [];
     const rawMissions = customPackData?.length ? customPackData : defaultMissions;
     const missions = [...rawMissions].sort(() => Math.random() - 0.5);
@@ -28,7 +16,7 @@ export class FiveSecRuleEngine extends BaseEngine {
     const totalRounds = Math.min(room.settings.rounds || 5, missions.length);
 
     room.gameState = {
-      phase: 'typing', // typing (동시 제출) -> voting (3초 게이지) -> typing (자동 전환) -> gameEnd
+      phase: 'typing', // typing (동시 제출) -> voting (5초 게이지) -> typing (자동 전환) -> gameEnd
       roundIndex: 0,
       totalRounds,
       missions,
@@ -36,6 +24,7 @@ export class FiveSecRuleEngine extends BaseEngine {
       firstAnswer: null as { playerId: string; playerName: string; playerAvatar: string; text: string } | null,
       votingStartedAt: 0,
       votingDurationSec: 5,
+      typingDurationSec: 3,
       votes: {} as Record<string, 'pass' | 'fail'>,
       scores,
       lastResultNotice: '',
@@ -70,19 +59,13 @@ export class FiveSecRuleEngine extends BaseEngine {
 
       this.broadcastState(room, io);
 
-      // 정확히 5.2초 뒤 수동 조작 없이 자동으로 다음 문제 진행!
-      if (this.turnTimeout) clearTimeout(this.turnTimeout);
-      this.turnTimeout = setTimeout(() => {
-        this.finishVotingAndAdvance(room, io);
-      }, 5200);
-
       return;
     }
 
-    // 2. 3초 게이지 카운트다운 동안 [인정] vs [노인정] 투표
+    // 2. 5초 게이지 카운트다운 동안 [인정] vs [노인정] 투표
     if (action.type === 'vote_speech' && state.phase === 'voting') {
       const vote = action.payload?.vote as 'pass' | 'fail';
-      if (!vote) return;
+      if (!['pass', 'fail'].includes(vote) || playerId === state.firstAnswer?.playerId) return;
       state.votes[playerId] = vote;
       this.broadcastState(room, io);
       return;
@@ -90,7 +73,6 @@ export class FiveSecRuleEngine extends BaseEngine {
 
     // 3. 타이머 만료 콜백 (클라이언트 트리거)
     if (action.type === 'timeout_voting' && state.phase === 'voting') {
-      if (this.turnTimeout) clearTimeout(this.turnTimeout);
       this.finishVotingAndAdvance(room, io);
       return;
     }
@@ -105,15 +87,11 @@ export class FiveSecRuleEngine extends BaseEngine {
     const state = room.gameState;
     if (!state || state.phase !== 'voting') return;
 
-    if (this.turnTimeout) {
-      clearTimeout(this.turnTimeout);
-      this.turnTimeout = null;
-    }
 
     // 투표 집계
     const passCount = Object.values(state.votes as Record<string, 'pass' | 'fail'>).filter(v => v === 'pass').length;
     const failCount = Object.values(state.votes as Record<string, 'pass' | 'fail'>).filter(v => v === 'fail').length;
-    const isApproved = passCount >= failCount; // 동점이어도 인정
+    const isApproved = passCount > 0 && passCount >= failCount; // 동점이어도 인정
 
     if (isApproved && state.firstAnswer) {
       state.scores[state.firstAnswer.playerId] = (state.scores[state.firstAnswer.playerId] || 0) + 10;

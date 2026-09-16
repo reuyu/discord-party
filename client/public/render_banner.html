@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Pretendard:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background: #080A10;
+      font-family: 'Outfit', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Ambient background lighting */
+    .bg-glow-1 {
+      position: absolute;
+      width: 650px;
+      height: 400px;
+      background: radial-gradient(ellipse, rgba(88, 101, 242, 0.28) 0%, rgba(99, 102, 241, 0.08) 50%, transparent 75%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      filter: blur(50px);
+      pointer-events: none;
+    }
+    .bg-glow-2 {
+      position: absolute;
+      width: 400px;
+      height: 250px;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.2) 0%, transparent 70%);
+      top: 20%;
+      right: 15%;
+      filter: blur(60px);
+      pointer-events: none;
+    }
+    .bg-glow-3 {
+      position: absolute;
+      width: 350px;
+      height: 250px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 70%);
+      bottom: 15%;
+      left: 15%;
+      filter: blur(50px);
+      pointer-events: none;
+    }
+
+    /* Grid overlay for subtle tech texture */
+    .grid-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+      -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+      pointer-events: none;
+    }
+
+    /* Outer border ring */
+    .frame-border {
+      position: absolute;
+      inset: 16px;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.01);
+      pointer-events: none;
+    }
+
+    /* Content container */
+    .banner-card {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 40px;
+    }
+
+    /* Top badge pill */
+    .top-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      background: rgba(88, 101, 242, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #A5B4FC;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      box-shadow: 0 0 20px rgba(88, 101, 242, 0.15);
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34D399;
+      box-shadow: 0 0 8px #34D399;
+    }
+
+    /* Main brand typography */
+    .brand-title {
+      font-size: 96px;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -3px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .word-discord {
+      color: #FFFFFF;
+      text-shadow: 0 4px 30px rgba(0, 0, 0, 0.8);
+    }
+
+    .word-party {
+      background: linear-gradient(135deg, #818CF8 0%, #A78BFA 50%, #F472B6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 35px rgba(139, 92, 246, 0.45));
+    }
+
+    /* Subtitle */
+    .brand-subtitle {
+      font-size: 24px;
+      font-weight: 600;
+      color: #94A3B8;
+      letter-spacing: -0.3px;
+      margin-bottom: 34px;
+      max-width: 800px;
+      line-height: 1.4;
+    }
+
+    .brand-subtitle strong {
+      color: #E2E8F0;
+      font-weight: 700;
+    }
+
+    /* Bottom domain / tag pill */
+    .footer-bar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 10px 22px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    .domain-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: #F1F5F9;
+      letter-spacing: 0.5px;
+    }
+
+    .divider-dot {
+      color: #475569;
+      font-size: 14px;
+    }
+
+    .tag-item {
+      font-size: 14px;
+      color: #94A3B8;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+  <div class="bg-glow-3"></div>
+  <div class="grid-pattern"></div>
+  <div class="frame-border"></div>
+
+  <div class="banner-card">
+    <div class="top-badge">
+      <span class="badge-dot"></span>
+      <span>DISCORD WEB PARTY GAMES</span>
+    </div>
+
+    <h1 class="brand-title">
+      <span class="word-discord">Discord</span>
+      <span class="word-party">Party</span>
+    </h1>
+
+    <p class="brand-subtitle">
+      친구들과 링크 하나로 바로 즐기는 <strong>실시간 웹 파티게임 플랫폼</strong>
+    </p>
+
+    <div class="footer-bar">
+      <span class="domain-text">discordparty.com</span>
+      <span class="divider-dot">•</span>
+      <span class="tag-item">무설치 브라우저 원클릭 플레이</span>
+      <span class="divider-dot">•</span>
+      <span class="tag-item">22종 파티게임</span>
+    </div>
+  </div>
+</body>
+</html>

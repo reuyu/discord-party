@@ -24,7 +24,7 @@ export class LiarGameEngine extends BaseEngine {
     const currentSpeakerId = room.players[firstSpeakerIndex].id;
 
     // 질문 릴레이 총 횟수: 플레이어 수 * 2회 (충분한 토론 후 자동 투표 전환)
-    const maxQuestionTurns = Math.max(4, room.players.length * 2);
+    const maxQuestionTurns = room.players.length * Math.max(1, Math.min(10, room.settings.rounds || 2));
 
     room.gameState = {
       phase: 'discussing', // discussing -> voting -> liarGuess -> gameEnd
@@ -51,7 +51,7 @@ export class LiarGameEngine extends BaseEngine {
     if (action.type === 'pass_turn' && state.phase === 'discussing') {
       if (playerId !== state.currentSpeakerId) return;
       const targetId = action.payload.targetPlayerId;
-      if (!targetId || targetId === playerId) return;
+      if (!targetId || targetId === playerId || !room.players.some(p => p.id === targetId)) return;
 
       state.questionTurnCount++;
       state.questionHistory.push({
@@ -118,7 +118,7 @@ export class LiarGameEngine extends BaseEngine {
     }
 
     // 3. 라이어의 정답 역전 시도
-    if (action.type === 'liar_guess' && state.phase === 'liarGuess' && playerId === state.liarId) {
+    if (action.type === 'liar_guess' && ['discussing', 'voting', 'liarGuess'].includes(state.phase) && playerId === state.liarId) {
       const guess = (action.payload.guess || '').trim().toLowerCase().replace(/\s+/g, '');
       const actual = state.secretWord.toLowerCase().replace(/\s+/g, '');
 

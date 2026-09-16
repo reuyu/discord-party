@@ -141,7 +141,7 @@ export const SmartMafiaView: React.FC<Props> = ({ room, myPlayerId }) => {
                   <button
                     key={p.id}
                     className="btn"
-                    onClick={() => handleNightAction(p.id)}
+                    onClick={() => handleNightAction(p.id)} disabled={myRole === 'police' && !!state.nightActions?.policeTarget}
                     style={{
                       display: 'flex',
                       flexDirection: 'column',
@@ -153,7 +153,7 @@ export const SmartMafiaView: React.FC<Props> = ({ room, myPlayerId }) => {
                   >
                     <div style={{ fontSize: '2.5rem', marginBottom: '6px' }}>{p.avatar}</div>
                     <div style={{ fontSize: '0.95rem', fontWeight: 800, color: '#FFF' }}>
-                      {p.name} {isMe && '(나)'}
+                      {p.name} {isMe && '(나)'} {myRole === 'mafia' && state.roles?.[p.id] === 'mafia' && '🔪'}
                     </div>
                   </button>
                 );

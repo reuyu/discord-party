@@ -72,9 +72,7 @@ export class HighNoonDuelEngine extends BaseEngine {
 
       const now = Date.now();
       const targetDurationMs = (state.delaySec || 10) * 1000;
-      const clientElapsedMs = typeof action.payload?.clientElapsedMs === 'number'
-        ? Math.max(0, action.payload.clientElapsedMs)
-        : (now - (state.startedAt || now));
+      const clientElapsedMs = now - state.startedAt;
       const isEarly = clientElapsedMs < targetDurationMs;
       const player = room.players.find(p => p.id === playerId);
       const targetId = action.payload?.targetPlayerId || state.aims[playerId]?.targetPlayerId;

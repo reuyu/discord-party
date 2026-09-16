@@ -52,7 +52,7 @@ export class StoryRouletteEngine extends BaseEngine {
     }
 
     // 2. 썰 종료 -> 꿀잼/노잼 투표 전환
-    if (action.type === 'finish_story' && (playerId === state.speakerId || playerId === room.hostId)) {
+    if (action.type === 'finish_story' && state.phase === 'telling' && (playerId === state.speakerId || playerId === room.hostId)) {
       state.phase = 'voting';
       state.votes = {};
       this.broadcastState(room, io);
@@ -61,6 +61,7 @@ export class StoryRouletteEngine extends BaseEngine {
 
     // 3. 청중 투표
     if (action.type === 'vote_story' && state.phase === 'voting') {
+      if (playerId === state.speakerId) return;
       const vote = action.payload.vote as 'fun' | 'boring';
       state.votes[playerId] = vote;
 
@@ -85,7 +86,7 @@ export class StoryRouletteEngine extends BaseEngine {
     }
 
     // 4. 벌칙 확인 후 다음 라운드 진행 (무한 진행 버그 해결!)
-    if (action.type === 'next_round') {
+    if (action.type === 'next_round' && ['roundEnd', 'penaltySpin'].includes(state.phase)) {
       if (state.roundIndex + 1 >= state.totalRounds) {
         this.endGame(room, { scores: state.scores }, io);
       } else {

@@ -11,18 +11,18 @@ export class WorldcupEngine extends BaseEngine {
 
     // 토너먼트 크기 설정 (8강, 16강, 32강 등)
     let tournamentSize = Number(room.settings.extraOptions?.tournamentSize || room.settings.rounds || 8);
-    if (![4, 8, 16, 32].includes(tournamentSize)) {
+    if (![4, 8, 16, 32, 64, 128].includes(tournamentSize)) {
       tournamentSize = 8;
     }
     // 데이터 수에 맞게 보정
     const maxAvailable = Math.min(items.length, tournamentSize);
-    const validSize = maxAvailable >= 16 ? 16 : maxAvailable >= 8 ? 8 : 4;
+    const validSize = 2 ** Math.floor(Math.log2(Math.max(2, maxAvailable)));
 
     // 무작위 셔플
     const shuffled = [...items].sort(() => Math.random() - 0.5);
     const roundCandidates = shuffled.slice(0, validSize);
 
-    const rName = validSize === 16 ? '16강' : validSize === 8 ? '8강' : '4강 준결승';
+    const rName = `${validSize}강`;
 
     room.gameState = {
       phase: 'match', // match -> finalWinner -> gameEnd
@@ -56,7 +56,12 @@ export class WorldcupEngine extends BaseEngine {
     // 2. 방장의 [최종 선택 확정] (토론 후 결정)
     if (action.type === 'confirm_match_winner' && playerId === room.hostId && state.phase === 'match') {
       const choice = action.payload.choice as 'A' | 'B';
-      const winner = choice === 'A' ? state.candidateA : state.candidateB;
+      if (choice !== 'A' && choice !== 'B') return;
+      if (Object.keys(state.votes).length < room.players.length) return;
+      const a = Object.values(state.votes).filter(v => v === 'A').length;
+      const b = Object.values(state.votes).filter(v => v === 'B').length;
+      const decided = a === b ? choice : a > b ? 'A' : 'B';
+      const winner = decided === 'A' ? state.candidateA : state.candidateB;
       state.nextRoundCandidates.push(winner);
 
       const nextMatchIdx = state.matchIndex + 1;
@@ -82,7 +87,7 @@ export class WorldcupEngine extends BaseEngine {
           state.nextRoundCandidates = [];
           state.matchIndex = 0;
           state.totalMatchesInRound = state.currentCandidates.length / 2;
-          const rName = state.totalMatchesInRound === 4 ? '8강' : state.totalMatchesInRound === 2 ? '4강 준결승' : '결승전';
+          const rName = state.currentCandidates.length === 2 ? '결승전' : `${state.currentCandidates.length}강`;
           state.totalRoundName = rName;
           state.candidateA = state.currentCandidates[0];
           state.candidateB = state.currentCandidates[1];

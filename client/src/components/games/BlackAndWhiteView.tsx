@@ -15,16 +15,17 @@ export const BlackAndWhiteView: React.FC<Props> = ({ room, myPlayerId }) => {
 
   const isPlayer1 = room.players[0]?.id === myPlayerId;
   const isPlayer2 = room.players[1]?.id === myPlayerId;
-  const myTiles = state.playerTiles?.[myPlayerId] || [0, 1, 2, 3, 4, 5, 6, 7, 8];
-  const isMyTurn = state.turnPlayerId === myPlayerId;
-  const turnPlayer = room.players.find(p => p.id === state.turnPlayerId);
+  const myTiles = state.tiles?.[myPlayerId] || [];
+  const turnPlayerId = state.phase === 'first_turn' ? state.leadPlayerId : state.phase === 'second_turn' ? state.followPlayerId : null;
+  const isMyTurn = turnPlayerId === myPlayerId;
+  const turnPlayer = room.players.find(p => p.id === turnPlayerId);
 
   const handlePlayTile = (tile: number) => {
-    if (!isMyTurn || state.phase !== 'playing') return;
+    if (!isMyTurn || !['first_turn', 'second_turn'].includes(state.phase)) return;
     sounds.playClick();
     socket.emit('game:action', {
-      type: 'play_tile',
-      payload: { tile }
+      type: state.phase === 'first_turn' ? 'play_lead_tile' : 'play_follow_tile',
+      payload: { tileNum: tile }
     });
   };
 
@@ -36,7 +37,7 @@ export const BlackAndWhiteView: React.FC<Props> = ({ room, myPlayerId }) => {
       <div className="glass-panel" style={{ padding: '16px 24px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
           <span className="badge-pill" style={{ background: '#475569', color: '#FFF' }}>
-            라운드 {state.roundIndex + 1} / 9 (먼저 5승 시 승리)
+            라운드 {state.roundNumber} / 9 (먼저 5승 시 승리)
           </span>
           <h3 style={{ marginTop: '6px', fontSize: '1.2rem', fontWeight: 800 }}>🃏 더 지니어스: 흑과 백</h3>
         </div>
@@ -60,10 +61,10 @@ export const BlackAndWhiteView: React.FC<Props> = ({ room, myPlayerId }) => {
         </div>
 
         {/* 제출된 선공 타일의 색상 힌트 */}
-        {state.firstPlayColor && (
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 24px', borderRadius: '20px', background: state.firstPlayColor === 'BLACK' ? '#0F172A' : '#F8FAFC', color: state.firstPlayColor === 'BLACK' ? '#FFF' : '#000', border: '2px solid #94A3B8', fontWeight: 900, fontSize: '1.2rem', marginBottom: '20px' }}>
+        {state.leadPlayedTile?.color && (
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 24px', borderRadius: '20px', background: state.leadPlayedTile?.color === 'black' ? '#0F172A' : '#F8FAFC', color: state.leadPlayedTile?.color === 'black' ? '#FFF' : '#000', border: '2px solid #94A3B8', fontWeight: 900, fontSize: '1.2rem', marginBottom: '20px' }}>
             <span>선공이 제출한 타일 색상:</span>
-            <span>{state.firstPlayColor === 'BLACK' ? '⬛ 흑(짝수: 0,2,4,6,8)' : '⬜ 백(홀수: 1,3,5,7)'}</span>
+            <span>{state.leadPlayedTile?.color === 'black' ? '⬛ 흑(짝수: 0,2,4,6,8)' : '⬜ 백(홀수: 1,3,5,7)'}</span>
           </div>
         )}
 
@@ -75,6 +76,7 @@ export const BlackAndWhiteView: React.FC<Props> = ({ room, myPlayerId }) => {
         )}
       </div>
 
+      {state.phase === 'round_result' && <div style={{ marginBottom: 20 }}><p>{state.lastWinnerId === 'tie' ? '무승부' : (room.players.find(p => p.id === state.lastWinnerId)?.name || '') + ' 승리'}</p>{room.hostId === myPlayerId && <button className="btn btn-primary" onClick={() => socket.emit('game:action', { type: 'next_round' })}>다음 라운드</button>}</div>}
       {/* 내 보유 타일 카드 덱 (0~8) */}
       {(isPlayer1 || isPlayer2) && (
         <div className="glass-panel" style={{ padding: '24px 20px' }}>
@@ -90,7 +92,7 @@ export const BlackAndWhiteView: React.FC<Props> = ({ room, myPlayerId }) => {
                   key={tile}
                   className="btn"
                   onClick={() => handlePlayTile(tile)}
-                  disabled={!isMyTurn || state.phase !== 'playing'}
+                  disabled={!isMyTurn || !['first_turn', 'second_turn'].includes(state.phase)}
                   style={{
                     width: '64px',
                     height: '90px',

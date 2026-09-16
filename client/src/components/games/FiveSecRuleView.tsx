@@ -1,6 +1,7 @@
 // client/src/components/games/FiveSecRuleView.tsx
 import React, { useState, useEffect, useRef } from 'react';
 import { Room } from '../../../../shared/types';
+import { CountdownTimer } from '../common/CountdownTimer';
 import { socket } from '../../socket';
 import { sounds } from '../../utils/audio';
 import { ThumbsUp, ThumbsDown, Send, Zap, Clock, Sparkles } from 'lucide-react';
@@ -25,7 +26,7 @@ export const FiveSecRuleView: React.FC<Props> = ({ room, myPlayerId }) => {
     }
   }, [state?.roundIndex, state?.phase]);
 
-  // 3초 투표 카운트다운 실시간 게이지 (RequestAnimationFrame / 50ms interval)
+  // 5초 투표 카운트다운 실시간 게이지 (RequestAnimationFrame / 50ms interval)
   useEffect(() => {
     if (state?.phase !== 'voting' || !state?.votingStartedAt) {
       setGaugePercent(100);
@@ -70,7 +71,7 @@ export const FiveSecRuleView: React.FC<Props> = ({ room, myPlayerId }) => {
     setAnswerInput('');
   };
 
-  // 3초 내 인정 / 노인정 투표
+  // 5초 내 인정 / 노인정 투표
   const handleVote = (vote: 'pass' | 'fail') => {
     sounds.playClick();
     socket.emit('game:action', {
@@ -137,7 +138,8 @@ export const FiveSecRuleView: React.FC<Props> = ({ room, myPlayerId }) => {
             <span>전원 동시 스피드 배틀! 가장 먼저 3가지를 적으세요!</span>
           </div>
 
-          {/* 미션 텍스트 */}
+          {state.phase === 'typing' && <div style={{ margin: '16px auto', maxWidth: 300 }}><CountdownTimer startedAt={state.startedAt} durationSec={state.typingDurationSec || 3} /><p>3초 안에 입력하세요. 답이 없으면 다음 문제로 넘어갑니다.</p></div>}
+      {/* 미션 텍스트 */}
           <h1 style={{ fontSize: '2.4rem', fontWeight: 900, color: '#FFF', margin: '20px 0', lineHeight: 1.3, letterSpacing: '-0.5px' }}>
             "{state.currentMission}"
           </h1>
@@ -171,12 +173,12 @@ export const FiveSecRuleView: React.FC<Props> = ({ room, myPlayerId }) => {
         </div>
       )}
 
-      {/* 2. 최선착 답변에 대한 3초 카운트다운 게이지 & 인정/노인정 투표 페이즈 */}
+      {/* 2. 최선착 답변에 대한 5초 카운트다운 게이지 & 인정/노인정 투표 페이즈 */}
       {state.phase === 'voting' && state.firstAnswer && (
         <div className="glass-panel" style={{ padding: '36px 24px', marginBottom: '20px', background: 'rgba(245, 158, 11, 0.12)', border: '2px solid #F59E0B' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#F59E0B', color: '#000', padding: '6px 18px', borderRadius: '20px', fontWeight: 900, fontSize: '0.9rem', marginBottom: '14px' }}>
             <Sparkles size={16} />
-            <span>선착순 1위 제출 성공! 3초 안에 판정하세요!</span>
+            <span>선착순 1위 제출 성공! 5초 안에 판정하세요!</span>
           </div>
 
           <div style={{ fontSize: '1.1rem', color: '#CBD5E1', marginBottom: '8px' }}>
@@ -198,7 +200,7 @@ export const FiveSecRuleView: React.FC<Props> = ({ room, myPlayerId }) => {
             </div>
           </div>
 
-          {/* 3초 카운트다운 실시간 게이지 프로그레스 바 */}
+          {/* 5초 카운트다운 실시간 게이지 프로그레스 바 */}
           <div style={{ maxWidth: '500px', margin: '0 auto 24px auto' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
               <span style={{ fontSize: '0.9rem', fontWeight: 800, color: '#FBBF24', display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -222,7 +224,7 @@ export const FiveSecRuleView: React.FC<Props> = ({ room, myPlayerId }) => {
           <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', maxWidth: '440px', margin: '0 auto' }}>
             <button
               className="btn"
-              onClick={() => handleVote('pass')}
+              onClick={() => handleVote('pass')} disabled={isFirstSubmitter}
               style={{
                 flex: 1,
                 padding: '16px 20px',
@@ -247,7 +249,7 @@ export const FiveSecRuleView: React.FC<Props> = ({ room, myPlayerId }) => {
 
             <button
               className="btn"
-              onClick={() => handleVote('fail')}
+              onClick={() => handleVote('fail')} disabled={isFirstSubmitter}
               style={{
                 flex: 1,
                 padding: '16px 20px',

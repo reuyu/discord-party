@@ -1,5 +1,6 @@
 // client/src/components/common/GameResultScreen.tsx
 import React, { useEffect } from 'react';
+import { VoiceBracket } from '../games/VoiceBracket';
 import { Room } from '../../../../shared/types';
 import { RotateCcw, Crown, Trophy, Info } from 'lucide-react';
 import { sounds } from '../../utils/audio';
@@ -52,7 +53,11 @@ export const GameResultScreen: React.FC<GameResultScreenProps> = ({
     const isKo = language === 'ko';
     const awards: { title: string; player: any; desc: string; reason: string; icon: string; isPrimary?: boolean }[] = [];
 
-    if (gameId === 'liar-game') {
+    if (gameId === 'voice-battle') {
+      awards.push({ title: isKo ? '🎙️ 성대모사 토너먼트 우승' : '🎙️ Voice Tournament Champion', player: room.players.find(p => p.id === state.winnerId), desc: isKo ? '결승전 승자' : 'Winner of the final', reason: isKo ? '대진표를 따라 결승까지 진출하여 우승했습니다.' : 'Advanced through the bracket and won the final.', icon: '🏆', isPrimary: true });
+    } else if ((gameId === 'snake-royale' || gameId === 'black-and-white') && !state.winnerId) {
+      awards.push({ title: isKo ? '무승부' : 'Draw', player: null, desc: isKo ? '단독 승자가 없습니다.' : 'There is no sole winner.', reason: '', icon: '🤝', isPrimary: true });
+    } else if (gameId === 'liar-game') {
       const liar = room.players.find(p => p.id === state.liarId);
       const isLiarWin = state.winner === 'liar';
       awards.push({
@@ -114,17 +119,17 @@ export const GameResultScreen: React.FC<GameResultScreenProps> = ({
         isPrimary: true
       });
     } else if (gameId === 'black-and-white') {
-      const winner = room.players.find(p => (state.scores?.[p.id] || 0) >= 5) || room.players[0];
+      const winner = room.players.find(p => p.id === state.winnerId);
       awards.push({
         title: isKo ? '🃏 지니어스 두뇌 챔피언 1위' : '🃏 Genius Mind Champion #1',
         player: winner,
-        desc: isKo ? '치밀한 숫자 카운팅과 심리전으로 5승을 먼저 쟁취했습니다!' : 'Won 5 rounds first through sharp tile counting and mind games!',
+        desc: isKo ? '흑과 백 대결에서 승리했습니다!' : 'Won the tile duel!',
         reason: isKo ? '상대방의 흑백 타일 번호를 정확히 예측하고 효율적인 타일 배분으로 5승 선점' : 'Anticipated opponent tiles and optimized bids to reach 5 victories first',
         icon: '👑',
         isPrimary: true
       });
     } else if (gameId === 'high-noon-duel') {
-      const winner = room.players.find(p => p.id === (state.scores?.[room.players[0]?.id] > state.scores?.[room.players[1]?.id] ? room.players[0]?.id : room.players[1]?.id));
+      const winner = room.players.find(p => p.id === state.winnerId);
       awards.push({
         title: isKo ? '🤠 황야의 전설 무법자 1위' : '🤠 Wild West Legend Outlaw #1',
         player: winner || room.players[0],
@@ -192,6 +197,7 @@ export const GameResultScreen: React.FC<GameResultScreenProps> = ({
 
   // 전체 참가자 순위표 데이터 생성 (점수 또는 순서 기반)
   const getLeaderboard = () => {
+    if (gameId === 'voice-battle' && state.winnerId) return [...room.players].sort((a,b) => a.id === state.winnerId ? -1 : b.id === state.winnerId ? 1 : (state.scores?.[b.id] || 0) - (state.scores?.[a.id] || 0));
     if (state.scores && Object.keys(state.scores).length > 0) {
       return [...room.players].sort((a, b) => (state.scores?.[b.id] || 0) - (state.scores?.[a.id] || 0));
     }
@@ -217,7 +223,8 @@ export const GameResultScreen: React.FC<GameResultScreenProps> = ({
           {t('gameOverHallOfFame')}
         </p>
 
-        {/* 1. 라이어 게임 전용 최종 승리 배너 */}
+        {gameId === 'voice-battle' && <VoiceBracket state={state} />}
+      {/* 1. 라이어 게임 전용 최종 승리 배너 */}
         {gameId === 'liar-game' && (
           <div style={{ background: state.winner === 'liar' ? 'rgba(239, 68, 68, 0.25)' : 'rgba(16, 185, 129, 0.25)', border: state.winner === 'liar' ? '2px solid #EF4444' : '2px solid #10B981', padding: '20px', borderRadius: '16px', marginBottom: '28px' }}>
             <h2 style={{ fontSize: '1.8rem', fontWeight: 900, color: state.winner === 'liar' ? '#F87171' : '#6EE7B7', marginBottom: '6px' }}>

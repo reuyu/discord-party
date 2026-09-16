@@ -95,7 +95,7 @@ export class ChosungQuizEngine extends BaseEngine {
         const remainingGuessers = (room.players.length - 1) - state.correctPlayers.length;
         // 정답 미달성자 전원이 PASS를 누르면 즉시 스킵
         if (state.passVotes.length >= remainingGuessers) {
-          this.endRound(room, io, true);
+          this.endRound(room, io, state.correctPlayers.length === 0);
           return;
         }
 

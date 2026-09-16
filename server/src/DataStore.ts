@@ -29,6 +29,7 @@ export class DataStore {
   }
 
   private resolveStorePath(): string {
+    if (process.env.PARTYHUB_STORE_PATH) return path.resolve(process.env.PARTYHUB_STORE_PATH);
     const candidates = [
       path.resolve(process.cwd(), 'server/data/persisted_store.json'),
       path.resolve(process.cwd(), 'data/persisted_store.json'),

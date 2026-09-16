@@ -113,6 +113,7 @@ export class FakeArtistEngine extends BaseEngine {
 
     // 3. 가짜 화가의 마지막 단어 역전 추리
     if ((action.type === 'fake_guess' || action.type === 'guess_word') && (state.phase === 'fake_guess' || state.phase === 'fakeGuess')) {
+      if (playerId !== state.fakeArtistId) return;
       const guess = (action.payload?.guess || '').trim();
       const target = (state.secretWord || state.targetWord || '').trim();
       const isWordCorrect = guess.toLowerCase() === target.toLowerCase();

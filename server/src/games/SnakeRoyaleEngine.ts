@@ -1,289 +1,103 @@
-// server/src/games/SnakeRoyaleEngine.ts
 import { BaseEngine, GameAction } from './BaseEngine';
 import { Room } from '../../../shared/types';
 import { Server } from 'socket.io';
 
 export class SnakeRoyaleEngine extends BaseEngine {
-  private tickIntervals: Map<string, NodeJS.Timeout> = new Map();
-  private countdownTimers: Map<string, NodeJS.Timeout> = new Map();
-
   onStart(room: Room): any {
-    // 기존 타이머들 정리
-    this.clearRoomTimers(room.code);
-
-    const gridSize = 26;
-    const colors = ['#3B82F6', '#EF4444', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899', '#06B6D4', '#EAB308'];
-
+    const n = room.players.length;
+    const gridSize = n <= 4 ? 22 : n <= 8 ? 30 : 38;
+    const center = Math.floor(gridSize / 2), radius = Math.floor(gridSize / 2) - 5;
+    const colors = ['#3B82F6', '#EF4444', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899', '#06B6D4', '#EAB308', '#A3E635', '#FB923C', '#F472B6', '#818CF8'];
     const snakes: Record<string, any> = {};
-    const alivePlayers: string[] = [];
-    const appleStats: Record<string, number> = {};
-    const N = Math.max(1, room.players.length);
-
-    // 안전 원형 분산 스폰 알고리즘
-    // 중심 (13, 13) 기준 반경 R = 8에서 원형 배치하여 즉시 충돌 및 벽 충돌 100% 방지
-    const centerX = Math.floor(gridSize / 2);
-    const centerY = Math.floor(gridSize / 2);
-    const radius = 8;
-
-    room.players.forEach((p, idx) => {
-      alivePlayers.push(p.id);
-      appleStats[p.id] = 0;
-
-      const angle = (2 * Math.PI * idx) / N;
-      const headX = Math.max(3, Math.min(gridSize - 4, Math.round(centerX + radius * Math.cos(angle))));
-      const headY = Math.max(3, Math.min(gridSize - 4, Math.round(centerY + radius * Math.sin(angle))));
-
-      // 반시계 방향 접선 벡터를 향하도록 초기 이동 방향 설정
-      const tangentX = -Math.sin(angle);
-      const tangentY = Math.cos(angle);
-
-      let initDir = 'RIGHT';
-      if (Math.abs(tangentX) > Math.abs(tangentY)) {
-        initDir = tangentX > 0 ? 'RIGHT' : 'LEFT';
-      } else {
-        initDir = tangentY > 0 ? 'DOWN' : 'UP';
-      }
-
-      // 꼬리 2칸은 진행 방향의 반대 방향으로 안전하게 배치
-      const oppositeOffsetX = initDir === 'RIGHT' ? -1 : initDir === 'LEFT' ? 1 : 0;
-      const oppositeOffsetY = initDir === 'DOWN' ? -1 : initDir === 'UP' ? 1 : 0;
-
-      snakes[p.id] = {
-        id: p.id,
-        name: p.name,
-        avatar: p.avatar,
-        color: colors[idx % colors.length],
-        body: [
-          { x: headX, y: headY },
-          { x: headX + oppositeOffsetX, y: headY + oppositeOffsetY },
-          { x: headX + oppositeOffsetX * 2, y: headY + oppositeOffsetY * 2 }
-        ],
-        direction: initDir,
-        nextDirection: initDir,
-        alive: true
-      };
+    room.players.forEach((p, i) => {
+      const angle = Math.PI * 2 * i / n;
+      const x = Math.round(center + radius * Math.cos(angle)), y = Math.round(center + radius * Math.sin(angle));
+      const dx = -Math.sin(angle), dy = Math.cos(angle);
+      const direction = Math.abs(dx) > Math.abs(dy) ? dx > 0 ? 'RIGHT' : 'LEFT' : dy > 0 ? 'DOWN' : 'UP';
+      const offsetX = direction === 'RIGHT' ? -1 : direction === 'LEFT' ? 1 : 0;
+      const offsetY = direction === 'DOWN' ? -1 : direction === 'UP' ? 1 : 0;
+      snakes[p.id] = { id: p.id, name: p.name, avatar: p.avatar, color: colors[i], direction, nextDirection: direction, alive: true, body: [0,1,2].map(k => ({ x: x + offsetX * k, y: y + offsetY * k })) };
     });
-
-    const apples: { x: number; y: number }[] = [];
-    for (let i = 0; i < Math.max(4, room.players.length + 2); i++) {
-      apples.push({
-        x: Math.floor(Math.random() * (gridSize - 4)) + 2,
-        y: Math.floor(Math.random() * (gridSize - 4)) + 2
-      });
-    }
-
-    room.gameState = {
-      phase: 'countdown', // countdown -> playing -> gameEnd
-      countdownSec: 3,
-      gridSize,
-      snakes,
-      apples,
-      alivePlayers,
-      appleStats,
-      winnerId: null as string | null,
-      startedAt: Date.now()
-    };
-
+    room.gameState = { phase: 'countdown', countdownSec: 3, startedAt: Date.now(), gridSize, snakes, alivePlayers: room.players.map(p => p.id), appleStats: Object.fromEntries(room.players.map(p => [p.id,0])), apples: [], zoneInset: 0, shrinkStartsSec: 20, shrinkIntervalSec: 8, nextShrinkAt: 0, lastTickAt: 0, winnerId: null };
+    this.fillApples(room);
     return room.gameState;
   }
-
-  // 게임 시작 후 3초 카운트다운 타이머 구동
-  startCountdown(room: Room, io: Server): void {
-    if (this.countdownTimers.has(room.code)) {
-      clearInterval(this.countdownTimers.get(room.code)!);
-    }
-
-    const timer = setInterval(() => {
-      const state = room.gameState;
-      if (!state || state.phase !== 'countdown') {
-        clearInterval(timer);
-        this.countdownTimers.delete(room.code);
-        return;
-      }
-
-      state.countdownSec--;
-      if (state.countdownSec <= 0) {
-        state.phase = 'playing';
-        state.startedAt = Date.now();
-        clearInterval(timer);
-        this.countdownTimers.delete(room.code);
-      }
-
-      this.broadcastState(room, io);
-    }, 1000);
-
-    this.countdownTimers.set(room.code, timer);
-  }
-
   handleAction(room: Room, playerId: string, action: GameAction, io: Server): void {
-    const state = room.gameState;
-    if (!state) return;
-
-    // 카운트다운 시작 트리거 (필요 시)
-    if (action.type === 'start_countdown' && state.phase === 'countdown') {
-      this.startCountdown(room, io);
-      return;
-    }
-
-    if (state.phase !== 'playing') {
-      // 카운트다운 중 방향 전환 예약은 허용
-      if (action.type === 'change_dir' || action.type === 'change_direction' || action.type === 'move_dir') {
-        const newDir = action.payload?.direction || action.payload?.dir;
-        const snake = state.snakes[playerId];
-        if (snake && newDir) snake.nextDirection = newDir;
-      }
-      return;
-    }
-
-    // 1. 방향 전환 처리
-    if (action.type === 'change_dir' || action.type === 'change_direction' || action.type === 'move_dir') {
-      const newDir = action.payload?.direction || action.payload?.dir;
-      const snake = state.snakes[playerId];
-      if (!snake || !snake.alive || !newDir) return;
-
-      const opposites: Record<string, string> = {
-        UP: 'DOWN',
-        DOWN: 'UP',
-        LEFT: 'RIGHT',
-        RIGHT: 'LEFT'
-      };
-
-      if (opposites[newDir] !== snake.direction) {
-        snake.nextDirection = newDir;
-      }
-      return;
-    }
-
-    // 2. 서버 틱 (호스트 또는 클라이언트가 호출)
-    if (action.type === 'game_tick' || action.type === 'tick') {
-      this.updateSnakePhysics(room, io);
+    const s = room.gameState;
+    if (!s || !['countdown', 'playing'].includes(s.phase)) return;
+    if (['change_dir', 'change_direction', 'move_dir'].includes(action.type)) {
+      const direction = action.payload?.direction || action.payload?.dir;
+      const snake = s.snakes[playerId];
+      const opposite: Record<string, string> = { UP: 'DOWN', DOWN: 'UP', LEFT: 'RIGHT', RIGHT: 'LEFT' };
+      if (snake?.alive && opposite[direction] && opposite[direction] !== snake.direction) snake.nextDirection = direction;
     }
   }
-
-  private updateSnakePhysics(room: Room, io: Server): void {
-    const state = room.gameState;
-    if (!state || state.phase !== 'playing') return;
-
-    const gridSize = state.gridSize || 26;
-    const aliveSnakes = Object.values(state.snakes).filter((s: any) => s.alive) as any[];
-
-    if (aliveSnakes.length === 0) return;
-
-    const deadThisTick: string[] = [];
-
-    // 1. 머리 위치 전진
-    aliveSnakes.forEach(snake => {
+  tick(room: Room, io: Server) {
+    const s = room.gameState, now = Date.now();
+    if (!s || room.status !== 'playing') return;
+    if (s.phase === 'countdown') {
+      const remaining = Math.max(0, 3 - Math.floor((now - s.startedAt) / 1000));
+      if (s.countdownSec !== remaining) {
+        s.countdownSec = remaining;
+        if (!remaining) { s.phase = 'playing'; s.startedAt = now; s.lastTickAt = now; s.nextShrinkAt = now + s.shrinkStartsSec * 1000; }
+        this.broadcastState(room, io);
+      }
+      return;
+    }
+    if (s.phase !== 'playing' || now - s.lastTickAt < 150) return;
+    s.lastTickAt = now;
+    const elapsed = (now - s.startedAt) / 1000;
+    s.zoneInset = elapsed < s.shrinkStartsSec ? 0 : Math.min(Math.ceil(s.gridSize / 2), 1 + Math.floor((elapsed - s.shrinkStartsSec) / s.shrinkIntervalSec));
+    s.nextShrinkAt = s.startedAt + (s.shrinkStartsSec + s.zoneInset * s.shrinkIntervalSec) * 1000;
+    const inside = (p: any) => p.x >= s.zoneInset && p.y >= s.zoneInset && p.x < s.gridSize - s.zoneInset && p.y < s.gridSize - s.zoneInset;
+    s.apples = s.apples.filter(inside);
+    const living = Object.values(s.snakes).filter((v: any) => v.alive) as any[];
+    const proposed: Record<string, any[]> = {};
+    const ate = new Set<string>();
+    for (const snake of living) {
       snake.direction = snake.nextDirection;
-      const head = snake.body[0];
-      let newHead = { ...head };
-
-      if (snake.direction === 'UP') newHead.y -= 1;
-      else if (snake.direction === 'DOWN') newHead.y += 1;
-      else if (snake.direction === 'LEFT') newHead.x -= 1;
-      else if (snake.direction === 'RIGHT') newHead.x += 1;
-
-      // 벽 충돌 검사
-      if (newHead.x < 0 || newHead.x >= gridSize || newHead.y < 0 || newHead.y >= gridSize) {
-        deadThisTick.push(snake.id);
-        return;
-      }
-
-      // 사과 섭취 검사
-      const appleIndex = state.apples.findIndex((a: any) => a.x === newHead.x && a.y === newHead.y);
-      const ateApple = appleIndex !== -1;
-
-      if (ateApple) {
-        state.apples.splice(appleIndex, 1);
-        state.appleStats[snake.id] = (state.appleStats[snake.id] || 0) + 1;
-
-        // 새 사과 리스폰
-        state.apples.push({
-          x: Math.floor(Math.random() * (gridSize - 4)) + 2,
-          y: Math.floor(Math.random() * (gridSize - 4)) + 2
-        });
-      }
-
-      snake.body.unshift(newHead);
-      if (!ateApple) {
-        snake.body.pop();
-      }
-    });
-
-    // 2. 다른 지렁이 및 자기 자신 몸통 충돌 검사
-    aliveSnakes.forEach(snake => {
-      if (deadThisTick.includes(snake.id)) return;
-      const head = snake.body[0];
-
-      // 자기 몸통 충돌
-      for (let i = 1; i < snake.body.length; i++) {
-        if (head.x === snake.body[i].x && head.y === snake.body[i].y) {
-          deadThisTick.push(snake.id);
-          return;
-        }
-      }
-
-      // 다른 지렁이 몸통 충돌
-      aliveSnakes.forEach(otherSnake => {
-        if (otherSnake.id === snake.id) return;
-        for (let i = 0; i < otherSnake.body.length; i++) {
-          if (head.x === otherSnake.body[i].x && head.y === otherSnake.body[i].y) {
-            deadThisTick.push(snake.id);
-            return;
-          }
-        }
-      });
-    });
-
-    // 사망 처리
-    deadThisTick.forEach(dId => {
-      if (state.snakes[dId]) {
-        state.snakes[dId].alive = false;
-      }
-      state.alivePlayers = state.alivePlayers.filter((id: string) => id !== dId);
-    });
-
-    // 승자 판정 (1명 이하 생존 시 종료)
-    const currentAlive = Object.values(state.snakes).filter((s: any) => s.alive) as any[];
-    if (currentAlive.length <= 1 && room.players.length >= 2) {
-      state.phase = 'gameEnd';
-      state.winnerId = currentAlive[0]?.id || null;
-      this.clearRoomTimers(room.code);
-      this.endGame(room, {
-        winnerId: state.winnerId,
-        appleStats: state.appleStats
-      }, io);
-      return;
-    } else if (currentAlive.length === 0) {
-      state.phase = 'gameEnd';
-      state.winnerId = null;
-      this.clearRoomTimers(room.code);
-      this.endGame(room, {
-        winnerId: null,
-        appleStats: state.appleStats
-      }, io);
-      return;
+      const h = { ...snake.body[0] };
+      if (snake.direction === 'UP') h.y--; if (snake.direction === 'DOWN') h.y++;
+      if (snake.direction === 'LEFT') h.x--; if (snake.direction === 'RIGHT') h.x++;
+      if (s.apples.some((a: any) => a.x === h.x && a.y === h.y)) ate.add(snake.id);
+      proposed[snake.id] = [h, ...snake.body];
+      if (!ate.has(snake.id)) proposed[snake.id].pop();
     }
-
+    for (const snake of living) {
+      const h = proposed[snake.id][0];
+      snake.alive = inside(h) && !living.some(other => proposed[other.id].some((p, i) => (other.id !== snake.id || i > 0) && p.x === h.x && p.y === h.y));
+    }
+    for (const snake of living) {
+      snake.body = proposed[snake.id];
+      if (snake.alive && ate.has(snake.id)) {
+        s.appleStats[snake.id]++;
+        s.apples = s.apples.filter((a: any) => a.x !== snake.body[0].x || a.y !== snake.body[0].y);
+      }
+    }
+    s.alivePlayers = living.filter(snake => snake.alive).map(snake => snake.id);
+    if (this.finishIfNeeded(room, io)) return;
+    this.fillApples(room);
     this.broadcastState(room, io);
   }
-
-  private clearRoomTimers(roomCode: string): void {
-    if (this.tickIntervals.has(roomCode)) {
-      clearInterval(this.tickIntervals.get(roomCode)!);
-      this.tickIntervals.delete(roomCode);
-    }
-    if (this.countdownTimers.has(roomCode)) {
-      clearInterval(this.countdownTimers.get(roomCode)!);
-      this.countdownTimers.delete(roomCode);
-    }
+  private fillApples(room: Room) {
+    const s = room.gameState;
+    const occupied = new Set<string>(s.apples.map((p: any) => `${p.x},${p.y}`));
+    Object.values(s.snakes).forEach((snake: any) => { if (snake.alive) snake.body.forEach((p: any) => occupied.add(`${p.x},${p.y}`)); });
+    const free: any[] = [];
+    for (let x = s.zoneInset; x < s.gridSize - s.zoneInset; x++) for (let y = s.zoneInset; y < s.gridSize - s.zoneInset; y++) if (!occupied.has(`${x},${y}`)) free.push({ x, y });
+    while (s.apples.length < Math.max(4, room.players.length + 2) && free.length) s.apples.push(free.splice(Math.floor(Math.random() * free.length), 1)[0]);
   }
-
-  onPlayerLeave(room: Room, playerId: string, io: Server): void {
-    const state = room.gameState;
-    if (state && state.snakes[playerId]) {
-      state.snakes[playerId].alive = false;
-      state.alivePlayers = state.alivePlayers.filter((id: string) => id !== playerId);
-    }
-    this.broadcastState(room, io);
+  private finishIfNeeded(room: Room, io: Server): boolean {
+    const s = room.gameState;
+    if (s.alivePlayers.length > 1) return false;
+    this.endGame(room, { winnerId: s.alivePlayers[0] || null, appleStats: s.appleStats }, io);
+    return true;
+  }
+  onPlayerLeave(room: Room, playerId: string, io: Server) {
+    const s = room.gameState;
+    if (!s) return;
+    if (s.snakes[playerId]) s.snakes[playerId].alive = false;
+    s.alivePlayers = s.alivePlayers.filter((id: string) => id !== playerId);
+    if (!this.finishIfNeeded(room, io)) this.broadcastState(room, io);
   }
 }

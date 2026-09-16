@@ -43,7 +43,8 @@ export const WorldcupView: React.FC<Props> = ({ room, myPlayerId }) => {
   const votesB = Object.values(state.votes || {}).filter(v => v === 'B').length;
   const totalVotes = Math.max(1, votesA + votesB);
   const percentA = Math.round((votesA / totalVotes) * 100);
-  const percentB = 100 - percentA;
+  const percentB = votesA + votesB ? 100 - percentA : 0;
+  const allVoted = Object.keys(state.votes || {}).length === room.players.length;
 
   return (
     <div className="game-container" style={{ maxWidth: '950px', margin: '0 auto', padding: '20px', textAlign: 'center' }}>
@@ -61,6 +62,7 @@ export const WorldcupView: React.FC<Props> = ({ room, myPlayerId }) => {
         </div>
       </div>
 
+      <p style={{ marginBottom: 16 }}>전원 투표 후 다수 득표자를 확정합니다. 동점일 때만 방장이 선택합니다.</p>
       {/* 1:1 후보 매치업 카드 */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '24px' }}>
         {/* 후보 A */}
@@ -99,7 +101,7 @@ export const WorldcupView: React.FC<Props> = ({ room, myPlayerId }) => {
           {isHost && (
             <button
               className="btn btn-primary"
-              onClick={() => handleConfirmWinner('A')}
+              onClick={() => handleConfirmWinner('A')} disabled={!allVoted || votesA < votesB}
               style={{ width: '100%', marginTop: '10px', padding: '12px', background: '#6366F1' }}
             >
               <Crown size={16} />
@@ -144,7 +146,7 @@ export const WorldcupView: React.FC<Props> = ({ room, myPlayerId }) => {
           {isHost && (
             <button
               className="btn btn-primary"
-              onClick={() => handleConfirmWinner('B')}
+              onClick={() => handleConfirmWinner('B')} disabled={!allVoted || votesB < votesA}
               style={{ width: '100%', marginTop: '10px', padding: '12px', background: '#EC4899' }}
             >
               <Crown size={16} />

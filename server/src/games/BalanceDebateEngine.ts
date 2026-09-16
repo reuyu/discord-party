@@ -53,6 +53,7 @@ export class BalanceDebateEngine extends BaseEngine {
     // 2. 토론 종료 -> 2차 마음바꾸기
     if (action.type === 'start_vote2' && state.phase === 'debate') {
       state.phase = 'vote2';
+      state.startedAt = Date.now();
       this.broadcastState(room, io);
       return;
     }

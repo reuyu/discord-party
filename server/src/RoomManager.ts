@@ -201,9 +201,15 @@ export class RoomManager {
       return { success: false, error: '방 설정은 방장만 변경할 수 있습니다.' };
     }
 
+    if (room.status !== 'waiting') return { success: false, error: '게임 중에는 설정을 바꿀 수 없습니다.' };
+    const rounds = Number(newSettings.rounds ?? room.settings.rounds);
+    const time = Number(newSettings.timeLimitSec ?? room.settings.timeLimitSec);
+    if (!Number.isInteger(rounds) || rounds < 1 || rounds > (room.gameId === 'worldcup' ? 128 : room.gameId === 'liar-game' ? 10 : 20) || !Number.isFinite(time) || time < 1 || time > 300) return { success: false, error: '설정 범위를 확인해주세요.' };
     room.settings = {
       ...room.settings,
-      ...newSettings
+      ...newSettings,
+      rounds, timeLimitSec: time,
+      maxPlayers: Math.max(room.players.length, Math.min(room.gameInfo.maxPlayers, Number(newSettings.maxPlayers) || room.settings.maxPlayers))
     };
 
     return { success: true, room };
@@ -247,6 +253,8 @@ export class RoomManager {
       return { success: false, error: '방장만 게임을 시작할 수 있습니다.' };
     }
 
+    if (room.status !== 'waiting') return { success: false, error: '이미 게임이 시작되었습니다.' };
+    if (room.players.length > room.gameInfo.maxPlayers) return { success: false, error: '게임 최대 인원을 초과했습니다.' };
     if (room.players.length < room.gameInfo.minPlayers) {
       return { success: false, error: `최소 ${room.gameInfo.minPlayers}명 이상 참여해야 시작할 수 있습니다.` };
     }
@@ -274,6 +282,7 @@ export class RoomManager {
       return { success: false, error: '방장만 게임을 변경할 수 있습니다.' };
     }
 
+    if (room.status === 'playing') return { success: false, error: '진행 중인 게임을 먼저 끝내주세요.' };
     const newGameInfo = INITIAL_GAMES.find(g => g.id === gameId);
     if (!newGameInfo) {
       return { success: false, error: '유효하지 않은 게임입니다.' };
@@ -312,6 +321,7 @@ export class RoomManager {
     const room = this.rooms.get(session.roomCode);
     if (!room) return { success: false, error: '방을 찾을 수 없습니다.' };
 
+    if (room.status === 'playing' || session.playerId !== room.hostId) return { success: false, error: '게임 종료 후 방장이 대기실로 돌아갈 수 있습니다.' };
     room.status = 'waiting';
     room.gameState = null;
 

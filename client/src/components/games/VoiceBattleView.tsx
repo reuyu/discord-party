@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { VoiceBracket } from './VoiceBracket';
 import { Room } from '../../../../shared/types';
 import { socket } from '../../socket';
 import { sounds } from '../../utils/audio';
@@ -125,6 +126,12 @@ export const VoiceBattleView: React.FC<Props> = ({ room, myPlayerId }) => {
 
   return (
     <div className="game-container" style={{ maxWidth: '900px', margin: '0 auto', padding: '20px', textAlign: 'center' }}>
+      <VoiceBracket state={state} />
+      {state.phase === 'bracket' && <div className="glass-panel" style={{ padding: 24, marginBottom: 20 }}>
+        <p>대진표를 확인하세요. 승자는 다음 라운드로 진출하며 마지막 승자가 우승합니다.</p>
+        {isHost ? <button className="btn btn-primary" onClick={() => socket.emit('game:action', { type: 'start_tournament' })}>첫 경기 시작</button> : <p>방장이 첫 경기를 시작하기를 기다리는 중입니다.</p>}
+      </div>}
+      {state.phase !== 'bracket' && <>
       {/* 상단 라운드 정보 */}
       <div className="glass-panel" style={{ padding: '16px 24px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
@@ -299,6 +306,7 @@ export const VoiceBattleView: React.FC<Props> = ({ room, myPlayerId }) => {
           )}
         </div>
       )}
+      </>}
     </div>
   );
 };

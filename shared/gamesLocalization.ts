@@ -13,85 +13,71 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
   'liar-game': {
     en: {
       title: '🤫 The Liar Game',
-      subtitle: 'Find the liar hiding among the citizens!',
-      description: 'Take turns asking hint questions around the table. Can the liar figure out the secret word and snatch victory?',
+      subtitle: 'Find the Liar who does not know the secret word.',
+      description: 'Find the Liar who does not know the secret word. The host sets 1–10 rounds (default 2). Each round has one nomination per player count, with no speaking time limit. The Liar may guess during discussion or voting: correct wins, incorrect loses. A tied vote or accusing a citizen lets the Liar win; catching the Liar grants one final guess.',
       rulesOverview: [
-        'All players receive a secret keyword, except for the Liar.',
-        'Players take turns asking each other questions with clever hints.',
-        'The Liar can attempt to guess the secret word at any moment to win.',
-        'At the end, everyone votes on who they think is the Liar.'
+        'The host sets 1–10 rounds (default 2). Each round has one nomination per player count, with no speaking time limit.',
+        'The Liar may guess during discussion or voting: correct wins, incorrect loses. A tied vote or accusing a citizen lets the Liar win; catching the Liar grants one final guess.'
       ],
       tags: ['Social Deduction', 'Bluffing', 'Must-Play', 'Voice Chat']
     },
     ja: {
       title: '🤫 ライアーゲーム',
-      subtitle: '市民の中に潜む嘘つきを見破れ！',
-      description: '円卓で質問リレー！ライアーはお題を推測して逆転できるか？スリル満点の心理戦パーティーゲーム。',
+      subtitle: '秘密のお題を知らないライアーを見つけよう。',
+      description: '秘密のお題を知らないライアーを見つけよう。 初期設定は2ラウンド。ホストが1〜10に変更できます。各ラウンドの指名回数は参加人数分で、発言時間の制限はありません。 ライアーは討論・投票中も回答可能。正解なら勝ち、不正解なら負け。同票・市民への最多票はライアーの勝ち。ライアーを指名すると最後の回答チャンスがあります。',
       rulesOverview: [
-        'ライアー以外の全プレイヤーに秘密のお題が配られます。',
-        '順番に他のプレイヤーを指名し、ヒントになる質問をします。',
-        'ライアーはお題を看破して逆転回答することが可能です。',
-        '全員の質問終了後、投票でライアーを暴き出します。'
+        '初期設定は2ラウンド。ホストが1〜10に変更できます。各ラウンドの指名回数は参加人数分で、発言時間の制限はありません。',
+        'ライアーは討論・投票中も回答可能。正解なら勝ち、不正解なら負け。同票・市民への最多票はライアーの勝ち。ライアーを指名すると最後の回答チャンスがあります。'
       ],
       tags: ['人狼', '心理戦', '定番', 'ボイス推奨']
     },
     'zh-TW': {
       title: '🤫 誰是臥底 (Liar Game)',
-      subtitle: '找出隱藏在市民之中的臥底！',
-      description: '圍繞圓桌進行提問接力！臥底能否猜出謎底關鍵詞絕地反擊？刺激的即時心理戰。',
+      subtitle: '找出不知道秘密題目的說謊者。',
+      description: '找出不知道秘密題目的說謊者。 預設2輪，房主可設1～10輪。每輪指名次數等於人數，發言不限時。 說謊者可在討論或投票時猜答案：猜對獲勝，猜錯落敗。同票或指認平民時說謊者獲勝；被指認後還有最後一次猜題機會。',
       rulesOverview: [
-        '除臥底外，所有玩家皆會收到相同的秘密關鍵字。',
-        '依序向其他玩家提問，給予微小提示。',
-        '臥底在遊戲中隨時可以嘗試猜出謎底以反敗為勝。',
-        '所有發言結束後，全體投票抓出臥底。'
+        '預設2輪，房主可設1～10輪。每輪指名次數等於人數，發言不限時。',
+        '說謊者可在討論或投票時猜答案：猜對獲勝，猜錯落敗。同票或指認平民時說謊者獲勝；被指認後還有最後一次猜題機會。'
       ],
       tags: ['陣營推理解謎', '心理戰', '派對必備', '語音推薦']
     },
     de: {
       title: '🤫 Das Lügner-Spiel',
-      subtitle: 'Entlarvt den Lügner unter den Bürgern!',
-      description: 'Reihum Fragen stellen! Kann der Lügner das geheime Wort erraten und das Spiel drehen?',
+      subtitle: 'Findet den Lügner, der das geheime Wort nicht kennt.',
+      description: 'Findet den Lügner, der das geheime Wort nicht kennt. Standard: 2 Runden, vom Host auf 1–10 einstellbar. Pro Runde gibt es so viele Wortmeldungen wie Spieler, ohne Zeitlimit. Der Lügner darf während Diskussion und Abstimmung raten: richtig gewinnt, falsch verliert. Gleichstand oder ein beschuldigter Bürger bedeutet Sieg des Lügners; wird er erkannt, darf er zuletzt noch einmal raten.',
       rulesOverview: [
-        'Alle Spieler bis auf den Lügner erhalten das geheime Wort.',
-        'Reihum stellt man anderen Spielern Hinweisfragen.',
-        'Der Lügner kann jederzeit versuchen, das Wort zu erraten.',
-        'Am Ende stimmt die Gruppe ab, wer der Lügner ist.'
+        'Standard: 2 Runden, vom Host auf 1–10 einstellbar. Pro Runde gibt es so viele Wortmeldungen wie Spieler, ohne Zeitlimit.',
+        'Der Lügner darf während Diskussion und Abstimmung raten: richtig gewinnt, falsch verliert. Gleichstand oder ein beschuldigter Bürger bedeutet Sieg des Lügners; wird er erkannt, darf er zuletzt noch einmal raten.'
       ],
       tags: ['Deduktion', 'Bluffen', 'Party', 'Voice-Chat']
     },
     pt: {
       title: '🤫 O Jogo do Mentiroso',
-      subtitle: 'Encontre o mentiroso entre os cidadãos!',
-      description: 'Façam perguntas em turnos! O mentiroso conseguirá descobrir a palavra secreta e virar o jogo?',
+      subtitle: 'Encontrem o mentiroso que não conhece a palavra secreta.',
+      description: 'Encontrem o mentiroso que não conhece a palavra secreta. São 2 rodadas por padrão, ajustáveis de 1 a 10. Cada rodada tem tantas indicações quanto jogadores, sem limite de fala. O mentiroso pode adivinhar durante a discussão ou votação: acerto vence, erro perde. Empate ou acusação de um cidadão dá vitória ao mentiroso; se descoberto, ele tem uma última tentativa.',
       rulesOverview: [
-        'Todos recebem a palavra secreta, exceto o Mentiroso.',
-        'Os jogadores fazem perguntas entre si dando dicas sutis.',
-        'O Mentiroso pode tentar adivinhar a palavra secreta a qualquer momento.',
-        'Ao final, todos votam em quem acreditam ser o Mentiroso.'
+        'São 2 rodadas por padrão, ajustáveis de 1 a 10. Cada rodada tem tantas indicações quanto jogadores, sem limite de fala.',
+        'O mentiroso pode adivinhar durante a discussão ou votação: acerto vence, erro perde. Empate ou acusação de um cidadão dá vitória ao mentiroso; se descoberto, ele tem uma última tentativa.'
       ],
       tags: ['Dedução Social', 'Blefe', 'Festa', 'Chat de Voz']
     },
     es: {
       title: '🤫 El Juego del Mentiroso',
-      subtitle: '¡Encuentra al mentiroso oculto entre los ciudadanos!',
-      description: '¡Ronda de preguntas con pistas! ¿Podrá el mentiroso adivinar la palabra secreta y ganar?',
+      subtitle: 'Encuentra al mentiroso que desconoce la palabra secreta.',
+      description: 'Encuentra al mentiroso que desconoce la palabra secreta. 2 rondas por defecto, configurables de 1 a 10. Cada ronda tiene tantas intervenciones como jugadores, sin límite de tiempo. El mentiroso puede responder durante el debate o la votación: acertar gana, fallar pierde. Un empate o acusar a un ciudadano le da la victoria; si es descubierto, tiene un último intento.',
       rulesOverview: [
-        'Todos reciben la palabra secreta, excepto el Mentiroso.',
-        'Los jugadores se hacen preguntas con pistas sutiles por turnos.',
-        'El Mentiroso puede intentar adivinar la palabra en cualquier momento.',
-        'Al final, todos votan para descubrir quién es el Mentiroso.'
+        '2 rondas por defecto, configurables de 1 a 10. Cada ronda tiene tantas intervenciones como jugadores, sin límite de tiempo.',
+        'El mentiroso puede responder durante el debate o la votación: acertar gana, fallar pierde. Un empate o acusar a un ciudadano le da la victoria; si es descubierto, tiene un último intento.'
       ],
       tags: ['Deducción', 'Engaño', 'Fiesta', 'Voz Recomendada']
     },
     fr: {
       title: '🤫 Le Jeu du Menteur',
-      subtitle: 'Démasquez le menteur caché parmi les citoyens !',
-      description: 'Posez des questions d\'indices à tour de rôle ! Le menteur découvrira-t-il le mot secret pour l\'emporter ?',
+      subtitle: 'Trouvez le menteur qui ignore le mot secret.',
+      description: 'Trouvez le menteur qui ignore le mot secret. 2 manches par défaut, réglables de 1 à 10. Chaque manche comporte autant de prises de parole que de joueurs, sans limite de temps. Le menteur peut répondre pendant le débat ou le vote : bonne réponse, victoire ; mauvaise réponse, défaite. Égalité ou accusation d’un citoyen : victoire du menteur. S’il est découvert, il dispose d’un dernier essai.',
       rulesOverview: [
-        'Tous les joueurs reçoivent le mot secret sauf le Menteur.',
-        'Posez des questions avec des indices subtils aux autres.',
-        'Le Menteur peut deviner le mot secret à tout moment.',
-        'Votez à la fin pour démasquer le Menteur.'
+        '2 manches par défaut, réglables de 1 à 10. Chaque manche comporte autant de prises de parole que de joueurs, sans limite de temps.',
+        'Le menteur peut répondre pendant le débat ou le vote : bonne réponse, victoire ; mauvaise réponse, défaite. Égalité ou accusation d’un citoyen : victoire du menteur. S’il est découvert, il dispose d’un dernier essai.'
       ],
       tags: ['Déduction Sociale', 'Bluff', 'Soirée', 'Vocal']
     }
@@ -181,80 +167,72 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
   'worldcup': {
     en: {
       title: '🏆 Ideal Matchup World Cup',
-      subtitle: 'Tournament battle with live community voting!',
-      description: 'Vote 1v1 with friends through intense knockout tournament brackets from Top 16 down to the grand championship!',
+      subtitle: 'A majority-vote favorites tournament.',
+      description: 'A majority-vote favorites tournament. Choose 4, 8, 16, 32, 64 or 128 entries; the bracket shrinks if the pack is smaller. No voting time limit. After everyone votes, the host confirms the majority winner and chooses only in a tie.',
       rulesOverview: [
-        'Two contenders face off on screen in a limited time showdown.',
-        'Live voting gauges dynamically shift until time expires.',
-        'The candidate with the majority vote advances to the next round.',
-        'A celebratory ceremony crowns the ultimate tournament winner!'
+        'Choose 4, 8, 16, 32, 64 or 128 entries; the bracket shrinks if the pack is smaller.',
+        'No voting time limit. After everyone votes, the host confirms the majority winner and chooses only in a tie.'
       ],
       tags: ['Voting', 'Tournament', 'World Cup', 'Custom Packs']
     },
     ja: {
       title: '🏆 理想の選択！トーナメントワールドカップ',
-      subtitle: 'みんなで投票する1対1勝ち抜きバトルトーナメント！',
-      description: 'ディスコードの仲間と1対1のマッチアップでリアルタイム投票！数々のカスタム画像パックに対応。',
+      subtitle: '多数決で進出する理想のワールドカップ！',
+      description: '多数決で進出する理想のワールドカップ！ 4・8・16・32・64・128枠から選択。候補不足なら規模を縮小します。 投票時間は無制限。全員の投票後にホストが確定し、最多票が進出。同票時のみホストが選びます。',
       rulesOverview: [
-        '2つの候補が画面に登場し、制限時間内にAかBに投票します。',
-        'リアルタイム得票ゲージが変動し、多数決で次のラウンドへ進出します。',
-        '決勝戦の勝者が決まると豪華な優勝セレモニーが行われます。'
+        '4・8・16・32・64・128枠から選択。候補不足なら規模を縮小します。',
+        '投票時間は無制限。全員の投票後にホストが確定し、最多票が進出。同票時のみホストが選びます。'
       ],
       tags: ['投票', 'ワールドカップ', 'トーナメント', 'カスタムパック']
     },
     'zh-TW': {
       title: '🏆 即時二選一 理想盃大賽',
-      subtitle: '全員即時投票的 1v1 錦標賽對決！',
-      description: '與好友一同觀看 1v1 對決並即時投票！支援自訂題庫包與多種圖片包。',
+      subtitle: '多數票晉級的理想世界盃！',
+      description: '多數票晉級的理想世界盃！ 可選4、8、16、32、64、128強，候選不足時縮小規模。 投票不限時。全員投票後由房主確認，多數票晉級，僅同票時由房主選擇。',
       rulesOverview: [
-        '畫面出現兩位候選項目，在時限內投票選擇 A 或 B。',
-        '即時得票率動態變化，多數決勝出者晉級下一輪。',
-        '決賽決出總冠軍後將舉行盛大的優勝慶祝！'
+        '可選4、8、16、32、64、128強，候選不足時縮小規模。',
+        '投票不限時。全員投票後由房主確認，多數票晉級，僅同票時由房主選擇。'
       ],
       tags: ['即時投票', '理想盃', '錦標賽', '自訂題庫']
     },
     'de': {
       title: "🏆 Ultimativer Matchup-Worldcup",
-      subtitle: "Echtzeit-Turnier mit Live-Community-Voting!",
-      description: "Wähle deinen Favoriten in jeder 1-gegen-1-Runde. Welcher Kandidat krönt sich zum Turniersieger?",
+      subtitle: 'Favoritenturnier mit Mehrheitsentscheid.',
+      description: 'Favoritenturnier mit Mehrheitsentscheid. 4, 8, 16, 32, 64 oder 128 Kandidaten; bei weniger Kandidaten wird das Feld verkleinert. Kein Zeitlimit. Nach allen Stimmen bestätigt der Host den Mehrheitssieger; nur bei Gleichstand entscheidet er selbst.',
       rulesOverview: [
-        "In jeder Runde treten zwei Kandidaten im Duell an.",
-        "Alle Teilnehmer stimmen per Klick live für ihren Favoriten ab.",
-        "Der Sieger zieht in die nächste Turnierrunde ein."
-],
+        '4, 8, 16, 32, 64 oder 128 Kandidaten; bei weniger Kandidaten wird das Feld verkleinert.',
+        'Kein Zeitlimit. Nach allen Stimmen bestätigt der Host den Mehrheitssieger; nur bei Gleichstand entscheidet er selbst.'
+      ],
       tags: ["Turnier","Voting","Diskussion","Party"]
     },
     'pt': {
       title: "🏆 Copa do Mundo de Confrontos",
-      subtitle: "Batalhas em chaves de torneio com votação ao vivo!",
-      description: "Escolha seu favorito em cada duelo 1v1. Quem será o grande campeão indiscutível?",
+      subtitle: 'Torneio de favoritos por maioria.',
+      description: 'Torneio de favoritos por maioria. Escolha 4, 8, 16, 32, 64 ou 128 candidatos; a chave diminui se faltarem opções. Sem limite de votação. Após todos votarem, o anfitrião confirma a maioria e só escolhe em caso de empate.',
       rulesOverview: [
-        "Dois candidatos se enfrentam a cada rodada eliminatória.",
-        "Todos os espectadores votam ao vivo na sua melhor opção.",
-        "O vencedor avança na chave até a grande final."
-],
+        'Escolha 4, 8, 16, 32, 64 ou 128 candidatos; a chave diminui se faltarem opções.',
+        'Sem limite de votação. Após todos votarem, o anfitrião confirma a maioria e só escolhe em caso de empate.'
+      ],
       tags: ["Torneio","Votação","Debate","Competitivo"]
     },
     'es': {
       title: "🏆 Mundial de Elecciones Definitivo",
-      subtitle: "¡Torneo eliminatorio con votaciones en directo!",
-      description: "Elige tu favorito en enfrentamientos cara a cara. ¿Qué candidato ganará la corona?",
+      subtitle: 'Torneo de favoritos por mayoría.',
+      description: 'Torneo de favoritos por mayoría. Elige 4, 8, 16, 32, 64 o 128 candidatos; el cuadro se reduce si faltan opciones. Sin límite de votación. Tras votar todos, el anfitrión confirma la mayoría y solo decide en caso de empate.',
       rulesOverview: [
-        "Dos candidatos compiten cara a cara en cada ronda.",
-        "Todos los jugadores votan en tiempo real por su preferido.",
-        "El candidato con más votos pasa a la siguiente fase."
-],
+        'Elige 4, 8, 16, 32, 64 o 128 candidatos; el cuadro se reduce si faltan opciones.',
+        'Sin límite de votación. Tras votar todos, el anfitrión confirma la mayoría y solo decide en caso de empate.'
+      ],
       tags: ["Torneo","Votación","Debate","Fiesta"]
     },
     'fr': {
       title: "🏆 Coupe du Monde des Duels",
-      subtitle: "Tournoi à élimination directe avec votes en direct !",
-      description: "Votez pour votre favori dans chaque duel en 1 contre 1. Qui sera sacré grand champion ?",
+      subtitle: 'Tournoi de favoris à la majorité.',
+      description: 'Tournoi de favoris à la majorité. Choisissez 4, 8, 16, 32, 64 ou 128 candidats ; le tableau diminue si nécessaire. Vote sans limite de temps. Après tous les votes, l’hôte confirme la majorité et ne choisit lui-même qu’en cas d’égalité.',
       rulesOverview: [
-        "Deux candidats s'affrontent à chaque duel éliminatoire.",
-        "L'ensemble des spectateurs vote en temps réel pour leur choix.",
-        "Le vainqueur se qualifie pour le tour suivant jusqu'au sacre."
-],
+        'Choisissez 4, 8, 16, 32, 64 ou 128 candidats ; le tableau diminue si nécessaire.',
+        'Vote sans limite de temps. Après tous les votes, l’hôte confirme la majorité et ne choisit lui-même qu’en cas d’égalité.'
+      ],
       tags: ["Tournoi","Votes","Débat","Ambiance"]
     }
   },
@@ -262,82 +240,72 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
   'snake-royale': {
     en: {
       title: '🐍 Snake Royale Arena',
-      subtitle: 'Classic snake battle! Be the last serpent slithering',
-      description: 'Eat apples to grow longer and force rivals to crash into your body! A shrinking electric storm forces intense survival action.',
+      subtitle: 'Survive the shrinking arena.',
+      description: 'Survive the shrinking arena. Maps scale with players: 2–4: 22×22; 5–8: 30×30; 9–12: 38×38. Apples grow your snake; dead bodies drop no apples. After 20 seconds, the safe zone shrinks one cell every 8 seconds. A head hitting a wall, body or danger zone is eliminated. One match; last survivor wins, simultaneous extinction is a draw.',
       rulesOverview: [
-        'Use arrow keys or WASD to navigate your snake.',
-        'Eat glowing food to grow longer and speed up.',
-        'Crashing into walls or rival snake bodies will eliminate you.',
-        'Last snake surviving wins the crown!'
+        'Maps scale with players: 2–4: 22×22; 5–8: 30×30; 9–12: 38×38. Apples grow your snake; dead bodies drop no apples.',
+        'After 20 seconds, the safe zone shrinks one cell every 8 seconds. A head hitting a wall, body or danger zone is eliminated. One match; last survivor wins, simultaneous extinction is a draw.'
       ],
       tags: ['Survival', 'Battle Royale', 'Action', 'Skill']
     },
     ja: {
       title: '🐍 スネーク・バトルロイヤル',
-      subtitle: '生き残れ！最後の1匹を目指すヘビサバイバル',
-      description: 'リンゴを食べて体を伸ばし、相手の頭を自分の胴体に激突させろ！電磁嵐が迫る白熱のバトルロイヤル。',
+      subtitle: '縮小するエリアで最後まで生き残ろう。',
+      description: '縮小するエリアで最後まで生き残ろう。 2〜4人は22×22、5〜8人は30×30、9〜12人は38×38。リンゴで成長し、死んだ体からリンゴは出ません。 20秒後から8秒ごとに安全地帯が1マス縮小。頭が壁・体・危険地帯に触れると脱落。1試合制で最後の生存者が勝利、同時全滅は引き分けです。',
       rulesOverview: [
-        '十字キーやWASDでヘビを直感操作。',
-        'リンゴを食べて体を大きく成長させます。',
-        '壁や他のヘビの体に頭が当たると即脱落。',
-        '最後まで生き残った最後の1匹が勝者です！'
+        '2〜4人は22×22、5〜8人は30×30、9〜12人は38×38。リンゴで成長し、死んだ体からリンゴは出ません。',
+        '20秒後から8秒ごとに安全地帯が1マス縮小。頭が壁・体・危険地帯に触れると脱落。1試合制で最後の生存者が勝利、同時全滅は引き分けです。'
       ],
       tags: ['スネーク', 'アクション', 'サバイバル', '白熱']
     },
     'zh-TW': {
       title: '🐍 貪食蛇大逃殺',
-      subtitle: '經典大逃殺！爭奪最後一條存活的神蛇',
-      description: '吃蘋果讓身軀不斷變長，逼迫對手撞上你的身體！毒圈逐漸縮小的極限生存戰。',
+      subtitle: '在逐漸縮小的場地中生存。',
+      description: '在逐漸縮小的場地中生存。 2～4人：22×22；5～8人：30×30；9～12人：38×38。吃蘋果可變長，死亡身體不掉蘋果。 20秒後開始，每8秒安全區縮小一格。頭碰牆、身體或危險區即淘汰。單局最後生存者獲勝，同時全滅則平手。',
       rulesOverview: [
-        '使用方向鍵或 WASD 操控貪食蛇移動。',
-        '吃下發光食物以增長體積並加速。',
-        '撞上牆壁或其他蛇的身體將被立即淘汰。',
-        '堅持到最後的唯一倖存者奪得皇冠！'
+        '2～4人：22×22；5～8人：30×30；9～12人：38×38。吃蘋果可變長，死亡身體不掉蘋果。',
+        '20秒後開始，每8秒安全區縮小一格。頭碰牆、身體或危險區即淘汰。單局最後生存者獲勝，同時全滅則平手。'
       ],
       tags: ['大逃殺', '極限生存', '動作競技', '技巧']
     },
     'de': {
       title: "🐍 Schlangen-Battle-Royale",
-      subtitle: "Klassisches Schlangen-Duell! Sei die letzte überlebende Schlange",
-      description: "Friss Äpfel, wachse heran und bringe deine Freunde zum Zusammenstoß! Rasanter Retro-Mehrspieler-Spaß.",
+      subtitle: 'Überlebt die schrumpfende Arena.',
+      description: 'Überlebt die schrumpfende Arena. Kartengröße: 2–4 Spieler: 22×22; 5–8: 30×30; 9–12: 38×38. Äpfel verlängern die Schlange; tote Körper lassen keine Äpfel fallen. Nach 20 Sekunden schrumpft die sichere Zone alle 8 Sekunden um ein Feld. Kopfkontakt mit Wand, Körper oder Gefahrenzone eliminiert. Eine Partie; letzter Überlebender gewinnt, gleichzeitiges Aus bedeutet Unentschieden.',
       rulesOverview: [
-        "Steuere deine Schlange mit Pfeiltasten oder WASD.",
-        "Friss Äpfel, um länger zu werden und das Spielfeld zu dominieren.",
-        "Weiche Wänden und gegnerischen Körpern aus, um zu überleben."
-],
+        'Kartengröße: 2–4 Spieler: 22×22; 5–8: 30×30; 9–12: 38×38. Äpfel verlängern die Schlange; tote Körper lassen keine Äpfel fallen.',
+        'Nach 20 Sekunden schrumpft die sichere Zone alle 8 Sekunden um ein Feld. Kopfkontakt mit Wand, Körper oder Gefahrenzone eliminiert. Eine Partie; letzter Überlebender gewinnt, gleichzeitiges Aus bedeutet Unentschieden.'
+      ],
       tags: ["Battle Royale","Retro","Reflexe","Arcade"]
     },
     'pt': {
       title: "🐍 Arena Snake Battle Royale",
-      subtitle: "Batalha clássica de cobras! Seja a última serpente viva",
-      description: "Devore maçãs, aumente seu tamanho e bloqueie seus rivais nesta batalha eletrizante.",
+      subtitle: 'Sobreviva à arena que encolhe.',
+      description: 'Sobreviva à arena que encolhe. Mapas: 2–4 jogadores: 22×22; 5–8: 30×30; 9–12: 38×38. Maçãs aumentam a cobra; corpos mortos não deixam maçãs. Após 20 segundos, a zona segura encolhe uma célula a cada 8 segundos. Bater a cabeça na parede, corpo ou zona perigosa elimina. Partida única; último sobrevivente vence, eliminação simultânea de todos é empate.',
       rulesOverview: [
-        "Controle sua serpente com teclado ou toques de navegação.",
-        "Coma maçãs brilhantes para aumentar o comprimento do seu corpo.",
-        "Evite colidir com paredes ou outras cobras para não ser eliminado."
-],
+        'Mapas: 2–4 jogadores: 22×22; 5–8: 30×30; 9–12: 38×38. Maçãs aumentam a cobra; corpos mortos não deixam maçãs.',
+        'Após 20 segundos, a zona segura encolhe uma célula a cada 8 segundos. Bater a cabeça na parede, corpo ou zona perigosa elimina. Partida única; último sobrevivente vence, eliminação simultânea de todos é empate.'
+      ],
       tags: ["Battle Royale","Cobrinha","Reflexos","Competitivo"]
     },
     'es': {
       title: "🐍 Arena Snake Battle Royale",
-      subtitle: "¡Batalla clásica de serpientes! Sobrevive hasta el final",
-      description: "Come manzanas, crece sin parar y encierra a tus oponentes en una arena multijugador intensa.",
+      subtitle: 'Sobrevive en la arena que se encoge.',
+      description: 'Sobrevive en la arena que se encoge. Mapas: 2–4 jugadores: 22×22; 5–8: 30×30; 9–12: 38×38. Las manzanas alargan la serpiente; los cuerpos muertos no dejan manzanas. Tras 20 segundos, la zona segura se reduce una casilla cada 8 segundos. Chocar de cabeza con pared, cuerpo o zona peligrosa elimina. Partida única: gana el último superviviente; eliminación simultánea de todos es empate.',
       rulesOverview: [
-        "Mueve tu serpiente usando las flechas o teclas WASD.",
-        "Devora manzanas para aumentar tu longitud y bloquear caminos.",
-        "Evita chocar contra los bordes o el cuerpo de otros rivales."
-],
+        'Mapas: 2–4 jugadores: 22×22; 5–8: 30×30; 9–12: 38×38. Las manzanas alargan la serpiente; los cuerpos muertos no dejan manzanas.',
+        'Tras 20 segundos, la zona segura se reduce una casilla cada 8 segundos. Chocar de cabeza con pared, cuerpo o zona peligrosa elimina. Partida única: gana el último superviviente; eliminación simultánea de todos es empate.'
+      ],
       tags: ["Battle Royale","Retro","Reflejos","Multijugador"]
     },
     'fr': {
       title: "🐍 Snake Battle Royale Arena",
-      subtitle: "Combattez dans l'arène ! Soyez le dernier serpent en vie",
-      description: "Mangez des pommes, grandissez et piégez vos adversaires dans ce classique rétro multijoueur.",
+      subtitle: 'Survivez dans une arène qui rétrécit.',
+      description: 'Survivez dans une arène qui rétrécit. Cartes : 2–4 joueurs : 22×22 ; 5–8 : 30×30 ; 9–12 : 38×38. Les pommes allongent le serpent ; les corps morts ne laissent aucune pomme. Après 20 secondes, la zone sûre rétrécit d’une case toutes les 8 secondes. Un choc de tête contre un mur, un corps ou la zone dangereuse élimine. Partie unique ; dernier survivant gagnant, élimination simultanée de tous : égalité.',
       rulesOverview: [
-        "Pilotez votre serpent à l'aide des touches directionnelles.",
-        "Mangez des pommes pour allonger votre corps et bloquer les rivaux.",
-        "Évitez de percuter les parois et les queues des autres serpents."
-],
+        'Cartes : 2–4 joueurs : 22×22 ; 5–8 : 30×30 ; 9–12 : 38×38. Les pommes allongent le serpent ; les corps morts ne laissent aucune pomme.',
+        'Après 20 secondes, la zone sûre rétrécit d’une case toutes les 8 secondes. Un choc de tête contre un mur, un corps ou la zone dangereuse élimine. Partie unique ; dernier survivant gagnant, élimination simultanée de tous : égalité.'
+      ],
       tags: ["Battle Royale","Rétro","Reflexes","Survie"]
     }
   },
@@ -586,79 +554,72 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
   'voice-battle': {
     en: {
       title: '🎙️ Voice Mimic 1v1 Battle',
-      subtitle: 'Listen to iconic voice clips & perform on mic!',
-      description: 'Tournament brackets matching! Listen to iconic anime, gaming, and movie voice clips and perform live. Spectators vote in real-time!',
+      subtitle: 'Voice impressions in a knockout tournament.',
+      description: 'Voice impressions in a knockout tournament. View the full bracket before starting. Byes fill uneven brackets. Two players perform in turn; everyone else votes. Winners advance, losers spectate and vote. Ties replay with a new mission; three consecutive ties or no audience are decided by lot. Leaving is a forfeit. The final winner is champion.',
       rulesOverview: [
-        'Players enter 1v1 tournament brackets with character lines played.',
-        'Both contenders mimic the voice line on their microphones.',
-        'All spectators vote live for the most accurate performance.'
+        'View the full bracket before starting. Byes fill uneven brackets.',
+        'Two players perform in turn; everyone else votes. Winners advance, losers spectate and vote. Ties replay with a new mission; three consecutive ties or no audience are decided by lot. Leaving is a forfeit. The final winner is champion.'
       ],
       tags: ['Voice Battle', 'Audition', 'Anime & Games', 'Hilarious']
     },
     ja: {
       title: '🎙️ 声真似 1v1 トーナメント',
-      subtitle: '本家の音声を聴いてシンクロ率で対決！',
-      description: '1対1トーナメント！アニメ・ゲーム・名言の名セリフ音声を聞いてマイクで全力声真似。観戦者がリアルタイム投票！',
+      subtitle: 'トーナメントで声まね対決！',
+      description: 'トーナメントで声まね対決！ 開始前に全対戦表を公開し、人数が合わない場合は不戦勝を設けます。 2人が順番に披露し、他の参加者が投票。勝者は進出、敗者は観戦・投票。同票は新ミッションで再戦し、3回連続同票や観客不在は抽選。退出は棄権、決勝勝者が優勝です。',
       rulesOverview: [
-        '1対1の対戦組み合わせが組まれ、ミッション音声が再生されます。',
-        '2人の対戦者が順番にマイクで声真似を披露します。',
-        '他の観戦者全員がリアルタイムでより似ていた方に投票します。'
+        '開始前に全対戦表を公開し、人数が合わない場合は不戦勝を設けます。',
+        '2人が順番に披露し、他の参加者が投票。勝者は進出、敗者は観戦・投票。同票は新ミッションで再戦し、3回連続同票や観客不在は抽選。退出は棄権、決勝勝者が優勝です。'
       ],
       tags: ['声真似', 'オーディション', 'ボイスバトル', '爆笑']
     },
     'zh-TW': {
       title: '🎙️ 聲優模仿 1v1 錦標賽',
-      subtitle: '聆聽經典原聲，麥克風同台飆戲對決！',
-      description: '1對1錦標賽配對！聆聽動漫、遊戲與電影經典名台詞原聲並即時模仿，全場觀眾盲測即時投票！',
+      subtitle: '依淘汰賽對戰表進行聲音模仿對決。',
+      description: '依淘汰賽對戰表進行聲音模仿對決。 開賽前公開完整對戰表，人數不足的席位採輪空晉級。 兩人依序表演，其餘玩家投票。勝者晉級，敗者觀戰投票。同票換題重賽，連續3次同票或無觀眾時抽籤。離場視為棄權，決賽勝者奪冠。',
       rulesOverview: [
-        '系統安排 1對1 對戰表並播放指定台詞原音。',
-        '兩位選手依序開啟麥克風進行聲音模仿。',
-        '其他所有觀眾即時投票選出模仿最傳神的選手。'
+        '開賽前公開完整對戰表，人數不足的席位採輪空晉級。',
+        '兩人依序表演，其餘玩家投票。勝者晉級，敗者觀戰投票。同票換題重賽，連續3次同票或無觀眾時抽籤。離場視為棄權，決賽勝者奪冠。'
       ],
       tags: ['聲音模仿', '海選對決', '聲優挑戰', '派對爆笑']
     },
     'de': {
       title: "🎙️ Stimmen-Imitations-Duell 1v1",
-      subtitle: "Höre legendäre Zitate und imitiere sie live am Mikrofon!",
-      description: "1v1-Turnierkämpfe! Höre Kult-Zitate aus Animes, Games und Filmen und parodiere sie live. Das Publikum stimmt ab!",
+      subtitle: 'Stimmenimitationen im K.-o.-Turnier.',
+      description: 'Stimmenimitationen im K.-o.-Turnier. Der gesamte Turnierbaum wird vorab gezeigt; Freilose gleichen die Teilnehmerzahl aus. Zwei Spieler treten nacheinander an, alle anderen stimmen ab. Sieger kommen weiter, Verlierer schauen zu und stimmen mit. Gleichstand: neue Aufgabe; dreimal Gleichstand oder kein Publikum: Losentscheid. Verlassen gilt als Aufgabe. Der Finalsieger gewinnt.',
       rulesOverview: [
-        "Zwei Spieler treten im Bracket gegeneinander an.",
-        "Beide imitieren nacheinander das vorgegebene Audiosignal.",
-        "Das gesamte Publikum stimmt in Echtzeit für die beste Darbietung."
-],
+        'Der gesamte Turnierbaum wird vorab gezeigt; Freilose gleichen die Teilnehmerzahl aus.',
+        'Zwei Spieler treten nacheinander an, alle anderen stimmen ab. Sieger kommen weiter, Verlierer schauen zu und stimmen mit. Gleichstand: neue Aufgabe; dreimal Gleichstand oder kein Publikum: Losentscheid. Verlassen gilt als Aufgabe. Der Finalsieger gewinnt.'
+      ],
       tags: ["Parodie","Stimmen","Duell","Lachen"]
     },
     'pt': {
       title: "🎙️ Batalha de Imitação de Voz 1v1",
-      subtitle: "Ouça falas clássicas e imite ao vivo no microfone!",
-      description: "Chaves de torneio 1v1! Escute citações famosas de animes, jogos e filmes e mostre seu talento. O público decide!",
+      subtitle: 'Imitações de voz em um torneio eliminatório.',
+      description: 'Imitações de voz em um torneio eliminatório. Veja a chave completa antes de começar; vagas vazias dão avanço automático. Dois jogadores se apresentam e os demais votam. Vencedores avançam, perdedores assistem e votam. Empates repetem com nova missão; três empates seguidos ou ausência de público levam a sorteio. Sair é desistir. O vencedor da final é campeão.',
       rulesOverview: [
-        "O sistema define duelos 1v1 e toca o áudio original de referência.",
-        "Os dois competidores se revezam imitando a voz no microfone.",
-        "Todos os espectadores votam ao vivo na imitação mais engraçada."
-],
+        'Veja a chave completa antes de começar; vagas vazias dão avanço automático.',
+        'Dois jogadores se apresentam e os demais votam. Vencedores avançam, perdedores assistem e votam. Empates repetem com nova missão; três empates seguidos ou ausência de público levam a sorteio. Sair é desistir. O vencedor da final é campeão.'
+      ],
       tags: ["Imitação","Voz","Duelo 1v1","Humor"]
     },
     'es': {
       title: "🎙️ Duelo de Imitación de Voces 1v1",
-      subtitle: "¡Escucha frases legendarias e imítalas en vivo al micrófono!",
-      description: "¡Torneo eliminatorio 1 contra 1! Reproduce líneas icónicas de anime, videojuegos y cine. ¡La audiencia vota!",
+      subtitle: 'Imitaciones de voz en un torneo eliminatorio.',
+      description: 'Imitaciones de voz en un torneo eliminatorio. Consulta el cuadro completo antes de empezar; las plazas vacías dan pase automático. Dos jugadores actúan por turnos y los demás votan. El ganador avanza y el perdedor observa y vota. Empate: nueva misión; tres empates seguidos o ausencia de público: sorteo. Salir es abandonar. El ganador de la final es campeón.',
       rulesOverview: [
-        "El sistema organiza enfrentamientos 1v1 y reproduce el audio original.",
-        "Ambos rivales abren el micrófono por turnos para imitar la voz.",
-        "El resto de los participantes vota en directo quién lo hizo mejor."
-],
+        'Consulta el cuadro completo antes de empezar; las plazas vacías dan pase automático.',
+        'Dos jugadores actúan por turnos y los demás votan. El ganador avanza y el perdedor observa y vota. Empate: nueva misión; tres empates seguidos o ausencia de público: sorteo. Salir es abandonar. El ganador de la final es campeón.'
+      ],
       tags: ["Imitación","Doblaje","Duelo","Cómico"]
     },
     'fr': {
       title: "🎙️ Duel d'Imitation Vocale 1v1",
-      subtitle: "Écoutez des répliques cultes et imitez-les en direct !",
-      description: "Tournoi 1 contre 1 ! Écoutez des extraits légendaires d'animes, de jeux et de films, puis imitez-les au micro.",
+      subtitle: 'Imitations vocales en tournoi à élimination directe.',
+      description: 'Imitations vocales en tournoi à élimination directe. Consultez tout le tableau avant de commencer ; les places vides donnent une qualification automatique. Deux joueurs passent à tour de rôle, les autres votent. Les gagnants avancent ; les perdants regardent et votent. Égalité : nouvelle mission ; trois égalités de suite ou aucun public : tirage au sort. Quitter vaut abandon. Le gagnant de la finale est champion.',
       rulesOverview: [
-        "Le système tire au sort un match 1v1 et joue l'extrait sonore officiel.",
-        "Les deux candidats imitent la voix tour à tour au micro.",
-        "Le public vote instantanément pour la performance la plus réussie."
-],
+        'Consultez tout le tableau avant de commencer ; les places vides donnent une qualification automatique.',
+        'Deux joueurs passent à tour de rôle, les autres votent. Les gagnants avancent ; les perdants regardent et votent. Égalité : nouvelle mission ; trois égalités de suite ou aucun public : tirage au sort. Quitter vaut abandon. Le gagnant de la finale est champion.'
+      ],
       tags: ["Imitation","Doublage","Tournoi","Fou rire"]
     }
   },
@@ -746,79 +707,72 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
   'bomb-party': {
     en: {
       title: '💣 Word Bomb Party',
-      subtitle: 'Pass the ticking bomb with matching words!',
-      description: 'A bomb is ticking down with a random syllable or category! Say a matching word to pass the bomb before it blows up in your hands!',
+      subtitle: 'A word bomb that gets faster every turn.',
+      description: 'A word bomb that gets faster every turn. Enter an unused word of at least two characters containing the given syllable to pass the bomb. Starts at 10 seconds, decreasing by 0.5 each turn to a 0.5-second minimum. Each pass resets the timer. Explosion eliminates immediately; a majority challenge from other players eliminates the last submitter. Last survivor wins.',
       rulesOverview: [
-        'A random syllable or prompt is displayed on screen.',
-        'Type or shout a valid word containing the letters.',
-        'Pass the bomb to the next victim before the fuse runs out.'
+        'Enter an unused word of at least two characters containing the given syllable to pass the bomb.',
+        'Starts at 10 seconds, decreasing by 0.5 each turn to a 0.5-second minimum. Each pass resets the timer. Explosion eliminates immediately; a majority challenge from other players eliminates the last submitter. Last survivor wins.'
       ],
       tags: ['Quick Thinking', 'Vocabulary', 'Panic', 'Action']
     },
     ja: {
       title: '💣 ワード爆弾パニック',
-      subtitle: '爆発する前に条件に合う単語を言ってパス！',
-      description: '画面の中で導火線が燃え盛る爆弾！指定された文字を含む言葉を素早く叫んで隣の人にパスしよう。',
+      subtitle: 'ターンごとに速くなる単語爆弾！',
+      description: 'ターンごとに速くなる単語爆弾！ 指定文字を含む未使用の2文字以上の単語で爆弾を渡します。 最初は10秒、毎ターン0.5秒ずつ短くなり最低0.5秒。渡すたびタイマーを再設定。爆発で即脱落、他の参加者の過半数が単語を不正と判定しても脱落。最後の生存者が勝利。',
       rulesOverview: [
-        '画面にお題となる文字やカテゴリーが表示されます。',
-        '条件に合う正しい単語を入力または発言。',
-        '爆発する前に次のプレイヤーへ爆弾を押し付けろ！'
+        '指定文字を含む未使用の2文字以上の単語で爆弾を渡します。',
+        '最初は10秒、毎ターン0.5秒ずつ短くなり最低0.5秒。渡すたびタイマーを再設定。爆発で即脱落、他の参加者の過半数が単語を不正と判定しても脱落。最後の生存者が勝利。'
       ],
       tags: ['爆弾ゲーム', '語彙力', 'パニック', '早押し']
     },
     'zh-TW': {
       title: '💣 單字炸彈接力',
-      subtitle: '引信燃燒中！輸入指定單字即刻轉移炸彈',
-      description: '炸彈隨時可能引爆！快速輸入包含指定字根的詞語，在炸彈爆炸前將危機轉嫁給下個倒楣鬼。',
+      subtitle: '每回合加速的文字炸彈！',
+      description: '每回合加速的文字炸彈！ 輸入含指定字、至少兩字且未用過的詞即可傳遞炸彈。 首回合10秒，每回合減0.5秒，最低0.5秒。傳遞後重新計時。爆炸即淘汰；其他玩家過半數質疑詞語時，提交者淘汰。最後生存者獲勝。',
       rulesOverview: [
-        '螢幕上隨機顯示指定字母或字根。',
-        '在時限內輸入包含該字根的合法單字。',
-        '成功輸入後立即將炸彈傳遞給下一位玩家！'
+        '輸入含指定字、至少兩字且未用過的詞即可傳遞炸彈。',
+        '首回合10秒，每回合減0.5秒，最低0.5秒。傳遞後重新計時。爆炸即淘汰；其他玩家過半數質疑詞語時，提交者淘汰。最後生存者獲勝。'
       ],
       tags: ['炸彈接力', '詞彙挑戰', '極速反應', '緊張刺激']
     },
     'de': {
       title: "💣 Wort-Bomben-Party",
-      subtitle: "Gib die tickende Bombe mit passenden Wörtern weiter!",
-      description: "Die Lunte brennt! Nenne blitzschnell ein Wort mit den vorgegebenen Buchstaben, bevor die Bombe explodiert!",
+      subtitle: 'Eine Wortbombe, die jede Runde schneller wird.',
+      description: 'Eine Wortbombe, die jede Runde schneller wird. Ein unbenutztes Wort mit mindestens zwei Zeichen und der vorgegebenen Silbe gibt die Bombe weiter. Start bei 10 Sekunden, pro Zug 0,5 weniger bis mindestens 0,5. Jede Weitergabe startet die Uhr neu. Explosion eliminiert sofort; eine Mehrheit der anderen kann ein ungültiges Wort ahnden. Letzter Überlebender gewinnt.',
       rulesOverview: [
-        "Eine Silbe oder ein Buchstabenkürzel erscheint auf dem Bildschirm.",
-        "Tippe schnell ein gültiges Wort ein, das diese Buchstaben enthält.",
-        "Gib die Bombe rechtzeitig an den nächsten Spieler weiter."
-],
+        'Ein unbenutztes Wort mit mindestens zwei Zeichen und der vorgegebenen Silbe gibt die Bombe weiter.',
+        'Start bei 10 Sekunden, pro Zug 0,5 weniger bis mindestens 0,5. Jede Weitergabe startet die Uhr neu. Explosion eliminiert sofort; eine Mehrheit der anderen kann ein ungültiges Wort ahnden. Letzter Überlebender gewinnt.'
+      ],
       tags: ["Schnelligkeit","Wortschatz","Panik","Action"]
     },
     'pt': {
       title: "💣 Festa da Bomba de Palavras",
-      subtitle: "Passe a bomba-relógio digitando a palavra correta!",
-      description: "O pavio está queimando! Digite uma palavra válida contendo a sílaba antes que a bomba exploda nas suas mãos!",
+      subtitle: 'Uma bomba de palavras cada vez mais rápida.',
+      description: 'Uma bomba de palavras cada vez mais rápida. Digite uma palavra inédita de ao menos dois caracteres contendo a sílaba indicada para passar a bomba. Começa em 10 segundos e diminui 0,5 por turno até 0,5. Cada passe reinicia o cronômetro. Explosão elimina; contestação pela maioria dos demais elimina quem enviou a palavra. Último sobrevivente vence.',
       rulesOverview: [
-        "Uma sílaba ou letra é exibida no centro da tela.",
-        "Digite uma palavra válida contendo a combinação indicada.",
-        "Passe a bomba adiante antes que o tempo se esgote."
-],
+        'Digite uma palavra inédita de ao menos dois caracteres contendo a sílaba indicada para passar a bomba.',
+        'Começa em 10 segundos e diminui 0,5 por turno até 0,5. Cada passe reinicia o cronômetro. Explosão elimina; contestação pela maioria dos demais elimina quem enviou a palavra. Último sobrevivente vence.'
+      ],
       tags: ["Bomba","Vocabulário","Pânico","Agilidade"]
     },
     'es': {
       title: "💣 Bomba de Palabras Contrarreloj",
-      subtitle: "¡Pasa la bomba hirviente diciendo palabras válidas!",
-      description: "¡La mecha se agota! Di o escribe una palabra que contenga la combinación exigida antes de que vuele por los aires.",
+      subtitle: 'Una bomba de palabras cada vez más rápida.',
+      description: 'Una bomba de palabras cada vez más rápida. Escribe una palabra no usada de al menos dos caracteres con la sílaba indicada para pasar la bomba. Empieza en 10 segundos y baja 0,5 por turno hasta 0,5. Cada pase reinicia el reloj. La explosión elimina; una impugnación mayoritaria de los demás elimina al autor de la palabra. Gana el último superviviente.',
       rulesOverview: [
-        "Aparece en pantalla una sílaba o combinación de letras aleatoria.",
-        "Introduce una palabra válida que contenga esas letras.",
-        "Pasa la bomba al siguiente jugador antes de la explosión."
-],
+        'Escribe una palabra no usada de al menos dos caracteres con la sílaba indicada para pasar la bomba.',
+        'Empieza en 10 segundos y baja 0,5 por turno hasta 0,5. Cada pase reinicia el reloj. La explosión elimina; una impugnación mayoritaria de los demás elimina al autor de la palabra. Gana el último superviviente.'
+      ],
       tags: ["Bomba","Vocabulario","Tensión","Reflejos"]
     },
     'fr': {
       title: "💣 Passe la Bombe de Mots",
-      subtitle: "Débarrassez-vous de la bombe avant qu'elle n'explose !",
-      description: "La mèche brûle ! Trouvez un mot contenant les lettres imposées pour passer la bombe au suivant avant le bang !",
+      subtitle: 'Une bombe de mots toujours plus rapide.',
+      description: 'Une bombe de mots toujours plus rapide. Saisissez un mot inédit d’au moins deux caractères contenant la syllabe indiquée pour passer la bombe. Départ à 10 secondes, puis 0,5 de moins par tour jusqu’à 0,5. Chaque passe relance le chrono. Explosion : élimination immédiate ; contestation majoritaire des autres : élimination de l’auteur. Le dernier survivant gagne.',
       rulesOverview: [
-        "Une syllabe ou combinaison de lettres s'affiche à l'écran.",
-        "Tapez immédiatement un mot valide contenant cette syllabe.",
-        "Transmettez la bombe au joueur suivant avant l'explosion."
-],
+        'Saisissez un mot inédit d’au moins deux caractères contenant la syllabe indiquée pour passer la bombe.',
+        'Départ à 10 secondes, puis 0,5 de moins par tour jusqu’à 0,5. Chaque passe relance le chrono. Explosion : élimination immédiate ; contestation majoritaire des autres : élimination de l’auteur. Le dernier survivant gagne.'
+      ],
       tags: ["Bombe","Vocabulaire","Panique","Réflexes"]
     }
   },
@@ -1466,79 +1420,72 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
   'five-sec-rule': {
     en: {
       title: '⏱️ 3-Second Rule Speed Challenge',
-      subtitle: 'Name 3 things in 3 seconds flat!',
-      description: '"Name 3 pizza toppings!", "3 excuses for being late!" Shout them out before the 3-second hourglass runs dry!',
+      subtitle: 'Type together for 3 seconds, then vote for 5 seconds.',
+      description: 'Type together for 3 seconds, then vote for 5 seconds. Everyone has 3 seconds to type three answers. Only the first submission is judged; no answer skips the question. Other players vote for 5 seconds. At least one approval and approvals ≥ rejections awards 10 points; no votes awards 0. Questions advance automatically; total points determine ranking.',
       rulesOverview: [
-        'A fast prompt requiring 3 specific answers.',
-        'You only have 3 seconds on the timer!',
-        'The audience judges whether your responses are valid.'
+        'Everyone has 3 seconds to type three answers. Only the first submission is judged; no answer skips the question.',
+        'Other players vote for 5 seconds. At least one approval and approvals ≥ rejections awards 10 points; no votes awards 0. Questions advance automatically; total points determine ranking.'
       ],
       tags: ['Speed', 'Reflexes', 'Panic', 'Hilarious']
     },
     ja: {
       title: '⏱️ 3秒ルール・脳停止スピード',
-      subtitle: '3秒以内に指定された単語を3つ連続で言え！',
-      description: '「ピザのトッピング3つ！」「遅刻の言い訳3つ！」砂時計が落ちる前にマイクで叫べ！究極のスピードパニック。',
+      subtitle: '3秒で同時入力、その後5秒で判定！',
+      description: '3秒で同時入力、その後5秒で判定！ 全員が3秒以内に3つの答えを入力。最初の回答だけを判定し、回答なしなら次の問題へ進みます。 回答者以外が5秒間投票。賛成1票以上かつ反対以上で10点、投票なしは0点。自動進行し合計点で順位を決めます。',
       rulesOverview: [
-        'お題に対して3秒以内に3つのワードを回答。',
-        'マイクに向かって詰まらずに答えられるか？',
-        '観客が「認定」か「不認定」をリアルタイム判定！'
+        '全員が3秒以内に3つの答えを入力。最初の回答だけを判定し、回答なしなら次の問題へ進みます。',
+        '回答者以外が5秒間投票。賛成1票以上かつ反対以上で10点、投票なしは0点。自動進行し合計点で順位を決めます。'
       ],
       tags: ['3秒ルール', '早口', 'パニック', '爆笑']
     },
     'zh-TW': {
       title: '⏱️ 3秒極限腦力風暴',
-      subtitle: '3秒之內連續說出 3 個指定答案！',
-      description: '「說出3種披薩配料！」「3個遲到的藉口！」在沙漏漏完前立刻開麥大聲喊出來，挑戰極限手速與大腦反應！',
+      subtitle: '3秒同步輸入，接著5秒投票！',
+      description: '3秒同步輸入，接著5秒投票！ 所有人須在3秒內輸入三個答案。只評判第一份提交；無人提交則跳至下一題。 答題者以外的玩家投票5秒。至少1票認可且認可不少於否決，得10分；無票得0分。自動進入下一題，以總分排名。',
       rulesOverview: [
-        '題目要求在3秒內給出3個符合條件的單字。',
-        '倒數計時極速流逝，考驗大腦與嘴速極限。',
-        '全體聽眾即時投票認證是否答對！'
+        '所有人須在3秒內輸入三個答案。只評判第一份提交；無人提交則跳至下一題。',
+        '答題者以外的玩家投票5秒。至少1票認可且認可不少於否決，得10分；無票得0分。自動進入下一題，以總分排名。'
       ],
       tags: ['3秒快問快答', '反應力', '緊張刺激', '派對爆笑']
     },
     'de': {
       title: "⏱️ 3-Sekunden-Regel Geschwindigkeits-Challenge",
-      subtitle: "Nenne 3 Dinge in nur 3 Sekunden!",
-      description: "\"Nenne 3 Pizzabeläge!\", \"3 Ausreden fürs Zuspätkommen!\" Rufe sie heraus, bevor die 3-Sekunden-Sanduhr abläuft!",
+      subtitle: '3 Sekunden gemeinsam tippen, danach 5 Sekunden abstimmen.',
+      description: '3 Sekunden gemeinsam tippen, danach 5 Sekunden abstimmen. Alle haben 3 Sekunden für drei Antworten. Nur die erste Einsendung zählt; ohne Antwort folgt die nächste Frage. Die anderen stimmen 5 Sekunden ab. Mindestens eine Zustimmung und mindestens so viele Ja- wie Nein-Stimmen ergeben 10 Punkte; keine Stimmen: 0. Automatischer Fragenwechsel, Rangliste nach Gesamtpunkten.',
       rulesOverview: [
-        "Eine schnelle Aufgabe, die 3 spezifische Begriffe erfordert.",
-        "Du hast genau 3 Sekunden auf der Uhr!",
-        "Das Publikum entscheidet in Echtzeit, ob die Antworten gültig sind."
-],
+        'Alle haben 3 Sekunden für drei Antworten. Nur die erste Einsendung zählt; ohne Antwort folgt die nächste Frage.',
+        'Die anderen stimmen 5 Sekunden ab. Mindestens eine Zustimmung und mindestens so viele Ja- wie Nein-Stimmen ergeben 10 Punkte; keine Stimmen: 0. Automatischer Fragenwechsel, Rangliste nach Gesamtpunkten.'
+      ],
       tags: ["Schnelligkeit","Reflexe","Panik","Lustig"]
     },
     'pt': {
       title: "⏱️ Desafio Relâmpago da Regra dos 3 Segundos",
-      subtitle: "Cite 3 coisas em apenas 3 segundos cravados!",
-      description: "\"Fale 3 sabores de pizza!\", \"3 desculpas para atraso!\" Grite no microfone antes que a areia acabe!",
+      subtitle: '3 segundos para digitar, depois 5 segundos de votação.',
+      description: '3 segundos para digitar, depois 5 segundos de votação. Todos têm 3 segundos para digitar três respostas. Só a primeira é julgada; sem resposta, a pergunta é pulada. Os demais votam por 5 segundos. Ao menos uma aprovação e aprovações ≥ rejeições rendem 10 pontos; sem votos: 0. Avanço automático e ranking por pontos totais.',
       rulesOverview: [
-        "Um comando rápido exigindo 3 respostas específicas.",
-        "Você tem apenas 3 segundos no cronômetro!",
-        "O público vota ao vivo se suas respostas foram válidas ou não."
-],
+        'Todos têm 3 segundos para digitar três respostas. Só a primeira é julgada; sem resposta, a pergunta é pulada.',
+        'Os demais votam por 5 segundos. Ao menos uma aprovação e aprovações ≥ rejeições rendem 10 pontos; sem votos: 0. Avanço automático e ranking por pontos totais.'
+      ],
       tags: ["Velocidade","Reflexos","Pânico","Diversão"]
     },
     'es': {
       title: "⏱️ Desafío de la Regla de los 3 Segundos",
-      subtitle: "¡Nombra 3 cosas en solo 3 segundos exactos!",
-      description: "\"¡Nombra 3 ingredientes de pizza!\", \"¡3 excusas para llegar tarde!\" Grita las respuestas antes de que caiga la arena.",
+      subtitle: '3 segundos para escribir y luego 5 para votar.',
+      description: '3 segundos para escribir y luego 5 para votar. Todos tienen 3 segundos para escribir tres respuestas. Solo se evalúa la primera; sin respuesta se pasa a la siguiente pregunta. Los demás votan durante 5 segundos. Al menos una aprobación y aprobaciones ≥ rechazos otorgan 10 puntos; sin votos: 0. Avance automático y clasificación por puntos totales.',
       rulesOverview: [
-        "Un reto veloz que exige 3 respuestas concretas.",
-        "¡Solo dispones de 3 segundos en el cronómetro!",
-        "El público juzga en directo si tus respuestas son válidas."
-],
+        'Todos tienen 3 segundos para escribir tres respuestas. Solo se evalúa la primera; sin respuesta se pasa a la siguiente pregunta.',
+        'Los demás votan durante 5 segundos. Al menos una aprobación y aprobaciones ≥ rechazos otorgan 10 puntos; sin votos: 0. Avance automático y clasificación por puntos totales.'
+      ],
       tags: ["Rapidez","Reflejos","Pánico","Risas"]
     },
     'fr': {
       title: "⏱️ Défi Express de la Règle des 3 Secondes",
-      subtitle: "Nommez 3 éléments en 3 secondes chrono !",
-      description: "\"Cite 3 garnitures de pizza !\", \"3 excuses de retard !\" Criez-les avant la fin du sablier de 3 secondes !",
+      subtitle: '3 secondes pour saisir, puis 5 secondes pour voter.',
+      description: '3 secondes pour saisir, puis 5 secondes pour voter. Tous ont 3 secondes pour saisir trois réponses. Seule la première est jugée ; sans réponse, on passe à la question suivante. Les autres votent pendant 5 secondes. Au moins une approbation et autant ou plus d’approbations que de refus rapportent 10 points ; aucun vote : 0. Progression automatique, classement au total des points.',
       rulesOverview: [
-        "Une consigne rapide demandant 3 réponses spécifiques.",
-        "Vous ne disposez que de 3 secondes montre en main !",
-        "Le public valide ou refuse vos réponses en temps réel."
-],
+        'Tous ont 3 secondes pour saisir trois réponses. Seule la première est jugée ; sans réponse, on passe à la question suivante.',
+        'Les autres votent pendant 5 secondes. Au moins une approbation et autant ou plus d’approbations que de refus rapportent 10 points ; aucun vote : 0. Progression automatique, classement au total des points.'
+      ],
       tags: ["Rapidité","Réflexes","Panique","Hilarant"]
     }
   },
@@ -1546,80 +1493,73 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
   'trivia-quiz': {
     en: {
       title: '🎓 Survival Trivia Quiz Show',
-      subtitle: '1v1, Solo Battle Royale & Red vs Blue Team Battles!',
-      description: 'History, science, pop culture, movies, and fun facts! Compete in 1v1 brackets, all-player battle royale, or red vs blue team showdowns.',
+      subtitle: 'Individual trivia with 10 seconds per question.',
+      description: 'Individual trivia with 10 seconds per question. Choose one of four answers within 10 seconds. Results appear once everyone chooses. Correct answers earn 100 points plus 10 per second remaining. You may change answers before reveal; the last submission time counts. Individual cumulative ranking only, no teams.',
       rulesOverview: [
-        'Choose Individual Survival, 1v1 Tournament, or Red vs Blue Team mode.',
-        'Answer 4-choice questions within 15 seconds.',
-        'Fast answers award speed bonuses with comprehensive fact explanations.'
+        'Choose one of four answers within 10 seconds. Results appear once everyone chooses.',
+        'Correct answers earn 100 points plus 10 per second remaining. You may change answers before reveal; the last submission time counts. Individual cumulative ranking only, no teams.'
       ],
-      tags: ['Trivia', 'Knowledge', 'Tournament', 'Massive Players']
+      tags: []
     },
     ja: {
       title: '🎓 サバイバル雑学クイズショー',
-      subtitle: '1対1トーナメント、個人戦、赤vs青チーム戦！',
-      description: '歴史、科学、時事、映画、雑学クイズが集結！個人サバイバルやチーム対抗戦も楽しめる本格クイズショー。',
+      subtitle: '1問10秒の個人戦クイズ！',
+      description: '1問10秒の個人戦クイズ！ 10秒以内に4択から回答。全員が選ぶと結果を公開します。 正解100点に残り1秒あたり10点を加算。公開前は回答を変更でき、最後の送信時刻で採点。チーム戦はなく個人の合計点で順位を決めます。',
       rulesOverview: [
-        '個人戦、1対1トーナメント、チーム対抗戦からモードを選択。',
-        '4択問題に15秒以内に回答。',
-        '正解スピードに応じたボーナススコアと丁寧な解説付き！'
+        '10秒以内に4択から回答。全員が選ぶと結果を公開します。',
+        '正解100点に残り1秒あたり10点を加算。公開前は回答を変更でき、最後の送信時刻で採点。チーム戦はなく個人の合計点で順位を決めます。'
       ],
-      tags: ['雑学クイズ', '早押し', '対決', '大規模対応']
+      tags: []
     },
     'zh-TW': {
       title: '🎓 終極生存百科問答秀',
-      subtitle: '1v1 淘汰賽、個人大逃殺與紅藍組隊知識大對決！',
-      description: '涵蓋歷史、科學、流行文化、電影與冷知識！支援 1v1 單挑、全員大逃殺生存模式及紅藍隊伍陣營戰。',
+      subtitle: '每題10秒的個人常識問答！',
+      description: '每題10秒的個人常識問答！ 10秒內從四個選項作答，全員選好即公布結果。 答對得100分，加上每剩1秒10分。公布前可改答案，以最後提交時間計分。無隊伍模式，依個人累積分數排名。',
       rulesOverview: [
-        '可自由選擇個人生存戰、1v1 淘汰錦標賽或紅藍陣營戰。',
-        '在15秒時限內選出四選一題目的正解。',
-        '依據答題手速獲得速度加分，並即時查看百科趣味詳解！'
+        '10秒內從四個選項作答，全員選好即公布結果。',
+        '答對得100分，加上每剩1秒10分。公布前可改答案，以最後提交時間計分。無隊伍模式，依個人累積分數排名。'
       ],
-      tags: ['百科問答', '知識對決', '錦標賽', '多人聚會']
+      tags: []
     },
     'de': {
       title: "🎓 Überlebens-Wissens-Quizshow",
-      subtitle: "1v1, Solo Battle Royale & Rot gegen Blau Team-Kämpfe!",
-      description: "Geschichte, Wissenschaft, Popkultur, Filme und Fun Facts! Kämpfe in 1v1-Brackets oder im Teammodus.",
+      subtitle: 'Einzelquiz mit 10 Sekunden pro Frage.',
+      description: 'Einzelquiz mit 10 Sekunden pro Frage. Wählt innerhalb von 10 Sekunden eine von vier Antworten. Sobald alle gewählt haben, erscheint das Ergebnis. Richtig: 100 Punkte plus 10 pro verbleibender Sekunde. Änderungen vor Auflösung sind möglich; die letzte Abgabezeit zählt. Nur individuelle Gesamtwertung, keine Teams.',
       rulesOverview: [
-        "Wähle Einzelüberleben, 1v1-Turnier oder Rot-gegen-Blau-Modus.",
-        "Beantworte 4-Auswahl-Fragen innerhalb von 15 Sekunden.",
-        "Schnelle Antworten bringen Schnelligkeitsboni mit Erklärungen."
-],
-      tags: ["Trivia","Wissen","Turnier","Viele Spieler"]
+        'Wählt innerhalb von 10 Sekunden eine von vier Antworten. Sobald alle gewählt haben, erscheint das Ergebnis.',
+        'Richtig: 100 Punkte plus 10 pro verbleibender Sekunde. Änderungen vor Auflösung sind möglich; die letzte Abgabezeit zählt. Nur individuelle Gesamtwertung, keine Teams.'
+      ],
+      tags: []
     },
     'pt': {
       title: "🎓 Show de Quiz de Conhecimentos Gerais",
-      subtitle: "1v1, Batalha Solo & Disputas de Equipes Vermelho vs Azul!",
-      description: "História, ciência, cultura pop, cinema e curiosidades! Dispute em chaves 1v1 ou no modo todos contra todos.",
+      subtitle: 'Quiz individual com 10 segundos por pergunta.',
+      description: 'Quiz individual com 10 segundos por pergunta. Escolha uma de quatro respostas em 10 segundos. O resultado aparece quando todos escolhem. Acerto vale 100 pontos mais 10 por segundo restante. Pode mudar antes da revelação; vale o horário do último envio. Ranking individual acumulado, sem equipes.',
       rulesOverview: [
-        "Escolha entre Sobrevivência Individual, Torneio 1v1 ou Batalha de Times.",
-        "Responda a perguntas de múltipla escolha em até 15 segundos.",
-        "Respostas rápidas concedem bônus de velocidade com explicações curiosas."
-],
-      tags: ["Quiz","Conhecimento","Torneio","Multiplayer"]
+        'Escolha uma de quatro respostas em 10 segundos. O resultado aparece quando todos escolhem.',
+        'Acerto vale 100 pontos mais 10 por segundo restante. Pode mudar antes da revelação; vale o horário do último envio. Ranking individual acumulado, sem equipes.'
+      ],
+      tags: []
     },
     'es': {
       title: "🎓 Show de Preguntas y Trivia de Supervivencia",
-      subtitle: "¡1v1, Batalla Todos contra Todos y Equipo Rojo vs Azul!",
-      description: "Historia, ciencia, cultura pop, cine y datos curiosos. Compite en eliminatorias o partidas por equipos.",
+      subtitle: 'Trivia individual con 10 segundos por pregunta.',
+      description: 'Trivia individual con 10 segundos por pregunta. Elige una de cuatro respuestas en 10 segundos. Los resultados aparecen cuando todos eligen. Acertar da 100 puntos más 10 por segundo restante. Puedes cambiar antes de la revelación; cuenta el último envío. Clasificación individual acumulada, sin equipos.',
       rulesOverview: [
-        "Elige Supervivencia Individual, Torneo 1v1 o Guerra de Equipos.",
-        "Responde preguntas de 4 opciones en un plazo de 15 segundos.",
-        "Aciertos veloces otorgan puntos extra con explicaciones detalladas."
-],
-      tags: ["Trivia","Conocimiento","Torneo","Multitudinario"]
+        'Elige una de cuatro respuestas en 10 segundos. Los resultados aparecen cuando todos eligen.',
+        'Acertar da 100 puntos más 10 por segundo restante. Puedes cambiar antes de la revelación; cuenta el último envío. Clasificación individual acumulada, sin equipos.'
+      ],
+      tags: []
     },
     'fr': {
       title: "🎓 Quiz Show de Culture Générale",
-      subtitle: "1v1, Battle Royale Solo & Équipes Rouge vs Bleu !",
-      description: "Histoire, sciences, pop culture, cinéma et anecdotes ! Affrontez vos amis en tournoi ou en équipe.",
+      subtitle: 'Quiz individuel avec 10 secondes par question.',
+      description: 'Quiz individuel avec 10 secondes par question. Choisissez parmi quatre réponses en 10 secondes. Les résultats apparaissent quand tous ont choisi. Bonne réponse : 100 points plus 10 par seconde restante. Modifications possibles avant révélation ; l’heure du dernier envoi compte. Classement individuel cumulé, sans équipes.',
       rulesOverview: [
-        "Choisissez le mode Survie Solo, Tournoi 1v1 ou Équipe Rouge vs Bleu.",
-        "Répondez aux questions à 4 choix en moins de 15 secondes.",
-        "La rapidité rapporte des points bonus accompagnés d'explications."
-],
-      tags: ["Culture Générale","Savoir","Tournoi","Multijoueur"]
+        'Choisissez parmi quatre réponses en 10 secondes. Les résultats apparaissent quand tous ont choisi.',
+        'Bonne réponse : 100 points plus 10 par seconde restante. Modifications possibles avant révélation ; l’heure du dernier envoi compte. Classement individuel cumulé, sans équipes.'
+      ],
+      tags: []
     }
   }
 };

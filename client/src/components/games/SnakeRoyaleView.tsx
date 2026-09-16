@@ -31,19 +31,8 @@ export const SnakeRoyaleView: React.FC<Props> = ({ room, myPlayerId }) => {
 
     window.addEventListener('keydown', handleKeyDown);
 
-    // 방장이면 주기적으로 game_tick 요청 (playing 페이즈일 때만 150ms)
-    let interval: any = null;
-    if (room.hostId === myPlayerId) {
-      interval = setInterval(() => {
-        if (state?.phase === 'playing') {
-          socket.emit('game:action', { type: 'game_tick' });
-        }
-      }, 150);
-    }
-
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      if (interval) clearInterval(interval);
     };
   }, [room.hostId, myPlayerId, state?.phase]);
 
@@ -76,6 +65,15 @@ export const SnakeRoyaleView: React.FC<Props> = ({ room, myPlayerId }) => {
       ctx.lineTo(canvas.width, i * cellSize);
       ctx.stroke();
     }
+
+    const inset = (state.zoneInset || 0) * cellSize;
+    ctx.fillStyle = 'rgba(239,68,68,.42)';
+    ctx.fillRect(0, 0, canvas.width, inset);
+    ctx.fillRect(0, canvas.height - inset, canvas.width, inset);
+    ctx.fillRect(0, inset, inset, canvas.height - inset * 2);
+    ctx.fillRect(canvas.width - inset, inset, inset, canvas.height - inset * 2);
+    ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2;
+    ctx.strokeRect(inset, inset, canvas.width - inset * 2, canvas.height - inset * 2);
 
     // 사과 렌더링 (글로우 효과가 있는 빨간 사과)
     (state.apples || []).forEach((apple: any) => {

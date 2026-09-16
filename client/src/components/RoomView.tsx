@@ -352,7 +352,7 @@ export const RoomView: React.FC<RoomViewProps> = ({
                   </label>
                   {isHost ? (
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
-                      {[4, 8, 16].map((size) => (
+                      {[4, 8, 16, 32, 64, 128].map((size) => (
                         <button
                           key={size}
                           type="button"
@@ -379,7 +379,7 @@ export const RoomView: React.FC<RoomViewProps> = ({
               )}
 
               {/* 라운드 수가 유의미한 게임만 라운드 설정 슬라이더 노출 */}
-              {['relay-novel', 'trivia-quiz', 'zoom-quiz', 'chosung-quiz', 'blind-drawing', 'voice-battle', 'anonymous-exposed', 'five-sec-rule'].includes(room.gameId) && (() => {
+              {['liar-game', 'trivia-quiz', 'zoom-quiz', 'chosung-quiz', 'blind-drawing', 'anonymous-exposed', 'five-sec-rule'].includes(room.gameId) && (() => {
                 let packItemsCount = 20;
                 if (room.settings.extraOptions?.customPackData && Array.isArray(room.settings.extraOptions.customPackData)) {
                   packItemsCount = room.settings.extraOptions.customPackData.length;
@@ -394,7 +394,7 @@ export const RoomView: React.FC<RoomViewProps> = ({
                   }
                 }
 
-                const maxLimit = room.gameId === 'relay-novel' ? 5 : Math.max(1, Math.min(20, packItemsCount));
+                const maxLimit = room.gameId === 'liar-game' ? 10 : Math.max(1, Math.min(20, packItemsCount));
                 const currentVal = Math.min(room.settings.rounds || 3, maxLimit);
 
                 return (
@@ -403,7 +403,7 @@ export const RoomView: React.FC<RoomViewProps> = ({
                       <span>
                         {t('inGameRound', { current: currentVal, total: maxLimit })}
                       </span>
-                      {room.gameId !== 'relay-novel' && (
+                      {room.gameId !== 'liar-game' && (
                         <span style={{ fontSize: '0.75rem', color: '#94A3B8' }}>
                           ({t('itemCountText', { count: packItemsCount })})
                         </span>

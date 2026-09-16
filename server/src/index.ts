@@ -8,6 +8,8 @@ import { RoomManager } from './RoomManager';
 import { INITIAL_GAMES, GENRE_FILTERS, PLAYER_COUNT_FILTERS } from '../../shared/gamesData';
 import { ClientToServerEvents, ServerToClientEvents } from '../../shared/types';
 import { getGameEngine } from './games/GameEngineRegistry';
+import { publicRoom, publicState } from './games/PublicState';
+import { advanceClock, dispatchAction, handleDeparture } from './games/GameRuntime';
 
 import { DataStore } from './DataStore';
 
@@ -26,6 +28,19 @@ app.use(express.json());
 
 const roomManager = new RoomManager();
 const dataStore = DataStore.getInstance();
+
+function emitRoom(room: any, event: string, extra?: any) {
+  for (const p of room.players) {
+    const safe = publicRoom(room, p.id);
+    (io.to(p.socketId) as any).emit(event, extra === undefined ? safe : { ...extra, room: safe });
+  }
+}
+
+setInterval(() => {
+  for (const room of roomManager.getAllRooms()) {
+    if (room.status === 'playing') advanceClock(room, io);
+  }
+}, 100).unref();
 
 // ================= REST API =================
 
@@ -153,7 +168,7 @@ io.on('connection', (socket) => {
       );
 
       socket.join(room.code);
-      socket.emit('room:joined', { room, myPlayerId: hostId });
+      socket.emit('room:joined', { room: publicRoom(room, hostId), myPlayerId: hostId });
 
       // 플레이 횟수 갱신 브로드캐스트
       const currentCount = dataStore.getPlayCount(gameId);
@@ -164,7 +179,7 @@ io.on('connection', (socket) => {
       });
 
       if (callback) {
-        callback({ success: true, room });
+        callback({ success: true, room: publicRoom(room, hostId) });
       }
     } catch (err: any) {
       if (callback) callback({ success: false, error: err.message });
@@ -188,16 +203,13 @@ io.on('connection', (socket) => {
       socket.join(result.room.code);
 
       // 본인에게 입장 완료 알림
-      socket.emit('room:joined', { room: result.room, myPlayerId: result.player.id });
+      socket.emit('room:joined', { room: publicRoom(result.room, result.player.id), myPlayerId: result.player.id });
 
       // 방 전체에 새 플레이어 입장 브로드캐스트
-      socket.to(result.room.code).emit('room:player-joined', {
-        player: result.player,
-        room: result.room
-      });
+      emitRoom(result.room, 'room:player-joined', { player: { ...result.player, socketId: '' } });
 
       if (callback) {
-        callback({ success: true, room: result.room });
+        callback({ success: true, room: publicRoom(result.room, result.player.id) });
       }
     } catch (err: any) {
       if (callback) callback({ success: false, error: err.message });
@@ -208,7 +220,7 @@ io.on('connection', (socket) => {
   socket.on('room:toggle-ready', () => {
     const { room } = roomManager.toggleReady(socket.id);
     if (room) {
-      io.to(room.code).emit('room:updated', room);
+      emitRoom(room, 'room:updated');
     }
   });
 
@@ -216,7 +228,7 @@ io.on('connection', (socket) => {
   socket.on('room:update-settings', (newSettings) => {
     const result = roomManager.updateSettings(socket.id, newSettings);
     if (result.success && result.room) {
-      io.to(result.room.code).emit('room:updated', result.room);
+      emitRoom(result.room, 'room:updated');
     } else if (result.error) {
       socket.emit('room:error', result.error);
     }
@@ -226,10 +238,11 @@ io.on('connection', (socket) => {
   socket.on('room:kick-player', (targetPlayerId) => {
     const result = roomManager.kickPlayer(socket.id, targetPlayerId);
     if (result.success && result.room && result.kickedSocketId) {
+      if (result.room.status === 'playing') handleDeparture(result.room, targetPlayerId, io);
       io.to(result.kickedSocketId).emit('room:error', '방장에 의해 방에서 퇴장되었습니다.');
       io.sockets.sockets.get(result.kickedSocketId)?.leave(result.room.code);
       
-      io.to(result.room.code).emit('room:updated', result.room);
+      emitRoom(result.room, 'room:updated');
     } else if (result.error) {
       socket.emit('room:error', result.error);
     }
@@ -245,12 +258,8 @@ io.on('connection', (socket) => {
     const result = roomManager.startGame(socket.id);
     if (result.success && result.room) {
       const engine = getGameEngine(result.room.gameId);
-      const initialGameState = engine.onStart(result.room, result.room.settings.extraOptions?.customPackData);
-
-      io.to(result.room.code).emit('game:started', {
-        room: result.room,
-        gameState: initialGameState
-      });
+      try { engine.onStart(result.room, result.room.settings.extraOptions?.customPackData); } catch { result.room.status = 'waiting'; result.room.gameState = null; socket.emit('room:error', '문제 팩을 확인해주세요. 게임을 시작하지 못했습니다.'); return; }
+      for (const p of result.room.players) io.to(p.socketId).emit('game:started', { room: publicRoom(result.room, p.id), gameState: publicState(result.room, p.id) });
 
       // 플레이 횟수 갱신 브로드캐스트
       const currentCount = dataStore.getPlayCount(result.room.gameId);
@@ -260,9 +269,6 @@ io.on('connection', (socket) => {
         topGames: roomManager.getGamesWithPlayCounts()
       });
 
-      if (result.room.gameId === 'snake-royale' && typeof (engine as any).startCountdown === 'function') {
-        (engine as any).startCountdown(result.room, io);
-      }
     } else if (result.error) {
       socket.emit('room:error', result.error);
     }
@@ -276,14 +282,14 @@ io.on('connection', (socket) => {
     if (!room || room.status !== 'playing') return;
 
     const engine = getGameEngine(room.gameId);
-    engine.handleAction(room, session.playerId, action, io);
+    try { dispatchAction(room, session.playerId, action, io); } catch { socket.emit('room:error', '잘못된 게임 요청입니다.'); }
   });
 
   // 6-2. 지속형 파티 룸: 대기실 게임 변경 (방장 전용)
   socket.on('room:change-game', (data) => {
     const result = roomManager.changeGame(socket.id, data.gameId, data.packTitle, data.customPackData);
     if (result.success && result.room) {
-      io.to(result.room.code).emit('room:updated', result.room);
+      emitRoom(result.room, 'room:updated');
     } else if (result.error) {
       socket.emit('room:error', result.error);
     }
@@ -293,7 +299,7 @@ io.on('connection', (socket) => {
   socket.on('room:return-to-waiting', () => {
     const result = roomManager.returnToWaiting(socket.id);
     if (result.success && result.room) {
-      io.to(result.room.code).emit('room:updated', result.room);
+      emitRoom(result.room, 'room:updated');
       io.to(result.room.code).emit('game:returned-to-lobby');
     }
   });
@@ -303,11 +309,8 @@ io.on('connection', (socket) => {
     const { room, leftPlayer, newHostId, isRoomClosed } = roomManager.handleDisconnect(socket.id);
     if (!isRoomClosed && room && leftPlayer) {
       socket.leave(room.code);
-      io.to(room.code).emit('room:player-left', {
-        playerId: leftPlayer.id,
-        newHostId,
-        room
-      });
+      if (room.status === 'playing') handleDeparture(room, leftPlayer.id, io);
+      emitRoom(room, 'room:player-left', { playerId: leftPlayer.id, newHostId });
     }
   });
 
@@ -315,11 +318,8 @@ io.on('connection', (socket) => {
   socket.on('disconnect', () => {
     const { room, leftPlayer, newHostId, isRoomClosed } = roomManager.handleDisconnect(socket.id);
     if (!isRoomClosed && room && leftPlayer) {
-      io.to(room.code).emit('room:player-left', {
-        playerId: leftPlayer.id,
-        newHostId,
-        room
-      });
+      if (room.status === 'playing') handleDeparture(room, leftPlayer.id, io);
+      emitRoom(room, 'room:player-left', { playerId: leftPlayer.id, newHostId });
     }
   });
 });

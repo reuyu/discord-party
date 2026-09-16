@@ -6,8 +6,8 @@ export const INITIAL_GAMES: GameInfo[] = [
   {
     id: 'liar-game',
     title: '질문! 라이어 게임',
-    subtitle: '시민들 속 거짓말쟁이를 찾아라',
-    description: '원탁에 둘러앉아 지목형 질문 릴레이! 라이어는 제시어를 눈치채고 정답을 맞혀 역전할 수 있을까요?',
+    subtitle: '비밀 제시어를 모르는 라이어를 찾아내세요.',
+    description: '비밀 제시어를 모르는 라이어를 찾아내세요. 기본 2라운드이며 방장이 1~10라운드로 설정합니다. 라운드당 인원수만큼 지목 발언하며 발언 시간제한은 없습니다. 라이어는 토론·투표 중에도 정답을 제출할 수 있습니다. 정답이면 라이어 승리, 오답이면 시민 승리입니다. 투표 동점 또는 시민 지목은 라이어 승리입니다. 라이어를 지목하면 마지막 정답 기회를 줍니다.',
     thumbnail: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?w=800&auto=format&fit=crop&q=80',
     minPlayers: 3,
     maxPlayers: 10,
@@ -20,12 +20,12 @@ export const INITIAL_GAMES: GameInfo[] = [
     hasCustomPack: true,
     accentColor: '#EC4899',
     rulesOverview: [
-      '라이어를 제외한 모든 플레이어에게 비밀 제시어가 주어집니다.',
-      '첫 질문자부터 원하는 대상을 지목하여 힌트 질문을 주고받습니다.',
-      '라이어는 게임 도중 언제든 [정답 맞히기]로 즉시 역전 승리가 가능합니다.',
-      '모든 발언 후 화살표 지목 투표로 라이어를 검거합니다.'
+      '기본 2라운드이며 방장이 1~10라운드로 설정합니다. 라운드당 인원수만큼 지목 발언하며 발언 시간제한은 없습니다.',
+      '라이어는 토론·투표 중에도 정답을 제출할 수 있습니다. 정답이면 라이어 승리, 오답이면 시민 승리입니다.',
+      '투표 동점 또는 시민 지목은 라이어 승리입니다. 라이어를 지목하면 마지막 정답 기회를 줍니다.'
     ],
-    defaultSettings: { rounds: 3, timeLimitSec: 45 }
+    defaultSettings: {"rounds":2,"timeLimitSec":45}
+
   },
 
   // 2. 초성 퀴즈 배틀 (커스텀 팩 불필요 - 인게임 출제)
@@ -58,8 +58,8 @@ export const INITIAL_GAMES: GameInfo[] = [
   {
     id: 'worldcup',
     title: '🏆 실시간 이상형 월드컵',
-    subtitle: '모두가 함께 투표하는 토너먼트 배틀',
-    description: '디스코드 친구들과 1:1 매치업을 보며 실시간 투표! 8강부터 128강까지 다양한 커스텀 이미지 팩 지원.',
+    subtitle: '다수결로 진출하는 이상형 월드컵!',
+    description: '다수결로 진출하는 이상형 월드컵! 4·8·16·32·64·128강 중 선택하며 후보 수가 부족하면 가능한 강수로 줄어듭니다. 시간제한 없이 모두 투표한 뒤 방장이 결과를 확정합니다. 다수 득표자가 진출하고 동점일 때만 방장이 선택합니다.',
     thumbnail: '/images/worldcup_thumb.jpg',
     minPlayers: 2,
     maxPlayers: 100,
@@ -72,20 +72,19 @@ export const INITIAL_GAMES: GameInfo[] = [
     hasCustomPack: true,
     accentColor: '#F59E0B',
     rulesOverview: [
-      '2개의 후보가 화면에 등장하며 제한시간 내에 A 또는 B를 투표합니다.',
-      '실시간 득표율 게이지가 변동되며 다수결로 다음 라운드에 진출합니다.',
-      '동점 시 방장 선택 또는 무작위 룰이 적용됩니다.',
-      '결승전 승자가 가려지면 우승 세레머니가 펼쳐집니다.'
+      '4·8·16·32·64·128강 중 선택하며 후보 수가 부족하면 가능한 강수로 줄어듭니다.',
+      '시간제한 없이 모두 투표한 뒤 방장이 결과를 확정합니다. 다수 득표자가 진출하고 동점일 때만 방장이 선택합니다.'
     ],
-    defaultSettings: { rounds: 16, timeLimitSec: 15 }
+    defaultSettings: {"rounds":16,"timeLimitSec":15}
+
   },
 
   // 4. 꼬리잡기 배틀로얄 (커스텀 팩 불필요 - 실시간 액션)
   {
     id: 'snake-royale',
     title: '🐍 꼬리잡기 배틀로얄',
-    subtitle: '스네이크 서바이벌! 최후의 지렁이 1인',
-    description: '사과를 먹고 몸집을 키우며 상대 머리를 내 몸통에 부딪히게 만드세요! 자기장이 좁혀오는 극강의 배틀로얄.',
+    subtitle: '자기장을 피하며 최후의 생존자가 되세요.',
+    description: '자기장을 피하며 최후의 생존자가 되세요. 2~4명은 22×22, 5~8명은 30×30, 9~12명은 38×38 맵에서 시작합니다. 사과를 먹으면 길이가 늘어납니다. 머리가 벽·몸통·자기장에 닿으면 탈락하며 죽은 몸체는 사과를 떨어뜨리지 않습니다. 시작 20초 뒤부터 8초마다 안전 구역이 한 칸씩 줄어듭니다. 단판으로 진행하며 마지막 생존자가 승리하고 동시 전멸은 무승부입니다.',
     thumbnail: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&auto=format&fit=crop&q=80',
     minPlayers: 2,
     maxPlayers: 12,
@@ -98,12 +97,12 @@ export const INITIAL_GAMES: GameInfo[] = [
     hasCustomPack: false,
     accentColor: '#10B981',
     rulesOverview: [
-      'WASD 또는 방향키로 지렁이를 조작하여 사과를 먹고 길어집니다.',
-      '상대 머리가 내 몸통에 닿으면 상대가 폭발 사망하며 사과를 드랍합니다.',
-      '시간이 지나면 외곽부터 붉은 자기장이 좁혀옵니다.',
-      '최후까지 살아남는 1인이 라운드를 승리합니다.'
+      '2~4명은 22×22, 5~8명은 30×30, 9~12명은 38×38 맵에서 시작합니다.',
+      '사과를 먹으면 길이가 늘어납니다. 머리가 벽·몸통·자기장에 닿으면 탈락하며 죽은 몸체는 사과를 떨어뜨리지 않습니다.',
+      '시작 20초 뒤부터 8초마다 안전 구역이 한 칸씩 줄어듭니다. 단판으로 진행하며 마지막 생존자가 승리하고 동시 전멸은 무승부입니다.'
     ],
-    defaultSettings: { rounds: 3, timeLimitSec: 180 }
+    defaultSettings: {"rounds":1,"timeLimitSec":180}
+
   },
 
   // 5. 극한의 밸런스 토론 배틀 (커스텀 팩 지원)
@@ -186,8 +185,8 @@ export const INITIAL_GAMES: GameInfo[] = [
   {
     id: 'voice-battle',
     title: '🎙️ 성대모사 1:1 토너먼트',
-    subtitle: '캐릭터 원본 음성을 듣고 맞불 싱크로율 대결!',
-    description: '1:1 대진표 매칭 후 타짜, 롤, 애니, 밈 대사 원본을 듣고 마이크로 성대모사! 관전자들의 실시간 블라인드 투표 배틀.',
+    subtitle: '대진표를 따라 겨루는 성대모사 토너먼트!',
+    description: '대진표를 따라 겨루는 성대모사 토너먼트! 시작 전 전체 대진표를 공개합니다. 인원이 맞지 않으면 부전승으로 진출합니다. 두 선수가 차례로 성대모사하고 나머지 참가자가 투표합니다. 승자는 진출하고 패자는 관전·투표에 참여합니다. 동점이면 새 미션으로 재대결합니다. 3회 연속 동점 또는 관전자 부재 시 추첨합니다. 퇴장은 기권이며 결승 승자가 우승합니다.',
     thumbnail: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=800&auto=format&fit=crop&q=80',
     minPlayers: 3,
     maxPlayers: 30,
@@ -200,11 +199,12 @@ export const INITIAL_GAMES: GameInfo[] = [
     hasCustomPack: true,
     accentColor: '#6366F1',
     rulesOverview: [
-      '1:1 토너먼트 대진표가 편성되고 미션 캐릭터와 대사 음성이 재생됩니다.',
-      '두 참가자가 차례대로 마이크로 성대모사를 진행합니다.',
-      '다른 모든 관전자들이 실시간으로 더 뛰어난 참가자에게 투표합니다.'
+      '시작 전 전체 대진표를 공개합니다. 인원이 맞지 않으면 부전승으로 진출합니다.',
+      '두 선수가 차례로 성대모사하고 나머지 참가자가 투표합니다. 승자는 진출하고 패자는 관전·투표에 참여합니다.',
+      '동점이면 새 미션으로 재대결합니다. 3회 연속 동점 또는 관전자 부재 시 추첨합니다. 퇴장은 기권이며 결승 승자가 우승합니다.'
     ],
-    defaultSettings: { rounds: 4, timeLimitSec: 10 }
+    defaultSettings: {"rounds":4,"timeLimitSec":10}
+
   },
 
   // 9. 릴레이 막장 소설 (커스텀 팩 불필요 - 100% 플레이어 릴레이 창작)
@@ -236,8 +236,8 @@ export const INITIAL_GAMES: GameInfo[] = [
   {
     id: 'bomb-party',
     title: '💣 폭탄 돌리기 단어 폭파 배틀',
-    subtitle: '시한폭탄 째깍째깍! 글자 포함 단어 입력 패스',
-    description: '폭탄을 든 사람에게 무작위 글자가 제시됩니다. 올바른 단어를 입력해 폭탄을 넘기세요! 터지면 목숨 감소 탈락.',
+    subtitle: '넘길수록 빨라지는 단어 폭탄 서바이벌!',
+    description: '넘길수록 빨라지는 단어 폭탄 서바이벌! 제시 글자를 포함한 2글자 이상의 미사용 단어를 입력하면 다음 생존자에게 폭탄이 넘어갑니다. 첫 턴은 10초이며 다음 턴마다 0.5초씩 줄어 최소 0.5초가 됩니다. 폭탄을 넘길 때 타이머가 새로 시작합니다. 폭발하면 즉시 탈락합니다. 억지 단어는 다른 참가자의 과반수 신고로 제출자가 탈락하며, 마지막 생존자가 승리합니다.',
     thumbnail: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=800&auto=format&fit=crop&q=80',
     minPlayers: 2,
     maxPlayers: 16,
@@ -250,11 +250,12 @@ export const INITIAL_GAMES: GameInfo[] = [
     hasCustomPack: false,
     accentColor: '#EA580C',
     rulesOverview: [
-      '폭탄을 든 사람에게 제시된 글자(예: [도])가 들어간 단어를 입력해야 폭탄이 넘어갑니다.',
-      '무작위 타이머가 끝나 폭탄이 터지면 하트가 1개 차감됩니다.',
-      '끝까지 살아남는 최후의 1인이 승리합니다.'
+      '제시 글자를 포함한 2글자 이상의 미사용 단어를 입력하면 다음 생존자에게 폭탄이 넘어갑니다.',
+      '첫 턴은 10초이며 다음 턴마다 0.5초씩 줄어 최소 0.5초가 됩니다. 폭탄을 넘길 때 타이머가 새로 시작합니다.',
+      '폭발하면 즉시 탈락합니다. 억지 단어는 다른 참가자의 과반수 신고로 제출자가 탈락하며, 마지막 생존자가 승리합니다.'
     ],
-    defaultSettings: { rounds: 3, timeLimitSec: 15 }
+    defaultSettings: {"rounds":3,"timeLimitSec":15}
+
   },
 
   // 11. 익명 속마음 폭로 배틀 (커스텀 팩 지원)
@@ -461,8 +462,8 @@ export const INITIAL_GAMES: GameInfo[] = [
   {
     id: 'five-sec-rule',
     title: '⏱️ 3초 룰 뇌정지 스피드',
-    subtitle: '3초 안에 미션 단어 3개 연속 발음!',
-    description: '"치킨 브랜드 3개!", "헤어질 때 핑계 3개!" 3초 모래시계가 떨어지기 전에 마이크로 외치지 못하면 땡! 뇌정지 스피드 퀴즈.',
+    subtitle: '3초 동시 입력 후 5초 인정 투표!',
+    description: '3초 동시 입력 후 5초 인정 투표! 문제 공개 후 전원이 3초 안에 미션에 맞는 세 가지 답을 입력합니다. 첫 제출 답변만 접수하며, 아무도 제출하지 않으면 다음 문제로 넘어갑니다. 답변 제출자를 제외한 참가자들이 5초 동안 인정·노인정에 투표합니다. 인정이 1표 이상이고 노인정 이상이면 10점, 아무도 투표하지 않으면 0점입니다. 투표 종료 후 자동으로 다음 문제를 시작하며 누적 점수로 순위를 정합니다.',
     thumbnail: 'https://images.unsplash.com/photo-1501139083538-0139583c060f?w=800&auto=format&fit=crop&q=80',
     minPlayers: 2,
     maxPlayers: 15,
@@ -475,37 +476,38 @@ export const INITIAL_GAMES: GameInfo[] = [
     hasCustomPack: true,
     accentColor: '#3B82F6',
     rulesOverview: [
-      '전원 동시에 텍스트 답변을 제출하며 최선착 답변이 공개됩니다.',
-      '3초 게이지 카운트다운 동안 청중들이 [👍 인정] vs [👎 노인정] 투표를 진행합니다.',
-      '3초 종료 시 수동 클릭 없이 자동으로 다음 문제로 전환됩니다.'
+      '문제 공개 후 전원이 3초 안에 미션에 맞는 세 가지 답을 입력합니다. 첫 제출 답변만 접수하며, 아무도 제출하지 않으면 다음 문제로 넘어갑니다.',
+      '답변 제출자를 제외한 참가자들이 5초 동안 인정·노인정에 투표합니다. 인정이 1표 이상이고 노인정 이상이면 10점, 아무도 투표하지 않으면 0점입니다.',
+      '투표 종료 후 자동으로 다음 문제를 시작하며 누적 점수로 순위를 정합니다.'
     ],
-    defaultSettings: { rounds: 3, timeLimitSec: 3 }
+    defaultSettings: {"rounds":5,"timeLimitSec":3}
+
   },
 
   // 22. 서바이벌 상식 퀴즈 쇼 (커스텀 팩 지원)
   {
     id: 'trivia-quiz',
     title: '🎓 서바이벌 상식 퀴즈 쇼',
-    subtitle: '1대1, 개인전, 레드vs블루 팀전 지식 배틀!',
-    description: '역사, 과학, 시사, 영화, 넌센스 총집합! 1:1 토너먼트, 전원 서바이벌 개인전, 레드 vs 블루 팀전까지 모두 지원하는 정통 퀴즈 쇼.',
+    subtitle: '10초 안에 정답을 고르는 개인전 상식 퀴즈!',
+    description: '10초 안에 정답을 고르는 개인전 상식 퀴즈! 각 문제는 4지선다이며 제한시간은 10초입니다. 전원이 선택하면 즉시 결과를 공개합니다. 정답은 100점에 남은 시간 1초당 10점 보너스를 더합니다. 제한시간 안에 답을 바꿀 수 있으며 마지막 제출 시각으로 점수를 계산합니다. 팀전 없이 누적 개인 점수로 순위를 정합니다.',
     thumbnail: 'https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?w=800&auto=format&fit=crop&q=80',
     minPlayers: 2,
     maxPlayers: 100,
     estimatedMinutes: 20,
     category: 'quiz',
-    tags: ['상식퀴즈', '1대1', '개인전', '팀전', '지식배틀', '대규모'],
+    tags: ["상식","퀴즈","개인전","스피드"],
     isPopular: false,
     isNew: false,
     playCount: 0,
     hasCustomPack: true,
     accentColor: '#2563EB',
     rulesOverview: [
-      '개인전, 1:1 토너먼트, 레드vs블루 팀전 중 모드를 선택합니다.',
-      '4지선다 또는 단답형 문제가 출제되며 15초 내에 정답을 제출합니다.',
-      '정답 속도에 따라 보너스 점수가 부여되며 실시간 해설이 제공됩니다.',
-      '오답 시 2초 쿨타임 또는 감점 페널티가 적용됩니다.'
+      '각 문제는 4지선다이며 제한시간은 10초입니다. 전원이 선택하면 즉시 결과를 공개합니다.',
+      '정답은 100점에 남은 시간 1초당 10점 보너스를 더합니다. 제한시간 안에 답을 바꿀 수 있으며 마지막 제출 시각으로 점수를 계산합니다.',
+      '팀전 없이 누적 개인 점수로 순위를 정합니다.'
     ],
-    defaultSettings: { rounds: 10, timeLimitSec: 15, mode: 'individual' }
+    defaultSettings: {"rounds":10,"timeLimitSec":10}
+
   }
 ];
 
