@@ -371,8 +371,12 @@ for (const p of imagesPublicCandidates) {
   }
 }
 
-app.get('/ads.txt', (req, res) => {
-  res.type('text/plain');
+app.all(['/ads.txt', '/Ads.txt', '/ADS.TXT', '/ads.txt/'], (req, res) => {
+  res.set({
+    'Content-Type': 'text/plain; charset=utf-8',
+    'Cache-Control': 'public, max-age=300',
+    'Access-Control-Allow-Origin': '*'
+  });
   res.send('google.com, pub-6602940684312548, DIRECT, f08c47fec0942fa0\n');
 });
 
