@@ -19,6 +19,7 @@ import {
 import { Room } from '../../../shared/types';
 import { INITIAL_GAMES, getLocalizedGame } from '../../../shared/gamesData';
 import { getDefaultPacksForGame } from '../../../shared/multilingualPacks';
+import { getGameGuide } from '../../../shared/gameGuides';
 import { socket } from '../socket';
 import { sounds } from '../utils/audio';
 import { AdBanner } from './AdBanner';
@@ -48,9 +49,11 @@ export const RoomView: React.FC<RoomViewProps> = ({
   const [isGameSelectModalOpen, setIsGameSelectModalOpen] = useState(false);
   const [isPackSelectModalOpen, setIsPackSelectModalOpen] = useState(false);
   const [isRollingRandom, setIsRollingRandom] = useState(false);
+  const [guideTab, setGuideTab] = useState<'rules' | 'strategy' | 'discord'>('rules');
 
   const { language, t } = useLanguage();
   const localizedGame = getLocalizedGame(room.gameInfo, language);
+  const gameGuide = useMemo(() => getGameGuide(room.gameId), [room.gameId]);
 
   const displayPackTitle = useMemo(() => {
     if (room.settings.customPackId) {
@@ -330,17 +333,118 @@ export const RoomView: React.FC<RoomViewProps> = ({
               </div>
             </div>
 
-            {/* 게임 룰 요약 */}
-            {localizedGame.rulesOverview && (
-              <div style={{ background: 'var(--bg-surface-elevated)', padding: '14px', borderRadius: '10px', fontSize: '0.85rem' }}>
-                <div style={{ fontWeight: 700, marginBottom: '6px', color: '#A5B4FC' }}>📖 {t('rulesTitle')}</div>
-                <ul style={{ paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '4px', color: 'var(--text-secondary)' }}>
-                  {localizedGame.rulesOverview.map((rule, idx) => (
-                    <li key={idx}>{rule}</li>
-                  ))}
-                </ul>
+            {/* 게임 룰 & 가이드 섹션 (정돈된 탭형 UI) */}
+            <div style={{ background: 'var(--bg-surface-elevated)', padding: '14px', borderRadius: '12px', fontSize: '0.85rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
+                <div style={{ fontWeight: 800, color: '#A5B4FC', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <span>📖</span>
+                  <span>{localizedGame.title} {t('rulesTitle') || '가이드'}</span>
+                </div>
+                {gameGuide && (
+                  <span className="badge-pill" style={{ fontSize: '0.7rem', background: 'rgba(99, 102, 241, 0.15)', color: '#C7D2FE', padding: '2px 8px' }}>
+                    {gameGuide.categoryName}
+                  </span>
+                )}
               </div>
-            )}
+
+              {/* 가이드 탭 버튼 */}
+              {gameGuide && (
+                <div style={{ display: 'flex', gap: '4px', marginBottom: '10px', background: 'rgba(0,0,0,0.25)', padding: '3px', borderRadius: '8px' }}>
+                  <button
+                    type="button"
+                    onClick={() => setGuideTab('rules')}
+                    style={{
+                      flex: 1,
+                      padding: '5px 8px',
+                      fontSize: '0.78rem',
+                      fontWeight: 700,
+                      borderRadius: '6px',
+                      border: 'none',
+                      cursor: 'pointer',
+                      background: guideTab === 'rules' ? '#6366F1' : 'transparent',
+                      color: guideTab === 'rules' ? '#FFF' : 'var(--text-secondary)',
+                      transition: 'all 0.15s ease'
+                    }}
+                  >
+                    규칙 & 진행
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setGuideTab('strategy')}
+                    style={{
+                      flex: 1,
+                      padding: '5px 8px',
+                      fontSize: '0.78rem',
+                      fontWeight: 700,
+                      borderRadius: '6px',
+                      border: 'none',
+                      cursor: 'pointer',
+                      background: guideTab === 'strategy' ? '#10B981' : 'transparent',
+                      color: guideTab === 'strategy' ? '#FFF' : 'var(--text-secondary)',
+                      transition: 'all 0.15s ease'
+                    }}
+                  >
+                    승리 팁
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setGuideTab('discord')}
+                    style={{
+                      flex: 1,
+                      padding: '5px 8px',
+                      fontSize: '0.78rem',
+                      fontWeight: 700,
+                      borderRadius: '6px',
+                      border: 'none',
+                      cursor: 'pointer',
+                      background: guideTab === 'discord' ? '#8B5CF6' : 'transparent',
+                      color: guideTab === 'discord' ? '#FFF' : 'var(--text-secondary)',
+                      transition: 'all 0.15s ease'
+                    }}
+                  >
+                    음성방 팁
+                  </button>
+                </div>
+              )}
+
+              {/* 탭 콘텐츠 영역 (스크롤 지원) */}
+              <div style={{ maxHeight: '180px', overflowY: 'auto', paddingRight: '4px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                {guideTab === 'rules' && (
+                  <>
+                    {gameGuide?.objective && (
+                      <div style={{ background: 'rgba(99, 102, 241, 0.1)', padding: '8px 10px', borderRadius: '6px', color: '#E0E7FF', lineHeight: 1.4, borderLeft: '3px solid #6366F1' }}>
+                        🎯 <strong>목표:</strong> {gameGuide.objective}
+                      </div>
+                    )}
+                    <ol style={{ paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '5px', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
+                      {(gameGuide ? gameGuide.steps : (localizedGame.rulesOverview || [])).map((step, idx) => (
+                        <li key={idx}>{step}</li>
+                      ))}
+                    </ol>
+                  </>
+                )}
+
+                {guideTab === 'strategy' && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    {gameGuide?.tips.map((tip, idx) => (
+                      <div key={idx} style={{ background: 'rgba(16, 185, 129, 0.08)', padding: '8px 10px', borderRadius: '6px', borderLeft: '3px solid #10B981', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
+                        💡 {tip}
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {guideTab === 'discord' && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    {gameGuide?.discordTips.map((dtip, idx) => (
+                      <div key={idx} style={{ background: 'rgba(139, 92, 246, 0.08)', padding: '8px 10px', borderRadius: '6px', borderLeft: '3px solid #8B5CF6', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
+                        🎙️ {dtip}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
 
             {/* 방 설정 옵션 */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>

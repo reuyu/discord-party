@@ -392,7 +392,7 @@ app.get('/sitemap.xml', (req, res) => {
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.discordparty.com/</loc>
-    <lastmod>2026-09-09</lastmod>
+    <lastmod>2026-09-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.discordparty.com/?lang=ko" />
@@ -405,6 +405,24 @@ app.get('/sitemap.xml', (req, res) => {
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.discordparty.com/?lang=fr" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.discordparty.com/" />
   </url>
+  <url>
+    <loc>https://www.discordparty.com/about</loc>
+    <lastmod>2026-09-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.discordparty.com/privacy</loc>
+    <lastmod>2026-09-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.discordparty.com/terms</loc>
+    <lastmod>2026-09-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>`);
 });
 
@@ -413,7 +431,26 @@ app.get('*', (req, res, next) => {
   if (req.path.startsWith('/api') || req.path.startsWith('/socket.io')) {
     return next();
   }
-  res.sendFile(path.join(clientBuildPath, 'index.html'), (err) => {
+
+  const indexPath = path.join(clientBuildPath, 'index.html');
+  if (!require('fs').existsSync(indexPath)) {
+    return res.status(404).send('Client build not found');
+  }
+
+  // 정책 및 소개 페이지 요청 시 맞춤형 메타태그 주입
+  if (req.path === '/privacy' || req.path === '/terms' || req.path === '/about') {
+    let html = require('fs').readFileSync(indexPath, 'utf-8');
+    if (req.path === '/privacy') {
+      html = html.replace(/<title>.*?<\/title>/, '<title>개인정보처리방침 (Privacy Policy) - PartyHub</title>');
+    } else if (req.path === '/terms') {
+      html = html.replace(/<title>.*?<\/title>/, '<title>서비스 이용약관 (Terms of Service) - PartyHub</title>');
+    } else if (req.path === '/about') {
+      html = html.replace(/<title>.*?<\/title>/, '<title>PartyHub 소개 및 20+ 디스코드 파티게임 가이드</title>');
+    }
+    return res.send(html);
+  }
+
+  res.sendFile(indexPath, (err) => {
     if (err) next();
   });
 });

@@ -10,6 +10,7 @@ import { Sparkles, RotateCcw, LogOut } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { useLanguage } from './i18n/LanguageContext';
 import { getLocalizedGame } from '../../shared/gamesData';
+import { PolicyPage } from './components/PolicyPages';
 
 export const App: React.FC = () => {
   const [currentRoom, setCurrentRoom] = useState<Room | null>(null);
@@ -18,6 +19,13 @@ export const App: React.FC = () => {
   const [urlRoomCode, setUrlRoomCode] = useState<string | null>(null);
   const [isDirectJoinModalOpen, setIsDirectJoinModalOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [policyPage, setPolicyPage] = useState<'about' | 'privacy' | 'terms' | null>(() => {
+    const p = window.location.pathname;
+    if (p === '/about') return 'about';
+    if (p === '/privacy') return 'privacy';
+    if (p === '/terms') return 'terms';
+    return null;
+  });
 
   const { language, t } = useLanguage();
 
@@ -30,6 +38,13 @@ export const App: React.FC = () => {
   useEffect(() => {
     const handlePopState = () => {
       const path = window.location.pathname;
+      if (path === '/about' || path === '/privacy' || path === '/terms') {
+        setPolicyPage(path.slice(1) as any);
+        return;
+      } else {
+        setPolicyPage(null);
+      }
+
       const match = path.match(/\/room\/([a-zA-Z0-9_-]+)/);
 
       if (match && match[1]) {
@@ -50,11 +65,15 @@ export const App: React.FC = () => {
     };
 
     const path = window.location.pathname;
-    const match = path.match(/\/room\/([a-zA-Z0-9_-]+)/);
-    if (match && match[1]) {
-      const code = match[1].toUpperCase();
-      setUrlRoomCode(code);
-      setIsDirectJoinModalOpen(true);
+    if (path === '/about' || path === '/privacy' || path === '/terms') {
+      setPolicyPage(path.slice(1) as any);
+    } else {
+      const match = path.match(/\/room\/([a-zA-Z0-9_-]+)/);
+      if (match && match[1]) {
+        const code = match[1].toUpperCase();
+        setUrlRoomCode(code);
+        setIsDirectJoinModalOpen(true);
+      }
     }
 
     window.addEventListener('popstate', handlePopState);
@@ -236,6 +255,14 @@ export const App: React.FC = () => {
             onReturnToWaiting={() => socket.emit('room:return-to-waiting')}
           />
         </div>
+      ) : policyPage ? (
+        <PolicyPage
+          type={policyPage}
+          onGoHome={() => {
+            window.history.pushState(null, '', '/');
+            setPolicyPage(null);
+          }}
+        />
       ) : currentRoom ? (
         /* 2. 대기실 (Waiting Room) */
         <RoomView

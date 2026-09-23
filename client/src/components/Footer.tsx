@@ -42,30 +42,45 @@ export const Footer: React.FC = () => {
           </div>
 
           <div style={{ display: 'flex', gap: '18px', flexWrap: 'wrap', fontWeight: 600 }}>
-            <button
-              onClick={() => setActiveModal('about')}
-              style={{ background: 'none', border: 'none', color: '#CBD5E1', cursor: 'pointer', padding: 0, fontSize: '0.85rem' }}
+            <a
+              href="/about"
+              onClick={(e) => {
+                e.preventDefault();
+                window.history.pushState(null, '', '/about');
+                window.dispatchEvent(new PopStateEvent('popstate'));
+              }}
+              style={{ color: '#CBD5E1', textDecoration: 'none', cursor: 'pointer', fontSize: '0.85rem' }}
             >
-              PartyHub
-            </button>
-            <button
-              onClick={() => setActiveModal('privacy')}
-              style={{ background: 'none', border: 'none', color: '#CBD5E1', cursor: 'pointer', padding: 0, fontSize: '0.85rem' }}
+              PartyHub 소개
+            </a>
+            <a
+              href="/privacy"
+              onClick={(e) => {
+                e.preventDefault();
+                window.history.pushState(null, '', '/privacy');
+                window.dispatchEvent(new PopStateEvent('popstate'));
+              }}
+              style={{ color: '#CBD5E1', textDecoration: 'none', cursor: 'pointer', fontSize: '0.85rem' }}
             >
               {t('privacyPolicy')}
-            </button>
-            <button
-              onClick={() => setActiveModal('terms')}
-              style={{ background: 'none', border: 'none', color: '#CBD5E1', cursor: 'pointer', padding: 0, fontSize: '0.85rem' }}
+            </a>
+            <a
+              href="/terms"
+              onClick={(e) => {
+                e.preventDefault();
+                window.history.pushState(null, '', '/terms');
+                window.dispatchEvent(new PopStateEvent('popstate'));
+              }}
+              style={{ color: '#CBD5E1', textDecoration: 'none', cursor: 'pointer', fontSize: '0.85rem' }}
             >
               {t('termsOfService')}
-            </button>
-            <button
-              onClick={() => setActiveModal('contact')}
-              style={{ background: 'none', border: 'none', color: '#CBD5E1', cursor: 'pointer', padding: 0, fontSize: '0.85rem' }}
+            </a>
+            <a
+              href="mailto:chanchan6310@gmail.com"
+              style={{ color: '#CBD5E1', textDecoration: 'none', cursor: 'pointer', fontSize: '0.85rem' }}
             >
               {t('contact')}
-            </button>
+            </a>
           </div>
         </div>
 
