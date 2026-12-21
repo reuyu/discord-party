@@ -25,6 +25,7 @@ import { sounds } from '../utils/audio';
 import { AdBanner } from './AdBanner';
 import { PackSelectModal } from './PackSelectModal';
 import { useLanguage } from '../i18n/LanguageContext';
+import { trackEvent } from '../utils/analytics';
 
 interface RoomViewProps {
   room: Room;
@@ -76,6 +77,7 @@ export const RoomView: React.FC<RoomViewProps> = ({
   const handleCopyLink = () => {
     const inviteUrl = `${window.location.origin}/room/${room.code}`;
     navigator.clipboard.writeText(inviteUrl);
+    trackEvent('invite_copy', { game_id: room.gameId, room_code: room.code });
     showToast(`🔗 ${t('linkCopied')}`);
   };
 
@@ -192,7 +194,7 @@ export const RoomView: React.FC<RoomViewProps> = ({
                   title="Change Game"
                 >
                   <Gamepad2 size={16} />
-                  <span>{t('changeGameBtn')}</span>
+                  <span>{t('changeGameBtn').replace(/^[\p{Emoji_Presentation}\p{Extended_Pictographic}\s]+/u, '')}</span>
                 </button>
 
                 <button
@@ -208,7 +210,7 @@ export const RoomView: React.FC<RoomViewProps> = ({
                   title={t('randomGameRoll')}
                 >
                   <Dices size={16} />
-                  <span>{isRollingRandom ? '...' : t('randomGameRoll')}</span>
+                  <span>{isRollingRandom ? '...' : t('randomGameRoll').replace(/^[\p{Emoji_Presentation}\p{Extended_Pictographic}\s]+/u, '')}</span>
                 </button>
               </>
             )}
@@ -304,9 +306,9 @@ export const RoomView: React.FC<RoomViewProps> = ({
           {/* 2. 우측: 게임 설정 및 시작 버튼 패널 */}
           <div className="glass-panel" style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <div style={{ display: 'center', alignItems: 'center', gap: '8px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Settings size={18} color="#A5B4FC" />
-                <h3 style={{ fontSize: '1.1rem', fontWeight: 700 }}>{t('rulesTitle')}</h3>
+                <h3 style={{ fontSize: '1.1rem', fontWeight: 700 }}>{language === 'ko' ? '게임 설정 및 가이드' : 'Settings & Guide'}</h3>
               </div>
 
               {/* 팩 변경 버튼 (팩 지원 게임만) */}
@@ -322,26 +324,28 @@ export const RoomView: React.FC<RoomViewProps> = ({
               )}
             </div>
 
-            {/* 적용된 팩 정보 */}
+            {/* 적용된 팩 정보 (팩 지원 게임만 팩명 노출) */}
             <div style={{ background: 'var(--bg-surface-elevated)', padding: '14px', borderRadius: '10px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, marginBottom: '4px', color: '#A5B4FC' }}>
                 <Layers size={15} />
-                <span>{localizedGame.hasCustomPack ? t('packSupportedGame') : t('systemRuleGame')}</span>
+                <span>{localizedGame.hasCustomPack ? t('packSupportedGame') : t('systemRuleGame').replace(/^[\p{Emoji_Presentation}\p{Extended_Pictographic}\s]+/u, '')}</span>
               </div>
-              <div style={{ fontSize: '0.9rem', color: 'var(--text-primary)', fontWeight: 600 }}>
-                {displayPackTitle}
-              </div>
+              {localizedGame.hasCustomPack && (
+                <div style={{ fontSize: '0.9rem', color: 'var(--text-primary)', fontWeight: 600 }}>
+                  {displayPackTitle}
+                </div>
+              )}
             </div>
 
             {/* 게임 룰 & 가이드 섹션 (정돈된 탭형 UI) */}
             <div style={{ background: 'var(--bg-surface-elevated)', padding: '14px', borderRadius: '12px', fontSize: '0.85rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
-                <div style={{ fontWeight: 800, color: '#A5B4FC', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '10px' }}>
+                <div style={{ fontWeight: 800, color: '#A5B4FC', display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0 }}>
                   <span>📖</span>
-                  <span>{localizedGame.title} {t('rulesTitle') || '가이드'}</span>
+                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t('rulesTitle') || '가이드'}</span>
                 </div>
                 {gameGuide && (
-                  <span className="badge-pill" style={{ fontSize: '0.7rem', background: 'rgba(99, 102, 241, 0.15)', color: '#C7D2FE', padding: '2px 8px' }}>
+                  <span className="badge-pill" style={{ fontSize: '0.7rem', background: 'rgba(99, 102, 241, 0.15)', color: '#C7D2FE', padding: '2px 10px', whiteSpace: 'nowrap', flexShrink: 0 }}>
                     {gameGuide.categoryName}
                   </span>
                 )}
@@ -579,8 +583,13 @@ export const RoomView: React.FC<RoomViewProps> = ({
                 <Gamepad2 size={22} color="#6366F1" />
                 <h3 style={{ fontSize: '1.25rem', fontWeight: 800 }}>{t('heroBrowseGames')}</h3>
               </div>
-              <button className="btn-close" onClick={() => setIsGameSelectModalOpen(false)}>
-                <X size={20} />
+              <button
+                className="btn btn-secondary"
+                onClick={() => setIsGameSelectModalOpen(false)}
+                aria-label="Close modal"
+                style={{ padding: '8px', borderRadius: '50%', minWidth: '36px', minHeight: '36px' }}
+              >
+                <X size={18} />
               </button>
             </div>
 
@@ -633,7 +642,7 @@ export const RoomView: React.FC<RoomViewProps> = ({
                     </div>
                     <div style={{ marginTop: 'auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.75rem' }}>
                       <span style={{ color: isPlayersFit ? '#10B981' : '#EF4444', fontWeight: 700 }}>
-                        {isPlayersFit ? '✓ OK' : `⚠️ Min ${locG.minPlayers}`}
+                        {isPlayersFit ? '✓ OK' : (language === 'ko' ? `⚠️ 최소 ${locG.minPlayers}명` : `⚠️ Min ${locG.minPlayers}`)}
                       </span>
                       <span style={{ color: '#A5B4FC' }}>{t('estimatedMinutes', { min: locG.estimatedMinutes })}</span>
                     </div>

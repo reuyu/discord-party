@@ -1,15 +1,32 @@
 // client/src/components/PolicyPages.tsx
-import React from 'react';
-import { ShieldCheck, FileText, HelpCircle, ArrowLeft } from 'lucide-react';
+import React, { useEffect } from 'react';
+import { ShieldCheck, FileText, HelpCircle, ArrowLeft, BookOpen } from 'lucide-react';
 import { GAME_GUIDES } from '../../../shared/gameGuides';
 import { INITIAL_GAMES } from '../../../shared/gamesData';
 
 interface PolicyPageProps {
   type: 'about' | 'privacy' | 'terms';
   onGoHome: () => void;
+  onNavigate?: (path: string) => void;
 }
 
-export const PolicyPage: React.FC<PolicyPageProps> = ({ type, onGoHome }) => {
+export const PolicyPage: React.FC<PolicyPageProps> = ({ type, onGoHome, onNavigate }) => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    if (type === 'about') {
+      document.title = 'PartyHub 소개 및 20종 디스코드 파티게임 가이드';
+    } else if (type === 'privacy') {
+      document.title = '개인정보처리방침 (Privacy Policy) - PartyHub';
+    } else if (type === 'terms') {
+      document.title = '서비스 이용약관 (Terms of Service) - PartyHub';
+    }
+  }, [type]);
+
+  const go = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (!onNavigate) return;
+    e.preventDefault();
+    onNavigate(path);
+  };
   return (
     <div style={{
       minHeight: '100vh',
@@ -68,16 +85,30 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({ type, onGoHome }) => {
               <li><strong>커스텀 팩 및 글로벌 지원</strong>: 유저가 직접 질문과 단어를 출제할 수 있는 커스텀 팩 기능 및 8개 국어 다국어 지원.</li>
             </ul>
 
-            <h2 style={{ fontSize: '1.3rem', color: '#A5B4FC', marginTop: '36px', marginBottom: '16px' }}>📖 수록 게임 전체 목록 및 가이드</h2>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', marginTop: '36px', marginBottom: '16px' }}>
+              <h2 style={{ fontSize: '1.3rem', color: '#A5B4FC', margin: 0 }}>📖 수록 게임 전체 목록 및 가이드</h2>
+              <a
+                href="/guides"
+                onClick={(e) => go(e, '/guides')}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#818CF8', fontSize: '0.9rem', fontWeight: 700, textDecoration: 'none' }}
+              >
+                <BookOpen size={15} /> 에디토리얼 가이드 모음 보기
+              </a>
+            </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               {INITIAL_GAMES.map(game => {
                 const guide = GAME_GUIDES[game.id];
                 return (
-                  <div key={game.id} style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '12px', padding: '18px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
+                  <a
+                    key={game.id}
+                    href={`/games/${game.id}`}
+                    onClick={(e) => go(e, `/games/${game.id}`)}
+                    style={{ textDecoration: 'none', color: 'inherit', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '12px', padding: '18px', display: 'block' }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px', gap: '8px', flexWrap: 'wrap' }}>
                       <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#FFF', margin: 0 }}>{game.title}</h3>
-                      <span style={{ fontSize: '0.8rem', color: '#A5B4FC', background: 'rgba(99,102,241,0.15)', padding: '2px 8px', borderRadius: '8px' }}>
-                        권장 {game.minPlayers}~{game.maxPlayers}인
+                      <span style={{ fontSize: '0.8rem', color: '#A5B4FC', background: 'rgba(99,102,241,0.15)', padding: '2px 8px', borderRadius: '8px', whiteSpace: 'nowrap' }}>
+                        {game.minPlayers === game.maxPlayers ? `${game.minPlayers}인 전용` : `권장 ${game.minPlayers}~${game.maxPlayers}인`}
                       </span>
                     </div>
                     <p style={{ fontSize: '0.9rem', color: '#94A3B8', marginBottom: '8px' }}>{game.description}</p>
@@ -86,7 +117,7 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({ type, onGoHome }) => {
                         🎯 <strong>핵심 목표:</strong> {guide.objective}
                       </div>
                     )}
-                  </div>
+                  </a>
                 );
               })}
             </div>

@@ -1,13 +1,14 @@
 // client/src/components/Header.tsx
 import React, { useState, useRef, useEffect } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
-import { Globe, ChevronDown, Check } from 'lucide-react';
+import { Globe, ChevronDown, Check, BookOpen } from 'lucide-react';
 
 interface HeaderProps {
   onGoHome: () => void;
+  onNavigate?: (path: string) => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onGoHome }) => {
+export const Header: React.FC<HeaderProps> = ({ onGoHome, onNavigate }) => {
   const { language, setLanguage, languages, currentLangOption, t } = useLanguage();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -32,7 +33,33 @@ export const Header: React.FC<HeaderProps> = ({ onGoHome }) => {
         </div>
       </div>
 
-      <div className="nav-actions" style={{ display: 'flex', alignItems: 'center', gap: '12px', position: 'relative' }} ref={dropdownRef}>
+      <div className="nav-actions" style={{ display: 'flex', alignItems: 'center', gap: '10px', position: 'relative' }} ref={dropdownRef}>
+        {onNavigate && (
+          <a
+            href="/guides"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/guides');
+            }}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              padding: '8px 12px',
+              borderRadius: '12px',
+              background: 'rgba(255, 255, 255, 0.05)',
+              border: '1px solid rgba(255, 255, 255, 0.1)',
+              color: 'var(--text-primary)',
+              textDecoration: 'none',
+              fontSize: '0.84rem',
+              fontWeight: 600,
+              whiteSpace: 'nowrap'
+            }}
+          >
+            <BookOpen size={15} color="#A5B4FC" />
+            <span className="nav-guide-label">{language === 'ko' ? '게임 가이드' : 'Guides'}</span>
+          </a>
+        )}
         <button
           onClick={() => setIsDropdownOpen(!isDropdownOpen)}
           className="lang-selector-btn"

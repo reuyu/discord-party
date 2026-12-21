@@ -20,3 +20,6 @@ scratch/
 .vscode/
 .idea/
 .tempmediaStorage/
+
+# Local Agent Operations
+.gemini/

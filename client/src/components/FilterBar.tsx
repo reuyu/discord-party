@@ -25,13 +25,17 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   searchQuery,
   onSearchChange,
 }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const isKo = language === 'ko';
 
   const categoryOptions: { category: GameCategory; label: string }[] = [
     { category: 'all', label: t('allGames') },
-    { category: 'deduction', label: t('catPsychological') },
+    { category: 'action', label: isKo ? '⚡ 액션/피지컬' : '⚡ Action' },
+    { category: 'drawing', label: isKo ? '🎨 드로잉/창작' : '🎨 Drawing' },
     { category: 'casual', label: t('catCasual') },
     { category: 'quiz', label: t('catSpeed') },
+    { category: 'deduction', label: t('catPsychological') },
+    { category: 'tournament', label: isKo ? '🏆 투표/월드컵' : '🏆 Tournament' },
   ];
 
   const playerCountOptions: { id: PlayerCountFilter; label: string }[] = [
@@ -86,23 +90,30 @@ export const FilterBar: React.FC<FilterBarProps> = ({
         <div style={{ position: 'relative', flex: '1', maxWidth: '320px' }}>
           <Search size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
           <input
+            id="lobby-search-input"
+            name="search"
             type="text"
             className="input-field"
             style={{ paddingLeft: '36px', width: '100%', fontSize: '0.88rem' }}
-            placeholder={t('searchPlaceholder')}
+            placeholder={isKo ? '게임 이름·태그 검색' : 'Search games or tags'}
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
+            aria-label={isKo ? '게임 검색' : 'Search games'}
           />
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <ArrowDownWideNarrow size={16} color="var(--text-secondary)" />
           <select
+            id="lobby-sort-select"
+            name="sort"
             className="sort-select"
             value={selectedSort}
             onChange={(e) => onSelectSort(e.target.value as SortOption)}
+            aria-label={isKo ? '정렬 기준' : 'Sort games'}
           >
             <option value="popular">{t('catPopular')}</option>
+            <option value="quickest">{isKo ? '⚡ 빠른 플레이' : '⚡ Quickest'}</option>
             <option value="newest">{t('catNew')}</option>
           </select>
         </div>

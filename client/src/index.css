@@ -1,5 +1,4 @@
 /* client/src/index.css */
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap');
 
 :root {
   --bg-main: #0B0E14;
@@ -771,4 +770,50 @@ body {
 @keyframes slideInRight {
   from { transform: translateX(100%); opacity: 0; }
   to { transform: translateX(0); opacity: 1; }
+}
+
+/* Korean typography & mobile polish */
+h1, h2, h3, .brand-subtitle, .hero-title, .hero-subtitle {
+  word-break: keep-all;
+}
+
+@media (max-width: 640px) {
+  .navbar {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+  .brand-title {
+    font-size: 1.15rem;
+  }
+  .brand-subtitle {
+    font-size: 0.65rem;
+    letter-spacing: 0.4px;
+  }
+  .logo-badge {
+    width: 34px;
+    height: 34px;
+    font-size: 1.2rem;
+  }
+  .nav-guide-label,
+  .lang-selector-btn .lang-name {
+    display: none;
+  }
+  .main-content {
+    padding: 14px 12px 48px;
+  }
+  .hero-banner {
+    padding: 14px 16px !important;
+    margin-bottom: 14px !important;
+  }
+  .hero-title {
+    font-size: 1.08rem !important;
+  }
+  .hero-subtitle {
+    font-size: 0.8rem !important;
+  }
+  .filter-bar-container {
+    padding: 12px 14px;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
 }

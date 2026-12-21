@@ -12,6 +12,7 @@ import { publicRoom, publicState } from './games/PublicState';
 import { advanceClock, dispatchAction, handleDeparture } from './games/GameRuntime';
 
 import { DataStore } from './DataStore';
+import { buildSitemapXml, renderSeoPage } from './seoRenderer';
 
 const app = express();
 const server = http.createServer(app);
@@ -387,46 +388,10 @@ app.get('/robots.txt', (req, res) => {
 
 app.get('/sitemap.xml', (req, res) => {
   res.type('application/xml');
-  res.send(`<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>https://www.discordparty.com/</loc>
-    <lastmod>2026-09-23</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.discordparty.com/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.discordparty.com/?lang=en" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.discordparty.com/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.discordparty.com/?lang=zh-TW" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.discordparty.com/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://www.discordparty.com/?lang=pt" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.discordparty.com/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.discordparty.com/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.discordparty.com/" />
-  </url>
-  <url>
-    <loc>https://www.discordparty.com/about</loc>
-    <lastmod>2026-09-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.discordparty.com/privacy</loc>
-    <lastmod>2026-09-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.discordparty.com/terms</loc>
-    <lastmod>2026-09-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-</urlset>`);
+  res.send(buildSitemapXml());
 });
 
-app.use(express.static(clientBuildPath));
+app.use(express.static(clientBuildPath, { index: false }));
 app.get('*', (req, res, next) => {
   if (req.path.startsWith('/api') || req.path.startsWith('/socket.io')) {
     return next();
@@ -437,22 +402,13 @@ app.get('*', (req, res, next) => {
     return res.status(404).send('Client build not found');
   }
 
-  // 정책 및 소개 페이지 요청 시 맞춤형 메타태그 주입
-  if (req.path === '/privacy' || req.path === '/terms' || req.path === '/about') {
-    let html = require('fs').readFileSync(indexPath, 'utf-8');
-    if (req.path === '/privacy') {
-      html = html.replace(/<title>.*?<\/title>/, '<title>개인정보처리방침 (Privacy Policy) - PartyHub</title>');
-    } else if (req.path === '/terms') {
-      html = html.replace(/<title>.*?<\/title>/, '<title>서비스 이용약관 (Terms of Service) - PartyHub</title>');
-    } else if (req.path === '/about') {
-      html = html.replace(/<title>.*?<\/title>/, '<title>PartyHub 소개 및 20+ 디스코드 파티게임 가이드</title>');
-    }
-    return res.send(html);
+  const rawHtml = require('fs').readFileSync(indexPath, 'utf-8');
+  const rendered = renderSeoPage(rawHtml, req.path);
+  if (rendered) {
+    return res.status(rendered.status).type('text/html; charset=utf-8').send(rendered.html);
   }
 
-  res.sendFile(indexPath, (err) => {
-    if (err) next();
-  });
+  res.status(200).type('text/html; charset=utf-8').send(rawHtml);
 });
 
 const PORT = process.env.PORT || 4000;

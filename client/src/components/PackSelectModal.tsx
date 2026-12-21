@@ -463,9 +463,16 @@ export const PackSelectModal: React.FC<PackSelectModalProps> = ({
     }));
   }, [game?.id, language, userCustomPacks, serverCustomPacks, serverPackLikes, t]);
 
-  // 초기 팩 매칭
+  // 초기 팩 매칭 및 비-팩 게임 진입 시 이전 팩 상태 초기화
   useEffect(() => {
     if (!isOpen || !game) return;
+    if (!game.hasCustomPack) {
+      setSelectedPackId('');
+      setSelectedPackTitle('');
+      setSelectedCustomData(null);
+      setActiveTab('packs');
+      return;
+    }
     if (initialPackTitle) {
       const match = availablePacks.find(p => p.title === initialPackTitle);
       if (match) {
@@ -479,8 +486,12 @@ export const PackSelectModal: React.FC<PackSelectModalProps> = ({
       setSelectedPackId(availablePacks[0].id);
       setSelectedPackTitle(availablePacks[0].title);
       setSelectedCustomData(availablePacks[0].data);
+    } else {
+      setSelectedPackId('');
+      setSelectedPackTitle('');
+      setSelectedCustomData(null);
     }
-  }, [isOpen, game?.id, initialPackTitle, availablePacks]);
+  }, [isOpen, game?.id, game?.hasCustomPack, initialPackTitle, availablePacks]);
 
   // 추천(좋아요) 상태 관리 (localStorage 영구 저장)
   const [likedPackIds, setLikedPackIds] = useState<string[]>(() => {
@@ -811,13 +822,21 @@ export const PackSelectModal: React.FC<PackSelectModalProps> = ({
 
   // 최종 확인 버튼 핸들러
   const handleConfirm = () => {
+    const packPayload = game.hasCustomPack
+      ? {
+          packId: selectedPackId || availablePacks[0]?.id,
+          packTitle: selectedPackTitle || availablePacks[0]?.title,
+          customPackData: selectedCustomData || availablePacks[0]?.data
+        }
+      : {
+          packId: undefined,
+          packTitle: undefined,
+          customPackData: undefined
+        };
+
     if (isRoomMode) {
       if (onConfirmSelectPack) {
-        onConfirmSelectPack({
-          packId: selectedPackId || (game.hasCustomPack ? availablePacks[0]?.id : undefined),
-          packTitle: selectedPackTitle || (game.hasCustomPack ? availablePacks[0]?.title : undefined),
-          customPackData: selectedCustomData || (game.hasCustomPack ? availablePacks[0]?.data : undefined)
-        });
+        onConfirmSelectPack(packPayload);
       }
       return;
     }
@@ -835,9 +854,7 @@ export const PackSelectModal: React.FC<PackSelectModalProps> = ({
     if (onConfirmCreateRoom) {
       onConfirmCreateRoom({
         gameId: game.id,
-        packId: selectedPackId || (game.hasCustomPack ? availablePacks[0]?.id : undefined),
-        packTitle: selectedPackTitle || (game.hasCustomPack ? availablePacks[0]?.title : undefined),
-        customPackData: selectedCustomData || (game.hasCustomPack ? availablePacks[0]?.data : undefined),
+        ...packPayload,
         playerName: finalPlayerName,
         avatar
       });
@@ -851,8 +868,17 @@ export const PackSelectModal: React.FC<PackSelectModalProps> = ({
       <div
         className="modal-card"
         onClick={(e) => e.stopPropagation()}
-        style={{ maxWidth: '1180px', width: 'min(1180px, 96vw)', maxHeight: '92vh', overflowY: 'auto', padding: '28px 32px' }}
+        style={{
+          maxWidth: '1120px',
+          width: 'min(1120px, 96vw)',
+          maxHeight: '88vh',
+          display: 'flex',
+          flexDirection: 'column',
+          overflow: 'hidden',
+          padding: 0
+        }}
       >
+        <div style={{ flex: 1, overflowY: 'auto', padding: '24px 28px 16px' }}>
         {/* 모달 헤더 */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -877,7 +903,7 @@ export const PackSelectModal: React.FC<PackSelectModalProps> = ({
             </div>
           </div>
 
-          <button className="btn btn-secondary" onClick={onClose} style={{ padding: '8px', borderRadius: '50%' }}>
+          <button className="btn btn-secondary" onClick={onClose} style={{ padding: '8px', borderRadius: '50%' }} aria-label="Close modal">
             <X size={20} />
           </button>
         </div>
@@ -1253,27 +1279,39 @@ export const PackSelectModal: React.FC<PackSelectModalProps> = ({
           </div>
         )}
 
-        {/* 방장 프로필 설정 (로비에서 대기실 개설할 때만 노출) */}
-        {!isRoomMode && (
-          <div style={{ borderTop: '1px solid var(--border-glass)', paddingTop: '20px', marginBottom: '24px' }}>
-            <h4 style={{ fontSize: '0.95rem', fontWeight: 800, color: '#A5B4FC', marginBottom: '10px' }}>
-              👑 {t('hostPlayerName')}
-            </h4>
+        </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '80px 1fr', gap: '12px', alignItems: 'center' }}>
-              {/* 아바타 선택 */}
-              <div style={{ position: 'relative' }}>
+        {/* 하단 고정 액션 바 (항상 화면 안에 표시) */}
+        <div style={{
+          borderTop: '1px solid var(--border-glass)',
+          background: 'rgba(15, 19, 28, 0.96)',
+          padding: '16px 28px 20px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '12px'
+        }}>
+          {/* 방장 프로필 설정 (로비에서 대기실 개설할 때만 노출) */}
+          {!isRoomMode && (
+            <div>
+              <h4 style={{ fontSize: '0.9rem', fontWeight: 800, color: '#A5B4FC', marginBottom: '8px' }}>
+                👑 {t('hostPlayerName')}
+              </h4>
+
+              <div style={{ display: 'grid', gridTemplateColumns: '76px 1fr', gap: '10px', alignItems: 'center' }}>
                 <select
+                  id="pack-modal-avatar"
+                  name="avatar"
                   value={avatar}
                   onChange={(e) => setAvatar(e.target.value)}
+                  aria-label="Avatar"
                   style={{
                     width: '100%',
-                    height: '48px',
+                    height: '44px',
                     borderRadius: '12px',
                     background: 'var(--bg-surface-elevated)',
                     border: '1px solid var(--border-glass)',
                     color: '#FFF',
-                    fontSize: '1.6rem',
+                    fontSize: '1.5rem',
                     textAlign: 'center',
                     cursor: 'pointer'
                   }}
@@ -1282,44 +1320,45 @@ export const PackSelectModal: React.FC<PackSelectModalProps> = ({
                     <option key={idx} value={av}>{av}</option>
                   ))}
                 </select>
-              </div>
 
-              {/* 닉네임 직접 입력 */}
-              <div style={{ position: 'relative' }}>
-                <User size={18} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
-                <input
-                  type="text"
-                  className="input-field"
-                  placeholder={t('namePlaceholder')}
-                  value={playerName}
-                  onChange={(e) => setPlayerName(e.target.value)}
-                  style={{ paddingLeft: '38px' }}
-                  autoFocus
-                  required
-                />
+                <div style={{ position: 'relative' }}>
+                  <User size={18} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
+                  <input
+                    id="pack-modal-player-name"
+                    name="playerName"
+                    type="text"
+                    className="input-field"
+                    placeholder={t('namePlaceholder')}
+                    value={playerName}
+                    onChange={(e) => setPlayerName(e.target.value)}
+                    style={{ paddingLeft: '38px', width: '100%', height: '44px' }}
+                    autoFocus
+                    required
+                  />
+                </div>
               </div>
             </div>
-          </div>
-        )}
-
-        {/* 최종 버튼 */}
-        <button
-          className="btn btn-primary"
-          onClick={handleConfirm}
-          style={{ width: '100%', padding: '16px', fontSize: '1.1rem', fontWeight: 900, borderRadius: '14px' }}
-        >
-          {isRoomMode ? (
-            <>
-              <CheckCircle2 size={20} />
-              <span>{t('confirmPackBtn')}</span>
-            </>
-          ) : (
-            <>
-              <span>{t('enterRoomBtn')}</span>
-              <ArrowRight size={20} />
-            </>
           )}
-        </button>
+
+          {/* 최종 버튼 */}
+          <button
+            className="btn btn-primary"
+            onClick={handleConfirm}
+            style={{ width: '100%', padding: '14px', fontSize: '1.05rem', fontWeight: 900, borderRadius: '12px' }}
+          >
+            {isRoomMode ? (
+              <>
+                <CheckCircle2 size={20} />
+                <span>{t('confirmPackBtn')}</span>
+              </>
+            ) : (
+              <>
+                <span>{t('enterRoomBtn')}</span>
+                <ArrowRight size={20} />
+              </>
+            )}
+          </button>
+        </div>
       </div>
     </div>
   );

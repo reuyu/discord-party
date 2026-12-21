@@ -2,6 +2,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { SupportedLanguage } from '../../../shared/types';
 import { translations, SUPPORTED_LANGUAGES, LanguageOption } from './translations';
+import { trackEvent } from '../utils/analytics';
 
 interface LanguageContextType {
   language: SupportedLanguage;
@@ -55,7 +56,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       fr: 'PartyHub - Jeux de fête et mini-jeux pour Discord | Jeux Web'
     };
 
-    if (titles[language]) {
+    if (titles[language] && window.location.pathname === '/') {
       document.title = titles[language];
     }
   }, [language]);
@@ -63,6 +64,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const setLanguage = (newLang: SupportedLanguage) => {
     if (translations[newLang]) {
       setLanguageState(newLang);
+      trackEvent('language_change', { language: newLang });
     }
   };
 

@@ -43,6 +43,17 @@ export const Footer: React.FC = () => {
 
           <div style={{ display: 'flex', gap: '18px', flexWrap: 'wrap', fontWeight: 600 }}>
             <a
+              href="/guides"
+              onClick={(e) => {
+                e.preventDefault();
+                window.history.pushState(null, '', '/guides');
+                window.dispatchEvent(new PopStateEvent('popstate'));
+              }}
+              style={{ color: '#CBD5E1', textDecoration: 'none', cursor: 'pointer', fontSize: '0.85rem' }}
+            >
+              {isKo ? '게임 가이드' : 'Game Guides'}
+            </a>
+            <a
               href="/about"
               onClick={(e) => {
                 e.preventDefault();
@@ -51,7 +62,7 @@ export const Footer: React.FC = () => {
               }}
               style={{ color: '#CBD5E1', textDecoration: 'none', cursor: 'pointer', fontSize: '0.85rem' }}
             >
-              PartyHub 소개
+              {isKo ? 'PartyHub 소개' : 'About PartyHub'}
             </a>
             <a
               href="/privacy"

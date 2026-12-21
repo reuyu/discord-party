@@ -9,8 +9,38 @@ import { InGameRouter } from './components/games/InGameRouter';
 import { Sparkles, RotateCcw, LogOut } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { useLanguage } from './i18n/LanguageContext';
-import { getLocalizedGame } from '../../shared/gamesData';
+import { INITIAL_GAMES, getLocalizedGame } from '../../shared/gamesData';
 import { PolicyPage } from './components/PolicyPages';
+import { GuidesPage } from './components/GuidesPage';
+import { GameDetailPage } from './components/GameDetailPage';
+import { PackSelectModal } from './components/PackSelectModal';
+import { GameInfo } from '../../shared/types';
+import { trackEvent } from './utils/analytics';
+
+type SubRoute =
+  | { kind: 'home' }
+  | { kind: 'policy'; type: 'about' | 'privacy' | 'terms' }
+  | { kind: 'guides'; slug: string | null }
+  | { kind: 'game'; gameId: string };
+
+function parseSubRoute(pathname: string): SubRoute {
+  const clean = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+  if (clean === '/about' || clean === '/privacy' || clean === '/terms') {
+    return { kind: 'policy', type: clean.slice(1) as 'about' | 'privacy' | 'terms' };
+  }
+  if (clean === '/guides') {
+    return { kind: 'guides', slug: null };
+  }
+  const guideMatch = clean.match(/^\/guides\/([a-z0-9-]+)$/);
+  if (guideMatch) {
+    return { kind: 'guides', slug: guideMatch[1] };
+  }
+  const gameMatch = clean.match(/^\/games\/([a-z0-9-]+)$/);
+  if (gameMatch) {
+    return { kind: 'game', gameId: gameMatch[1] };
+  }
+  return { kind: 'home' };
+}
 
 export const App: React.FC = () => {
   const [currentRoom, setCurrentRoom] = useState<Room | null>(null);
@@ -19,13 +49,13 @@ export const App: React.FC = () => {
   const [urlRoomCode, setUrlRoomCode] = useState<string | null>(null);
   const [isDirectJoinModalOpen, setIsDirectJoinModalOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const [policyPage, setPolicyPage] = useState<'about' | 'privacy' | 'terms' | null>(() => {
-    const p = window.location.pathname;
-    if (p === '/about') return 'about';
-    if (p === '/privacy') return 'privacy';
-    if (p === '/terms') return 'terms';
-    return null;
-  });
+  const [subRoute, setSubRoute] = useState<SubRoute>(() => parseSubRoute(window.location.pathname));
+  const [detailGameForModal, setDetailGameForModal] = useState<GameInfo | null>(null);
+
+  const navigate = (path: string) => {
+    window.history.pushState(null, '', path);
+    setSubRoute(parseSubRoute(path));
+  };
 
   const { language, t } = useLanguage();
 
@@ -38,11 +68,10 @@ export const App: React.FC = () => {
   useEffect(() => {
     const handlePopState = () => {
       const path = window.location.pathname;
-      if (path === '/about' || path === '/privacy' || path === '/terms') {
-        setPolicyPage(path.slice(1) as any);
+      const nextRoute = parseSubRoute(path);
+      setSubRoute(nextRoute);
+      if (nextRoute.kind !== 'home') {
         return;
-      } else {
-        setPolicyPage(null);
       }
 
       const match = path.match(/\/room\/([a-zA-Z0-9_-]+)/);
@@ -65,9 +94,9 @@ export const App: React.FC = () => {
     };
 
     const path = window.location.pathname;
-    if (path === '/about' || path === '/privacy' || path === '/terms') {
-      setPolicyPage(path.slice(1) as any);
-    } else {
+    const initRoute = parseSubRoute(path);
+    setSubRoute(initRoute);
+    if (initRoute.kind === 'home') {
       const match = path.match(/\/room\/([a-zA-Z0-9_-]+)/);
       if (match && match[1]) {
         const code = match[1].toUpperCase();
@@ -119,6 +148,7 @@ export const App: React.FC = () => {
     socket.on('game:started', ({ room, gameState }) => {
       setCurrentRoom({ ...room, gameState, status: 'playing' });
       setIsGameStarted(true);
+      trackEvent('game_start', { game_id: room.gameId, player_count: room.players.length });
       confetti({
         particleCount: 100,
         spread: 100,
@@ -133,6 +163,7 @@ export const App: React.FC = () => {
 
     socket.on('game:ended', ({ room }) => {
       setCurrentRoom(prev => prev ? { ...prev, ...room, status: 'ended' } : null);
+      trackEvent('game_complete', { game_id: room.gameId, player_count: room.players.length });
       confetti({ particleCount: 120, spread: 90 });
       showToast(t('toastGameEnded'));
     });
@@ -157,9 +188,12 @@ export const App: React.FC = () => {
 
   // 1. 방 생성 핸들러 (팩 선택 완료 후 또는 시스템 룰 방 생성)
   const handleCreateRoom = (data: { gameId: string; packId?: string; packTitle?: string; customPackData?: any; playerName: string; avatar: string }) => {
+    trackEvent('room_create', { game_id: data.gameId, has_pack: Boolean(data.packId) });
     socket.emit('room:create', data, (response) => {
       if (!response.success) {
         alert(response.error || t('roomCreateFailed'));
+      } else {
+        setSubRoute({ kind: 'home' });
       }
     });
   };
@@ -167,6 +201,7 @@ export const App: React.FC = () => {
   // 2. 초대 링크 접속 후 닉네임 입력 완료 시 최종 입장 핸들러
   const handleCompleteJoin = (data: { playerName: string; avatar: string; roomCode?: string }) => {
     if (!data.roomCode) return;
+    trackEvent('room_join', { method: 'code_or_link' });
     socket.emit('room:join', {
       roomCode: data.roomCode,
       playerName: data.playerName,
@@ -176,8 +211,16 @@ export const App: React.FC = () => {
         alert(response.error || t('roomJoinFailed'));
       } else {
         setIsDirectJoinModalOpen(false);
+        setSubRoute({ kind: 'home' });
       }
     });
+  };
+
+  const handleOpenJoinByCode = (code: string) => {
+    const cleaned = code.trim().toUpperCase();
+    if (!cleaned) return;
+    setUrlRoomCode(cleaned);
+    setIsDirectJoinModalOpen(true);
   };
 
   // 3. 레디 토글
@@ -207,6 +250,7 @@ export const App: React.FC = () => {
     setIsGameStarted(false);
     setUrlRoomCode(null);
     setIsDirectJoinModalOpen(false);
+    setSubRoute({ kind: 'home' });
     window.history.pushState({}, '', '/');
     showToast(t('toastReturnedToLobby'));
   };
@@ -255,14 +299,6 @@ export const App: React.FC = () => {
             onReturnToWaiting={() => socket.emit('room:return-to-waiting')}
           />
         </div>
-      ) : policyPage ? (
-        <PolicyPage
-          type={policyPage}
-          onGoHome={() => {
-            window.history.pushState(null, '', '/');
-            setPolicyPage(null);
-          }}
-        />
       ) : currentRoom ? (
         /* 2. 대기실 (Waiting Room) */
         <RoomView
@@ -274,12 +310,47 @@ export const App: React.FC = () => {
           onKickPlayer={handleKickPlayer}
           onLeaveRoom={handleLeaveRoom}
         />
+      ) : subRoute.kind === 'policy' ? (
+        <PolicyPage
+          type={subRoute.type}
+          onGoHome={() => navigate('/')}
+          onNavigate={navigate}
+        />
+      ) : subRoute.kind === 'guides' ? (
+        <GuidesPage
+          slug={subRoute.slug}
+          onGoHome={() => navigate('/')}
+          onNavigate={navigate}
+        />
+      ) : subRoute.kind === 'game' ? (
+        <GameDetailPage
+          gameId={subRoute.gameId}
+          onGoHome={() => navigate('/')}
+          onNavigate={navigate}
+          onPlayGame={(gid) => {
+            const g = INITIAL_GAMES.find(item => item.id === gid);
+            if (g) setDetailGameForModal(g);
+          }}
+        />
       ) : (
         /* 3. 메인 로비 화면 */
         <LobbyView
           onCreateRoom={handleCreateRoom}
+          onNavigate={navigate}
+          onJoinByCode={handleOpenJoinByCode}
         />
       )}
+
+      {/* 게임 가이드 페이지에서 직접 방 개설 시 사용하는 모달 */}
+      <PackSelectModal
+        isOpen={Boolean(detailGameForModal)}
+        onClose={() => setDetailGameForModal(null)}
+        game={detailGameForModal}
+        onConfirmCreateRoom={(data) => {
+          setDetailGameForModal(null);
+          handleCreateRoom(data);
+        }}
+      />
 
       {/* 초대 링크를 통해 접속했을 때 뜨는 게스트 입장 모달 */}
       <JoinModal
