@@ -29,6 +29,7 @@ interface BulletTracer {
 
 export const HighNoonDuelView: React.FC<Props> = ({ room, myPlayerId }) => {
   const state = room.gameState;
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const arenaRef = useRef<HTMLDivElement | null>(null);
 
   // 실시간 시간 상태 (클라이언트 고정밀 단조 시계 performance.now 기반 — 서버/클라 벽시계 오차 방지)
@@ -89,15 +90,31 @@ export const HighNoonDuelView: React.FC<Props> = ({ room, myPlayerId }) => {
     }, 1500);
   }, []);
 
-  // 모바일 뷰포트에 맞춰 480x480 아레나 비율 축소
+  // 모바일 뷰포트에 맞춰 480x480 아레나 비율 축소 (레이아웃 팽창 방지)
   useEffect(() => {
     const updateScale = () => {
-      const available = Math.max(260, window.innerWidth - 32);
+      const vw = Math.min(
+        window.innerWidth,
+        document.documentElement.clientWidth || window.innerWidth,
+        window.visualViewport?.width || window.innerWidth
+      );
+      const containerW = containerRef.current?.clientWidth || vw;
+      const available = Math.max(240, Math.min(vw - 24, containerW));
       setArenaScale(Math.min(1, available / 480));
     };
     updateScale();
     window.addEventListener('resize', updateScale);
-    return () => window.removeEventListener('resize', updateScale);
+    window.visualViewport?.addEventListener('resize', updateScale);
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined' && containerRef.current) {
+      ro = new ResizeObserver(updateScale);
+      ro.observe(containerRef.current);
+    }
+    return () => {
+      window.removeEventListener('resize', updateScale);
+      window.visualViewport?.removeEventListener('resize', updateScale);
+      ro?.disconnect();
+    };
   }, []);
 
   // 60fps requestAnimationFrame: 마우스 미조작 시에도 시간과 초침이 실시간으로 흐름
@@ -270,7 +287,7 @@ export const HighNoonDuelView: React.FC<Props> = ({ room, myPlayerId }) => {
     if (!arena) return;
 
     const rect = arena.getBoundingClientRect();
-    const scale = arenaScale > 0 ? arenaScale : 1;
+    const scale = rect.width > 0 ? rect.width / 480 : (arenaScale || 1);
     const mouseX = (clientX - rect.left) / scale;
     const mouseY = (clientY - rect.top) / scale;
 
@@ -416,11 +433,13 @@ export const HighNoonDuelView: React.FC<Props> = ({ room, myPlayerId }) => {
   return (
     <div
       style={{
+        width: '100%',
+        overflowX: 'hidden',
         minHeight: 'calc(100vh - 60px)',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        justifyContent: 'center',
+        justifyContent: arenaScale < 1 ? 'flex-start' : 'center',
         padding: '12px',
         boxSizing: 'border-box',
         transform: screenShake ? 'translate(3px, -3px)' : 'none',
@@ -446,7 +465,7 @@ export const HighNoonDuelView: React.FC<Props> = ({ room, myPlayerId }) => {
       `}</style>
 
       {/* 중앙 정렬 래퍼 */}
-      <div style={{ width: '100%', maxWidth: '520px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <div ref={containerRef} style={{ width: '100%', maxWidth: '520px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         {/* 컴팩트 헤더: 단판 승부 안내 & 내 탄약 현황 & 조작 안내 */}
         <div className="glass-panel" style={{
           width: '100%',
@@ -528,10 +547,12 @@ export const HighNoonDuelView: React.FC<Props> = ({ room, myPlayerId }) => {
         {/* 원형 스탠드오프 아레나 (480px x 480px 반응형 스케일 래퍼) */}
         <div
           style={{
-            width: `${480 * arenaScale}px`,
-            height: `${480 * arenaScale}px`,
+            width: `${Math.floor(480 * arenaScale)}px`,
+            height: `${Math.floor(480 * arenaScale)}px`,
             margin: '0 auto',
             position: 'relative',
+            overflow: 'hidden',
+            borderRadius: '50%',
             flexShrink: 0
           }}
         >
@@ -548,7 +569,9 @@ export const HighNoonDuelView: React.FC<Props> = ({ room, myPlayerId }) => {
             height: '480px',
             transform: `scale(${arenaScale})`,
             transformOrigin: 'top left',
-            position: 'relative',
+            position: 'absolute',
+            top: 0,
+            left: 0,
             borderRadius: '50%',
             background: 'radial-gradient(circle, #292524 0%, #1C1917 70%, #0C0A09 100%)',
             border: isHighNoon ? '3px solid #EF4444' : '3px solid #78350F',

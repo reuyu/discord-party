@@ -179,7 +179,7 @@ export const StoryRouletteView: React.FC<Props> = ({ room, myPlayerId }) => {
 
           {isHost ? (
             <button className="btn btn-primary" onClick={handleNextRound} style={{ padding: '12px 28px' }}>
-              <span>벌칙 수행 확인 & 다음 라운드</span>
+              <span>{state.roundIndex + 1 >= state.totalRounds ? '벌칙 수행 확인 & 최종 결과 보기' : '벌칙 수행 확인 & 다음 라운드'}</span>
               <ArrowRight size={16} />
             </button>
           ) : (
@@ -198,7 +198,7 @@ export const StoryRouletteView: React.FC<Props> = ({ room, myPlayerId }) => {
           </h2>
           {isHost ? (
             <button className="btn btn-primary" onClick={handleNextRound} style={{ padding: '12px 28px' }}>
-              <span>다음 라운드 진행</span>
+              <span>{state.roundIndex + 1 >= state.totalRounds ? '최종 결과 보기' : '다음 라운드 진행'}</span>
               <ArrowRight size={16} />
             </button>
           ) : (
