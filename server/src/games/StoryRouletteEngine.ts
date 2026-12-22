@@ -11,8 +11,12 @@ export class StoryRouletteEngine extends BaseEngine {
       penalties: ['디코 프사 엽사로 24시간 변경', '노래 한 곡 완창']
     };
     const pack = customPackData || defaultData;
-    const topics = pack.topics || ['흑역사 썰'];
-    const penalties = pack.penalties || ['벌칙 1'];
+    const topics = Array.isArray(pack.topics) && pack.topics.length > 0
+      ? pack.topics
+      : (defaultData.topics?.length ? defaultData.topics : ['흑역사 썰']);
+    const penalties = Array.isArray(pack.penalties) && pack.penalties.length > 0
+      ? pack.penalties
+      : (defaultData.penalties?.length ? defaultData.penalties : ['벌칙 1']);
 
     // 모든 참가자가 공평하게 썰을 풀도록 셔플된 플레이어 큐 생성
     const speakerQueue = [...room.players.map(p => p.id)].sort(() => Math.random() - 0.5);
@@ -44,8 +48,9 @@ export class StoryRouletteEngine extends BaseEngine {
     const state = room.gameState;
     if (!state) return;
 
-    // 1. 룰렛 회전 완료 -> 썰풀기 시작
+    // 1. 룰렛 회전 완료 -> 썰풀기 시작 (현재 발언자 또는 방장 전용)
     if (action.type === 'start_telling' && state.phase === 'spinning') {
+      if (playerId !== state.speakerId && playerId !== room.hostId) return;
       state.phase = 'telling';
       this.broadcastState(room, io);
       return;
@@ -62,7 +67,8 @@ export class StoryRouletteEngine extends BaseEngine {
     // 3. 청중 투표
     if (action.type === 'vote_story' && state.phase === 'voting') {
       if (playerId === state.speakerId) return;
-      const vote = action.payload.vote as 'fun' | 'boring';
+      const vote = action.payload.vote;
+      if (vote !== 'fun' && vote !== 'boring') return;
       state.votes[playerId] = vote;
 
       const voterCount = Math.max(1, room.players.length - 1);

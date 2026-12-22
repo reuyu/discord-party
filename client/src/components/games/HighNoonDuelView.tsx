@@ -31,8 +31,9 @@ export const HighNoonDuelView: React.FC<Props> = ({ room, myPlayerId }) => {
   const state = room.gameState;
   const arenaRef = useRef<HTMLDivElement | null>(null);
 
-  // 실시간 시간 상태 (마우스 움직임과 무관하게 애니메이션 루프 동작)
-  const [currentTime, setCurrentTime] = useState<number>(() => Date.now());
+  // 실시간 시간 상태 (클라이언트 고정밀 단조 시계 performance.now 기반 — 서버/클라 벽시계 오차 방지)
+  const [currentPerf, setCurrentPerf] = useState<number>(() => performance.now());
+  const [arenaScale, setArenaScale] = useState<number>(1);
   const lastTickedStepRef = useRef<number>(0);
   const clockBellPlayedRef = useRef<boolean>(false);
   const lastStartedAtRef = useRef<number>(0);
@@ -88,13 +89,24 @@ export const HighNoonDuelView: React.FC<Props> = ({ room, myPlayerId }) => {
     }, 1500);
   }, []);
 
+  // 모바일 뷰포트에 맞춰 480x480 아레나 비율 축소
+  useEffect(() => {
+    const updateScale = () => {
+      const available = Math.max(260, window.innerWidth - 32);
+      setArenaScale(Math.min(1, available / 480));
+    };
+    updateScale();
+    window.addEventListener('resize', updateScale);
+    return () => window.removeEventListener('resize', updateScale);
+  }, []);
+
   // 60fps requestAnimationFrame: 마우스 미조작 시에도 시간과 초침이 실시간으로 흐름
   useEffect(() => {
     if (!state || (state.phase !== 'standoff' && state.phase !== 'shootout')) return;
 
     let animId: number;
     const update = () => {
-      setCurrentTime(Date.now());
+      setCurrentPerf(performance.now());
       animId = requestAnimationFrame(update);
     };
 
@@ -102,15 +114,12 @@ export const HighNoonDuelView: React.FC<Props> = ({ room, myPlayerId }) => {
     return () => cancelAnimationFrame(animId);
   }, [state?.phase]);
 
-  // 12:00 정각 판정 및 실시간 타이밍 계산
-  const now = currentTime;
+  // 12:00 정각 판정 및 실시간 타이밍 계산 (단조 시계 기반)
   const startedAt = state?.startedAt || 0;
   const totalDuration = state?.delaySec || 10;
   const durationMs = totalDuration * 1000;
-  const targetTime = state?.targetTime || (startedAt > 0 ? startedAt + durationMs : now + durationMs);
-  const isHighNoon = now >= targetTime;
 
-  // 라운드 변경 또는 재시작 시 틱 사운드 상태 리셋
+  // 라운드 변경 또는 재시작 시 로컬 단조 시계 기준점 및 틱 사운드 상태 리셋
   if (startedAt > 0 && startedAt !== lastStartedAtRef.current) {
     lastStartedAtRef.current = startedAt;
     localRoundStartPerfRef.current = performance.now();
@@ -119,8 +128,8 @@ export const HighNoonDuelView: React.FC<Props> = ({ room, myPlayerId }) => {
   }
 
   // 정확한 경과 시간(ms) 및 정수 초 단위 스텝 (0: 시작 위치 300도, 1: 1초 경과 306도, ..., 10: 12시 정각 360도)
-  const startTime = targetTime - durationMs;
-  const elapsedMs = Math.max(0, now - startTime);
+  const elapsedMs = startedAt > 0 ? Math.max(0, currentPerf - localRoundStartPerfRef.current) : 0;
+  const isHighNoon = startedAt > 0 && elapsedMs >= durationMs;
   const currentStep = Math.min(totalDuration, Math.floor(elapsedMs / 1000));
 
   // 초침 틱-탁 끊김 회전 각도: 1초마다 정확히 6도씩 스텝 이동 (300도 -> 360도 정각)
@@ -261,8 +270,9 @@ export const HighNoonDuelView: React.FC<Props> = ({ room, myPlayerId }) => {
     if (!arena) return;
 
     const rect = arena.getBoundingClientRect();
-    const mouseX = clientX - rect.left;
-    const mouseY = clientY - rect.top;
+    const scale = arenaScale > 0 ? arenaScale : 1;
+    const mouseX = (clientX - rect.left) / scale;
+    const mouseY = (clientY - rect.top) / scale;
 
     setMousePos({ x: mouseX, y: mouseY });
 
@@ -329,6 +339,20 @@ export const HighNoonDuelView: React.FC<Props> = ({ room, myPlayerId }) => {
 
   const handleMouseLeave = () => {
     setIsMouseInside(false);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    const touch = e.touches[0];
+    if (!touch) return;
+    setIsMouseInside(true);
+    updateAim(touch.clientX, touch.clientY);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    const touch = e.touches[0];
+    if (!touch) return;
+    setIsMouseInside(true);
+    updateAim(touch.clientX, touch.clientY);
   };
 
   // 발사 시도 (Hitscan)
@@ -429,6 +453,8 @@ export const HighNoonDuelView: React.FC<Props> = ({ room, myPlayerId }) => {
           padding: '10px 16px',
           marginBottom: '10px',
           display: 'flex',
+          flexWrap: 'wrap',
+          gap: '8px',
           justifyContent: 'space-between',
           alignItems: 'center',
           boxSizing: 'border-box'
@@ -499,23 +525,36 @@ export const HighNoonDuelView: React.FC<Props> = ({ room, myPlayerId }) => {
           </div>
         )}
 
-        {/* 원형 스탠드오프 아레나 (480px x 480px) */}
+        {/* 원형 스탠드오프 아레나 (480px x 480px 반응형 스케일 래퍼) */}
+        <div
+          style={{
+            width: `${480 * arenaScale}px`,
+            height: `${480 * arenaScale}px`,
+            margin: '0 auto',
+            position: 'relative',
+            flexShrink: 0
+          }}
+        >
         <div
           ref={arenaRef}
           onMouseMove={handleMouseMove}
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
           onClick={handleFire}
           style={{
             width: '480px',
             height: '480px',
-            margin: '0 auto',
+            transform: `scale(${arenaScale})`,
+            transformOrigin: 'top left',
             position: 'relative',
             borderRadius: '50%',
             background: 'radial-gradient(circle, #292524 0%, #1C1917 70%, #0C0A09 100%)',
             border: isHighNoon ? '3px solid #EF4444' : '3px solid #78350F',
             boxShadow: isHighNoon ? '0 0 35px rgba(239, 68, 68, 0.4)' : '0 0 25px rgba(180, 83, 9, 0.25)',
             cursor: 'none',
+            touchAction: 'none',
             overflow: 'hidden',
             userSelect: 'none',
             transition: 'border 0.3s, box-shadow 0.3s'
@@ -993,6 +1032,7 @@ export const HighNoonDuelView: React.FC<Props> = ({ room, myPlayerId }) => {
               )}
             </div>
           )}
+        </div>
         </div>
       </div>
     </div>

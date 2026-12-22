@@ -35,7 +35,7 @@ export function advanceClock(room: Room, io: Server) {
   if (d && Date.now() >= d.at) getGameEngine(room.gameId).handleAction(room, room.hostId, { type: d.action }, io);
 }
 
-const hostActions = new Set(['next_round', 'next_match', 'next_item', 'next_question', 'finish_game', 'start_day_debate', 'start_vote_trial', 'start_next_night', 'start_telling', 'start_tournament', 'confirm_match_winner', 'sudden_death_retry', 'select_showcase_author', 'next_showcase', 'change_topic', 'next_topic']);
+const hostActions = new Set(['next_round', 'next_match', 'next_item', 'next_question', 'finish_game', 'start_day_debate', 'start_vote_trial', 'start_next_night', 'start_tournament', 'confirm_match_winner', 'sudden_death_retry', 'select_showcase_author', 'next_showcase', 'change_topic', 'next_topic']);
 
 export function dispatchAction(room: Room, playerId: string, action: any, io: Server) {
   if (!action || typeof action.type !== 'string' || !room.players.some(p => p.id === playerId) || room.status !== 'playing') return;

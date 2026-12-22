@@ -58,7 +58,7 @@ export const StoryRouletteView: React.FC<Props> = ({ room, myPlayerId }) => {
   return (
     <div className="game-container" style={{ maxWidth: '850px', margin: '0 auto', padding: '20px', textAlign: 'center' }}>
       {/* 상단 라운드 정보 */}
-      <div className="glass-panel" style={{ padding: '16px 24px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div className="glass-panel" style={{ padding: '16px 24px', marginBottom: '20px', display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
           <span className="badge-pill" style={{ background: '#EC4899', color: '#FFF' }}>
             썰풀기 {state.roundIndex + 1} / {state.totalRounds}라운드
@@ -132,12 +132,15 @@ export const StoryRouletteView: React.FC<Props> = ({ room, myPlayerId }) => {
       {/* 3. 꿀잼 vs 노잼 투표 페이즈 */}
       {state.phase === 'voting' && (
         <div className="glass-panel" style={{ padding: '36px 20px', marginBottom: '20px' }}>
-          <h2 style={{ fontSize: '1.4rem', fontWeight: 900, marginBottom: '24px', color: '#FBBF24' }}>
+          <h2 style={{ fontSize: '1.4rem', fontWeight: 900, marginBottom: '12px', color: '#FBBF24' }}>
             {speaker?.name} 님의 썰, 어떠셨나요?
           </h2>
+          <p style={{ color: '#A5B4FC', fontSize: '0.9rem', marginBottom: '20px', fontWeight: 700 }}>
+            투표 현황: {Object.keys(state.votes || {}).length} / {Math.max(1, room.players.length - 1)}명 완료
+          </p>
 
           {!isSpeaker ? (
-            <div style={{ display: 'flex', gap: '16px', justifyContent: 'center' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', justifyContent: 'center' }}>
               <button
                 className="btn btn-primary"
                 onClick={() => handleVote('fun')}
@@ -174,10 +177,16 @@ export const StoryRouletteView: React.FC<Props> = ({ room, myPlayerId }) => {
             벌칙: "{state.penalty}"
           </div>
 
-          <button className="btn btn-primary" onClick={handleNextRound} style={{ padding: '12px 28px' }}>
-            <span>벌칙 수행 확인 & 다음 라운드</span>
-            <ArrowRight size={16} />
-          </button>
+          {isHost ? (
+            <button className="btn btn-primary" onClick={handleNextRound} style={{ padding: '12px 28px' }}>
+              <span>벌칙 수행 확인 & 다음 라운드</span>
+              <ArrowRight size={16} />
+            </button>
+          ) : (
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+              👑 방장이 다음 라운드로 진행할 수 있습니다.
+            </p>
+          )}
         </div>
       )}
 
@@ -185,12 +194,18 @@ export const StoryRouletteView: React.FC<Props> = ({ room, myPlayerId }) => {
       {state.phase === 'roundEnd' && (
         <div className="glass-panel" style={{ padding: '30px', marginBottom: '20px', background: 'rgba(16, 185, 129, 0.2)', borderColor: '#10B981' }}>
           <h2 style={{ fontSize: '1.4rem', fontWeight: 900, color: '#6EE7B7', marginBottom: '16px' }}>
-            🎉 만장일치 꿀잼 인정! (+50점 획득)
+            🎉 꿀잼 인정! (+50점 획득)
           </h2>
-          <button className="btn btn-primary" onClick={handleNextRound} style={{ padding: '12px 28px' }}>
-            <span>다음 라운드 진행</span>
-            <ArrowRight size={16} />
-          </button>
+          {isHost ? (
+            <button className="btn btn-primary" onClick={handleNextRound} style={{ padding: '12px 28px' }}>
+              <span>다음 라운드 진행</span>
+              <ArrowRight size={16} />
+            </button>
+          ) : (
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+              👑 방장이 다음 라운드로 진행할 수 있습니다.
+            </p>
+          )}
         </div>
       )}
     </div>

@@ -772,6 +772,11 @@ body {
   to { transform: translateX(0); opacity: 1; }
 }
 
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
 /* Korean typography & mobile polish */
 h1, h2, h3, .brand-subtitle, .hero-title, .hero-subtitle {
   word-break: keep-all;

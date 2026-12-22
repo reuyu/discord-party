@@ -100,5 +100,42 @@ try {
   test('Black and white private number and usable turn actions', () => {
     const r=room('black-and-white',2); act(r,'p0','play_lead_tile',{tileNum:4}); assert.equal(publicState(r,'p1').leadPlayedTile.num,undefined); assert.equal(publicState(r,'p1').tiles.p0,undefined); act(r,'p1','play_follow_tile',{tileNum:5}); assert.equal(r.gameState.scores.p1,1); act(r,'p0','next_round'); assert.equal(r.gameState.leadPlayerId,'p1');
   });
+  test('Relay novel draft secrecy, timeout preservation, leave advance, and Story Roulette permissions', () => {
+    const rn = room('relay-novel', 3);
+    act(rn, 'p0', 'update_draft', { sentence: '임시 초안 문장' });
+    assert.equal(publicState(rn, 'p1').drafts, undefined);
+    assert.equal(publicState(rn, 'p0').drafts, undefined);
+    act(rn, 'p0', 'submit_sentence', { sentence: '첫 제출 문장' });
+    act(rn, 'p1', 'update_draft', { sentence: 'p1 작성 중 초안' });
+    now += 40000; advanceClock(rn, io);
+    assert.equal(rn.gameState.step, 2);
+    const p1NovelTexts = Object.values(rn.gameState.novels).flatMap((n: any) => n.sentences.map((st: any) => st.text));
+    assert.ok(p1NovelTexts.includes('p1 작성 중 초안'));
+    act(rn, 'p0', 'submit_sentence', { sentence: '2단계 p0' });
+    act(rn, 'p1', 'submit_sentence', { sentence: '2단계 p1' });
+    leave(rn, 'p2');
+    assert.equal(rn.gameState.step, 3);
+
+    const sr = room('story-roulette', 3, 2, { topics: [], penalties: [] });
+    assert.ok(sr.gameState.topics.length > 0 && sr.gameState.penalties.length > 0);
+    sr.gameState.speakerId = 'p1';
+    act(sr, 'p1', 'start_telling');
+    assert.equal(sr.gameState.phase, 'telling');
+    act(sr, 'p1', 'finish_story');
+    assert.equal(sr.gameState.phase, 'voting');
+    act(sr, 'p0', 'vote_story', { vote: 'invalid' });
+    assert.equal(Object.keys(sr.gameState.votes).length, 0);
+    act(sr, 'p0', 'vote_story', { vote: 'fun' });
+    act(sr, 'p2', 'vote_story', { vote: 'fun' });
+    assert.equal(sr.gameState.phase, 'roundEnd');
+    act(sr, 'p1', 'next_round');
+    assert.equal(sr.gameState.phase, 'roundEnd');
+    act(sr, 'p0', 'next_round');
+    assert.equal(sr.gameState.phase, 'spinning');
+    sr.gameState.roundIndex = sr.gameState.totalRounds - 1;
+    sr.gameState.phase = 'roundEnd';
+    act(sr, 'p0', 'next_round');
+    assert.equal(sr.status, 'ended');
+  });
   console.log(`${passed} rule suites passed.`);
 } finally { Date.now = originalNow; }

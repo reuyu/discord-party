@@ -68,6 +68,7 @@ export function publicState(room: Room, playerId: string): any {
       delete s.missions;
       break;
     case 'relay-novel':
+      delete s.drafts;
       if (s.phase === 'writing') {
         s.currentSubmissions = submitted(s.currentSubmissions);
         for (const id of Object.keys(s.novels)) {

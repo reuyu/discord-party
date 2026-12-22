@@ -14,12 +14,41 @@ interface Props {
 export const RelayNovelView: React.FC<Props> = ({ room, myPlayerId }) => {
   const state = room.gameState;
   const [sentenceInput, setSentenceInput] = useState('');
+  const [localShowcaseAuthorId, setLocalShowcaseAuthorId] = useState<string | null>(null);
   const sentenceInputRef = React.useRef(sentenceInput);
   sentenceInputRef.current = sentenceInput;
+  const draftTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
   React.useEffect(() => {
     setSentenceInput('');
+    if (draftTimerRef.current) {
+      clearTimeout(draftTimerRef.current);
+      draftTimerRef.current = null;
+    }
   }, [state?.step]);
+
+  React.useEffect(() => {
+    if (state?.currentShowcaseAuthorId) {
+      setLocalShowcaseAuthorId(state.currentShowcaseAuthorId);
+    }
+  }, [state?.currentShowcaseAuthorId]);
+
+  React.useEffect(() => {
+    if (state?.phase !== 'writing' || state?.currentSubmissions?.[myPlayerId]) return;
+    if (draftTimerRef.current) clearTimeout(draftTimerRef.current);
+    draftTimerRef.current = setTimeout(() => {
+      socket.emit('game:action', {
+        type: 'update_draft',
+        payload: { sentence: sentenceInputRef.current.trim() }
+      });
+    }, 350);
+    return () => {
+      if (draftTimerRef.current) {
+        clearTimeout(draftTimerRef.current);
+        draftTimerRef.current = null;
+      }
+    };
+  }, [sentenceInput, state?.phase, state?.currentSubmissions, myPlayerId]);
 
   if (!state) return null;
 
@@ -69,16 +98,11 @@ export const RelayNovelView: React.FC<Props> = ({ room, myPlayerId }) => {
     }
   };
 
-  // 낭독쇼에서 참가자 탭 클릭 시 (방장이면 전원 동기화)
+  // 낭독쇼에서 참가자 탭 클릭 시 (방장은 전원 동기화, 일반 참가자는 로컬 자유 탐색)
   const handleSelectAuthor = (authorId: string) => {
     sounds.playClick();
+    setLocalShowcaseAuthorId(authorId);
     if (isHost) {
-      socket.emit('game:action', {
-        type: 'select_showcase_author',
-        payload: { authorId }
-      });
-    } else {
-      // 일반 참가자도 로컬에서 탭 클릭 시 자유 탐색 가능
       socket.emit('game:action', {
         type: 'select_showcase_author',
         payload: { authorId }
@@ -88,7 +112,16 @@ export const RelayNovelView: React.FC<Props> = ({ room, myPlayerId }) => {
 
   const handleNextShowcase = () => {
     sounds.playClick();
-    socket.emit('game:action', { type: 'next_showcase' });
+    const authorIds = Object.keys(state.novels || {});
+    if (authorIds.length === 0) return;
+    if (isHost) {
+      socket.emit('game:action', { type: 'next_showcase' });
+    } else {
+      const currentId = localShowcaseAuthorId || state.currentShowcaseAuthorId || authorIds[0];
+      const currentIndex = authorIds.indexOf(currentId);
+      const nextIndex = (currentIndex + 1) % authorIds.length;
+      setLocalShowcaseAuthorId(authorIds[nextIndex]);
+    }
   };
 
   const handleFinishGame = () => {
@@ -97,8 +130,11 @@ export const RelayNovelView: React.FC<Props> = ({ room, myPlayerId }) => {
     socket.emit('game:action', { type: 'finish_game' });
   };
 
-  // 낭독쇼에서 현재 선택된 소설
-  const activeShowcaseAuthorId = state.currentShowcaseAuthorId || room.players[0]?.id;
+  // 낭독쇼에서 현재 선택된 소설 (비방장은 로컬 탐색 허용)
+  const novelList = Object.values(state.novels || {}) as any[];
+  const activeShowcaseAuthorId = isHost
+    ? (state.currentShowcaseAuthorId || novelList[0]?.originAuthorId)
+    : (localShowcaseAuthorId || state.currentShowcaseAuthorId || novelList[0]?.originAuthorId);
   const currentShowcaseNovel = state.novels?.[activeShowcaseAuthorId];
 
   return (
@@ -134,7 +170,7 @@ export const RelayNovelView: React.FC<Props> = ({ room, myPlayerId }) => {
         )}
       </div>
 
-      {/* 1. 문장 작성 페이즈: 시작부터 지금까지 누적된 전체 이야기 표시 */}
+      {/* 1. 문장 작성 페이즈: 블라인드 릴레이 (바로 이전 작성자의 마지막 문장만 표시) */}
       {state.phase === 'writing' && myAssignedNovel && (
         <div className="glass-panel" style={{ padding: '30px 24px', textAlign: 'left' }}>
           {/* 소설 원작자 및 정보 헤더 */}
@@ -152,15 +188,15 @@ export const RelayNovelView: React.FC<Props> = ({ room, myPlayerId }) => {
             </div>
 
             <span className="badge-pill" style={{ background: 'rgba(20, 184, 166, 0.15)', color: '#2DD4BF', border: '1px solid rgba(20, 184, 166, 0.3)' }}>
-              누적 구절: {myAssignedNovel.sentences.length}개 작성됨
+              {Math.max(0, (state.step || 1) - 1)}단계 완료
             </span>
           </div>
 
-          {/* 시작부터 지금까지 누적된 전체 이야기 스크롤 뷰 */}
+          {/* 바로 이전 작성자의 마지막 문장 뷰 */}
           <div style={{ marginBottom: '24px' }}>
             <div style={{ fontSize: '0.9rem', color: '#94A3B8', marginBottom: '8px', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '6px' }}>
               <BookOpen size={16} color="#14B8A6" />
-              <span>{myAssignedNovel.sentences.length === 0 ? '✨ 소설의 첫 문장을 작성하세요' : '📖 시작부터 지금까지 누적된 전체 이야기 (읽고 이어쓰기)'}</span>
+              <span>{myAssignedNovel.sentences.length === 0 ? '✨ 소설의 첫 문장을 작성하세요' : '📖 바로 이전 작성자의 문장 (읽고 이어쓰기)'}</span>
             </div>
 
             {myAssignedNovel.sentences.length === 0 ? (
@@ -184,7 +220,7 @@ export const RelayNovelView: React.FC<Props> = ({ room, myPlayerId }) => {
                 {myAssignedNovel.sentences.map((st: any, idx: number) => (
                   <div key={idx} style={{ background: 'rgba(255,255,255,0.03)', padding: '12px 16px', borderRadius: '12px', borderLeft: '3px solid #14B8A6' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', color: '#14B8A6', fontWeight: 800, marginBottom: '4px' }}>
-                      <span>#{idx + 1}구절</span>
+                      <span>#{st.step || state.step - 1}단계 문장</span>
                       <span>·</span>
                       <span>{st.authorAvatar} {st.authorName} 작가</span>
                     </div>
@@ -273,15 +309,15 @@ export const RelayNovelView: React.FC<Props> = ({ room, myPlayerId }) => {
             </p>
           </div>
 
-          {/* 탭 바: 참가자별 시작 소설 선택 버튼들 */}
+          {/* 탭 바: 참가자별 시작 소설 선택 버튼들 (퇴장한 원작자 소설 포함) */}
           <div style={{ display: 'flex', gap: '10px', overflowX: 'auto', paddingBottom: '12px', marginBottom: '24px' }}>
-            {room.players.map(p => {
-              const isSelected = p.id === activeShowcaseAuthorId;
+            {novelList.map((novel: any) => {
+              const isSelected = novel.originAuthorId === activeShowcaseAuthorId;
 
               return (
                 <button
-                  key={p.id}
-                  onClick={() => handleSelectAuthor(p.id)}
+                  key={novel.originAuthorId}
+                  onClick={() => handleSelectAuthor(novel.originAuthorId)}
                   style={{
                     padding: '12px 18px',
                     borderRadius: '14px',
@@ -298,8 +334,8 @@ export const RelayNovelView: React.FC<Props> = ({ room, myPlayerId }) => {
                     transition: 'all 0.2s'
                   }}
                 >
-                  <span style={{ fontSize: '1.2rem' }}>{p.avatar}</span>
-                  <span>{p.name}의 소설</span>
+                  <span style={{ fontSize: '1.2rem' }}>{novel.originAuthorAvatar}</span>
+                  <span>{novel.originAuthorName}의 소설</span>
                   {isSelected && <span style={{ fontSize: '0.75rem', background: '#FFF', color: '#0D9488', padding: '2px 6px', borderRadius: '10px', fontWeight: 900 }}>감상 중</span>}
                 </button>
               );

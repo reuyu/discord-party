@@ -48,6 +48,7 @@ export class RelayNovelEngine extends BaseEngine {
       novels,
       schedule, // 소설별 스텝 배정 경로
       currentSubmissions: {} as Record<string, string>, // playerId -> sentence
+      drafts: {} as Record<string, string>, // playerId -> 작성 중인 임시 문장 (PublicState에서 제거)
       currentShowcaseAuthorId: room.players[0].id, // 낭독쇼에서 현재 선택된 원작자 ID
       timerSec: 40,
       startedAt: Date.now()
@@ -60,12 +61,22 @@ export class RelayNovelEngine extends BaseEngine {
     const state = room.gameState;
     if (!state) return;
 
+    // 0. 작성 중인 초안 저장 (타임아웃 시 작성하던 문장 보존)
+    if (action.type === 'update_draft' && state.phase === 'writing') {
+      if (!state.drafts) state.drafts = {};
+      const draft = typeof action.payload?.sentence === 'string' ? action.payload.sentence.trim().slice(0, 2000) : '';
+      if (draft) state.drafts[playerId] = draft;
+      else delete state.drafts[playerId];
+      return;
+    }
+
     // 1. 문장 제출
     if (action.type === 'submit_sentence' && state.phase === 'writing') {
       const sentence = (action.payload?.sentence || '').trim();
       if (!sentence) return;
 
       state.currentSubmissions[playerId] = sentence;
+      if (state.drafts) delete state.drafts[playerId];
 
       // 모든 참가자가 제출 완료했는지 확인
       const allSubmitted = room.players.every(p => !!state.currentSubmissions[p.id]);
@@ -84,7 +95,7 @@ export class RelayNovelEngine extends BaseEngine {
       return;
     }
 
-    // 3. 제한시간 초과 시 미제출자 기상천외한 기본 문장 자동 배정
+    // 3. 제한시간 초과 시 초안 우선 보존, 없을 때만 기본 문장 자동 배정
     if (action.type === 'timeout_step' && state.phase === 'writing') {
       const fallbackSentences = [
         '...그때 갑자기 하늘에서 정체불명의 황금 오리가 떨어져 노래를 부르기 시작했다.',
@@ -95,8 +106,8 @@ export class RelayNovelEngine extends BaseEngine {
 
       room.players.forEach(p => {
         if (!state.currentSubmissions[p.id]) {
-          const randomFallback = fallbackSentences[Math.floor(Math.random() * fallbackSentences.length)];
-          state.currentSubmissions[p.id] = randomFallback;
+          const savedDraft = state.drafts?.[p.id]?.trim();
+          state.currentSubmissions[p.id] = savedDraft || fallbackSentences[Math.floor(Math.random() * fallbackSentences.length)];
         }
       });
       this.advanceNextStep(room, io);
@@ -113,12 +124,13 @@ export class RelayNovelEngine extends BaseEngine {
       return;
     }
 
-    // 5. 다음 소설로 넘기기
+    // 5. 다음 소설로 넘기기 (퇴장한 원작자 소설 포함)
     if (action.type === 'next_showcase' && state.phase === 'reading_showcase') {
-      const playerIds = room.players.map(p => p.id);
-      const currentIndex = playerIds.indexOf(state.currentShowcaseAuthorId);
-      const nextIndex = (currentIndex + 1) % playerIds.length;
-      state.currentShowcaseAuthorId = playerIds[nextIndex];
+      const authorIds = Object.keys(state.novels);
+      if (authorIds.length === 0) return;
+      const currentIndex = authorIds.indexOf(state.currentShowcaseAuthorId);
+      const nextIndex = (currentIndex + 1) % authorIds.length;
+      state.currentShowcaseAuthorId = authorIds[nextIndex];
       this.broadcastState(room, io);
       return;
     }
@@ -151,11 +163,12 @@ export class RelayNovelEngine extends BaseEngine {
     });
 
     state.currentSubmissions = {};
+    state.drafts = {};
 
     if (state.step >= state.totalSteps) {
       // 모든 스텝 완료 -> 최종 낭독쇼 페이즈로 전환!
       state.phase = 'reading_showcase';
-      state.currentShowcaseAuthorId = room.players[0].id;
+      state.currentShowcaseAuthorId = Object.keys(state.novels)[0] || room.players[0]?.id;
     } else {
       state.step++;
       state.startedAt = Date.now();
@@ -234,6 +247,24 @@ export class RelayNovelEngine extends BaseEngine {
   }
 
   onPlayerLeave(room: Room, playerId: string, io: Server): void {
+    const state = room.gameState;
+    if (!state) return;
+
+    if (state.drafts) delete state.drafts[playerId];
+
+    if (state.phase === 'writing' && room.players.length > 0) {
+      const allSubmitted = room.players.every(p => !!state.currentSubmissions?.[p.id]);
+      if (allSubmitted) {
+        this.advanceNextStep(room, io);
+        return;
+      }
+    }
+
+    if (state.phase === 'reading_showcase' && !state.novels?.[state.currentShowcaseAuthorId]) {
+      const authorIds = Object.keys(state.novels || {});
+      state.currentShowcaseAuthorId = authorIds[0] || room.players[0]?.id;
+    }
+
     this.broadcastState(room, io);
   }
 }
