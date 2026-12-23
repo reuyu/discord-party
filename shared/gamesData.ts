@@ -24,7 +24,7 @@ export const INITIAL_GAMES: GameInfo[] = [
       '라이어는 토론·투표 중에도 정답을 제출할 수 있습니다. 정답이면 라이어 승리, 오답이면 시민 승리입니다.',
       '투표 동점 또는 시민 지목은 라이어 승리입니다. 라이어를 지목하면 마지막 정답 기회를 줍니다.'
     ],
-    defaultSettings: {"rounds":2,"timeLimitSec":45}
+    defaultSettings: { "rounds": 2, "timeLimitSec": 45 }
 
   },
 
@@ -75,7 +75,7 @@ export const INITIAL_GAMES: GameInfo[] = [
       '4·8·16·32·64·128강 중 선택하며 후보 수가 부족하면 가능한 강수로 줄어듭니다.',
       '시간제한 없이 모두 투표한 뒤 방장이 결과를 확정합니다. 다수 득표자가 진출하고 동점일 때만 방장이 선택합니다.'
     ],
-    defaultSettings: {"rounds":16,"timeLimitSec":15}
+    defaultSettings: { "rounds": 16, "timeLimitSec": 15 }
 
   },
 
@@ -101,7 +101,7 @@ export const INITIAL_GAMES: GameInfo[] = [
       '사과를 먹으면 길이가 늘어납니다. 머리가 벽·몸통·자기장에 닿으면 탈락하며 죽은 몸체는 사과를 떨어뜨리지 않습니다.',
       '시작 20초 뒤부터 8초마다 안전 구역이 한 칸씩 줄어듭니다. 단판으로 진행하며 마지막 생존자가 승리하고 동시 전멸은 무승부입니다.'
     ],
-    defaultSettings: {"rounds":1,"timeLimitSec":180}
+    defaultSettings: { "rounds": 1, "timeLimitSec": 180 }
 
   },
 
@@ -203,7 +203,7 @@ export const INITIAL_GAMES: GameInfo[] = [
       '두 선수가 차례로 성대모사하고 나머지 참가자가 투표합니다. 승자는 진출하고 패자는 관전·투표에 참여합니다.',
       '동점이면 새 미션으로 재대결합니다. 3회 연속 동점 또는 관전자 부재 시 추첨합니다. 퇴장은 기권이며 결승 승자가 우승합니다.'
     ],
-    defaultSettings: {"rounds":4,"timeLimitSec":10}
+    defaultSettings: { "rounds": 4, "timeLimitSec": 10 }
 
   },
 
@@ -254,7 +254,7 @@ export const INITIAL_GAMES: GameInfo[] = [
       '첫 턴은 10초이며 다음 턴마다 0.5초씩 줄어 최소 0.5초가 됩니다. 폭탄을 넘길 때 타이머가 새로 시작합니다.',
       '폭발하면 즉시 탈락합니다. 억지 단어는 다른 참가자의 과반수 신고로 제출자가 탈락하며, 마지막 생존자가 승리합니다.'
     ],
-    defaultSettings: {"rounds":3,"timeLimitSec":15}
+    defaultSettings: { "rounds": 3, "timeLimitSec": 15 }
 
   },
 
@@ -480,7 +480,7 @@ export const INITIAL_GAMES: GameInfo[] = [
       '답변 제출자를 제외한 참가자들이 5초 동안 인정·노인정에 투표합니다. 인정이 1표 이상이고 노인정 이상이면 10점, 아무도 투표하지 않으면 0점입니다.',
       '투표 종료 후 자동으로 다음 문제를 시작하며 누적 점수로 순위를 정합니다.'
     ],
-    defaultSettings: {"rounds":5,"timeLimitSec":3}
+    defaultSettings: { "rounds": 5, "timeLimitSec": 3 }
 
   },
 
@@ -495,7 +495,7 @@ export const INITIAL_GAMES: GameInfo[] = [
     maxPlayers: 100,
     estimatedMinutes: 20,
     category: 'quiz',
-    tags: ["상식","퀴즈","개인전","스피드"],
+    tags: ["상식", "퀴즈", "개인전", "스피드"],
     isPopular: false,
     isNew: false,
     playCount: 0,
@@ -506,33 +506,8 @@ export const INITIAL_GAMES: GameInfo[] = [
       '정답은 100점에 남은 시간 1초당 10점 보너스를 더합니다. 제한시간 안에 답을 바꿀 수 있으며 마지막 제출 시각으로 점수를 계산합니다.',
       '팀전 없이 누적 개인 점수로 순위를 정합니다.'
     ],
-    defaultSettings: {"rounds":10,"timeLimitSec":10}
+    defaultSettings: { "rounds": 10, "timeLimitSec": 10 }
 
-  },
-
-  // 21. 막장 그림 전화기 (커스텀 팩 불필요 - 실시간 드로잉/추리 릴레이)
-  {
-    id: 'drawing-telephone',
-    title: '🎨 막장 그림 전화기',
-    subtitle: '제시어→그림→추리 릴레이! 대환장 변질 앨범 공개',
-    description: '한 사람이 낸 제시어를 그림으로 그리고, 다음 사람이 그림만 보고 맞히고를 반복! 마지막 대환장 상영관에서 원작이 산으로 가는 과정을 한 장면씩 터뜨리며 깔깔 웃는 디스코드 대표 폭소 게임입니다.',
-    thumbnail: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800&auto=format&fit=crop&q=80',
-    minPlayers: 3,
-    maxPlayers: 12,
-    estimatedMinutes: 8,
-    category: 'drawing',
-    tags: ['드로잉', '릴레이', '웃음보장', '음성필수', '가틱폰'],
-    isPopular: false,
-    isNew: true,
-    playCount: 0,
-    hasCustomPack: false,
-    accentColor: '#EC4899',
-    rulesOverview: [
-      '1단계에서 제시어를 쓰고, 2단계 그림(35초) → 3단계 추리(25초)를 인원수에 따라 최대 5단계까지 동시에 돌립니다.',
-      '항상 바로 이전 단계의 결과물 딱 하나만 보이며, 시간 초과 시 그리던 중간 그림/텍스트 초안이 자동 제출됩니다.',
-      '모든 단계 종료 후 방장이 한 장면씩 순차 공개하는 상영관에서 모두가 동시에 폭소하며 좋아요로 베스트 앨범을 뽑습니다.'
-    ],
-    defaultSettings: { rounds: 1, timeLimitSec: 35 }
   }
 ];
 
@@ -555,7 +530,7 @@ export const PLAYER_COUNT_FILTERS = [
 ];
 
 export const DEFAULT_AVATARS = [
-  '🦊', '🐱', '🐶', '🐼', '🐯', '🦁', '🐸', '🐵', 
+  '🦊', '🐱', '🐶', '🐼', '🐯', '🦁', '🐸', '🐵',
   '🦄', '🐙', '👾', '🤖', '👻', '🧙‍♂️', '🥷', '🧑‍🚀'
 ];
 

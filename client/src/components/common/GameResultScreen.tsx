@@ -168,18 +168,6 @@ export const GameResultScreen: React.FC<GameResultScreenProps> = ({
         icon: '⚡',
         isPrimary: true
       });
-    } else if (gameId === 'drawing-telephone') {
-      const winner = room.players.find(p => p.id === (state.bestAlbumId || state.winnerId)) || room.players[0];
-      awards.push({
-        title: isKo ? '🎨 오늘의 대환장 명작상' : '🎨 Best Cursed Masterpiece MVP',
-        player: winner,
-        desc: state.bestAlbumTitle
-          ? (isKo ? `"${state.bestAlbumTitle}" 앨범이 가장 많은 폭소 좋아요를 받았습니다!` : `"${state.bestAlbumTitle}" won the most laugh likes!`)
-          : (isKo ? '모두를 배꼽 잡게 만든 최고의 변질 앨범!' : 'The funniest chaotic album of the night!'),
-        reason: isKo ? '제시어에서 그림, 추리로 이어지는 대참사 전개가 가장 큰 웃음을 이끌어냈습니다.' : 'Delivered the wildest chain of drawing-and-guessing chaos.',
-        icon: '🎨',
-        isPrimary: true
-      });
     } else if (gameId === 'story-roulette') {
       const sorted = [...room.players].sort((a, b) => (state.scores?.[b.id] || 0) - (state.scores?.[a.id] || 0));
       awards.push({

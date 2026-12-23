@@ -26,7 +26,6 @@ export function deadline(room: Room): { at: number; action: string } | null {
     case 'clicker-clash:battle': return make('timeout_battle', s.timeLimitSec);
     case 'balance-debate:debate': return make('start_vote2', s.debateTimerSec);
     case 'balance-debate:vote2': return make('finish_round', 5);
-    case 'drawing-telephone:playing': return make('timeout_step', s.timerSec);
   }
   return null;
 }
@@ -37,7 +36,7 @@ export function advanceClock(room: Room, io: Server) {
   if (d && Date.now() >= d.at) getGameEngine(room.gameId).handleAction(room, room.hostId, { type: d.action }, io);
 }
 
-const hostActions = new Set(['next_round', 'next_match', 'next_item', 'next_question', 'finish_game', 'start_day_debate', 'start_vote_trial', 'start_next_night', 'start_tournament', 'confirm_match_winner', 'sudden_death_retry', 'select_showcase_author', 'next_showcase', 'change_topic', 'next_topic', 'reveal_next_entry', 'select_album', 'next_album']);
+const hostActions = new Set(['next_round', 'next_match', 'next_item', 'next_question', 'finish_game', 'start_day_debate', 'start_vote_trial', 'start_next_night', 'start_tournament', 'confirm_match_winner', 'sudden_death_retry', 'select_showcase_author', 'next_showcase', 'change_topic', 'next_topic']);
 
 export function dispatchAction(room: Room, playerId: string, action: any, io: Server) {
   if (!action || typeof action.type !== 'string' || !room.players.some(p => p.id === playerId) || room.status !== 'playing') return;

@@ -126,8 +126,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Der Moderator gibt Anfangsbuchstaben und Kategorien vor.",
         "Alle Spieler tippen ihre Antworten schnellstmöglich in den Chat.",
         "Wer als Erster das richtige Wort nennt, sichert sich den Punkt."
-],
-      tags: ["Worträtsel","Schnelligkeit","Wortschatz","Moderation"]
+      ],
+      tags: ["Worträtsel", "Schnelligkeit", "Wortschatz", "Moderation"]
     },
     'pt': {
       title: "💡 Quiz de Consoantes Iniciais",
@@ -137,8 +137,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "O anfitrião define as letras iniciais e a dica temática.",
         "Os participantes digitam palpites no chat em tempo real.",
         "A resposta correta mais rápida ganha a pontuação máxima."
-],
-      tags: ["Quiz de Palavras","Reflexo","Vocabulário","Competitivo"]
+      ],
+      tags: ["Quiz de Palavras", "Reflexo", "Vocabulário", "Competitivo"]
     },
     'es': {
       title: "💡 Quiz de Consonantes Rápidas",
@@ -148,8 +148,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "El anfitrión presenta las siglas o consonantes con una pista.",
         "Los jugadores escriben sus respuestas a toda velocidad.",
         "El primer jugador en acertar se lleva los puntos de la ronda."
-],
-      tags: ["Juego de Palabras","Agilidad Mental","Vocabulario","Competitivo"]
+      ],
+      tags: ["Juego de Palabras", "Agilidad Mental", "Vocabulario", "Competitivo"]
     },
     'fr': {
       title: "💡 Quiz des Consonnes Éclair",
@@ -159,8 +159,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "L'hôte propose des lettres initiales et un thème indice.",
         "Tous les joueurs écrivent leur proposition en direct.",
         "La réponse exacte la plus rapide remporte le point."
-],
-      tags: ["Jeu de Mots","Rapidité","Vocabulaire","Compétition"]
+      ],
+      tags: ["Jeu de Mots", "Rapidité", "Vocabulaire", "Compétition"]
     }
   },
 
@@ -203,7 +203,7 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         '4, 8, 16, 32, 64 oder 128 Kandidaten; bei weniger Kandidaten wird das Feld verkleinert.',
         'Kein Zeitlimit. Nach allen Stimmen bestätigt der Host den Mehrheitssieger; nur bei Gleichstand entscheidet er selbst.'
       ],
-      tags: ["Turnier","Voting","Diskussion","Party"]
+      tags: ["Turnier", "Voting", "Diskussion", "Party"]
     },
     'pt': {
       title: "🏆 Copa do Mundo de Confrontos",
@@ -213,7 +213,7 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         'Escolha 4, 8, 16, 32, 64 ou 128 candidatos; a chave diminui se faltarem opções.',
         'Sem limite de votação. Após todos votarem, o anfitrião confirma a maioria e só escolhe em caso de empate.'
       ],
-      tags: ["Torneio","Votação","Debate","Competitivo"]
+      tags: ["Torneio", "Votação", "Debate", "Competitivo"]
     },
     'es': {
       title: "🏆 Mundial de Elecciones Definitivo",
@@ -223,7 +223,7 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         'Elige 4, 8, 16, 32, 64 o 128 candidatos; el cuadro se reduce si faltan opciones.',
         'Sin límite de votación. Tras votar todos, el anfitrión confirma la mayoría y solo decide en caso de empate.'
       ],
-      tags: ["Torneo","Votación","Debate","Fiesta"]
+      tags: ["Torneo", "Votación", "Debate", "Fiesta"]
     },
     'fr': {
       title: "🏆 Coupe du Monde des Duels",
@@ -233,7 +233,7 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         'Choisissez 4, 8, 16, 32, 64 ou 128 candidats ; le tableau diminue si nécessaire.',
         'Vote sans limite de temps. Après tous les votes, l’hôte confirme la majorité et ne choisit lui-même qu’en cas d’égalité.'
       ],
-      tags: ["Tournoi","Votes","Débat","Ambiance"]
+      tags: ["Tournoi", "Votes", "Débat", "Ambiance"]
     }
   },
 
@@ -276,7 +276,7 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         'Kartengröße: 2–4 Spieler: 22×22; 5–8: 30×30; 9–12: 38×38. Äpfel verlängern die Schlange; tote Körper lassen keine Äpfel fallen.',
         'Nach 20 Sekunden schrumpft die sichere Zone alle 8 Sekunden um ein Feld. Kopfkontakt mit Wand, Körper oder Gefahrenzone eliminiert. Eine Partie; letzter Überlebender gewinnt, gleichzeitiges Aus bedeutet Unentschieden.'
       ],
-      tags: ["Battle Royale","Retro","Reflexe","Arcade"]
+      tags: ["Battle Royale", "Retro", "Reflexe", "Arcade"]
     },
     'pt': {
       title: "🐍 Arena Snake Battle Royale",
@@ -286,7 +286,7 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         'Mapas: 2–4 jogadores: 22×22; 5–8: 30×30; 9–12: 38×38. Maçãs aumentam a cobra; corpos mortos não deixam maçãs.',
         'Após 20 segundos, a zona segura encolhe uma célula a cada 8 segundos. Bater a cabeça na parede, corpo ou zona perigosa elimina. Partida única; último sobrevivente vence, eliminação simultânea de todos é empate.'
       ],
-      tags: ["Battle Royale","Cobrinha","Reflexos","Competitivo"]
+      tags: ["Battle Royale", "Cobrinha", "Reflexos", "Competitivo"]
     },
     'es': {
       title: "🐍 Arena Snake Battle Royale",
@@ -296,7 +296,7 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         'Mapas: 2–4 jugadores: 22×22; 5–8: 30×30; 9–12: 38×38. Las manzanas alargan la serpiente; los cuerpos muertos no dejan manzanas.',
         'Tras 20 segundos, la zona segura se reduce una casilla cada 8 segundos. Chocar de cabeza con pared, cuerpo o zona peligrosa elimina. Partida única: gana el último superviviente; eliminación simultánea de todos es empate.'
       ],
-      tags: ["Battle Royale","Retro","Reflejos","Multijugador"]
+      tags: ["Battle Royale", "Retro", "Reflejos", "Multijugador"]
     },
     'fr': {
       title: "🐍 Snake Battle Royale Arena",
@@ -306,7 +306,7 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         'Cartes : 2–4 joueurs : 22×22 ; 5–8 : 30×30 ; 9–12 : 38×38. Les pommes allongent le serpent ; les corps morts ne laissent aucune pomme.',
         'Après 20 secondes, la zone sûre rétrécit d’une case toutes les 8 secondes. Un choc de tête contre un mur, un corps ou la zone dangereuse élimine. Partie unique ; dernier survivant gagnant, élimination simultanée de tous : égalité.'
       ],
-      tags: ["Battle Royale","Rétro","Reflexes","Survie"]
+      tags: ["Battle Royale", "Rétro", "Reflexes", "Survie"]
     }
   },
 
@@ -352,8 +352,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Wähle in Phase 1 heimlich deine bevorzugte Option.",
         "Diskutiere per Mikrofon und überzeuge die Gegenseite.",
         "In Phase 2 können Spieler ihre Stimmen wechseln."
-],
-      tags: ["Debatte","Dilemma","Entscheidung","Diskussion"]
+      ],
+      tags: ["Debatte", "Dilemma", "Entscheidung", "Diskussion"]
     },
     'pt': {
       title: "⚖️ Debate de Escolhas Extremas",
@@ -363,8 +363,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Vote secretamente na opção que achar menos pior na fase 1.",
         "Abra seu microfone no Discord e tente convencer o grupo.",
         "Na fase 2, qualquer jogador pode mudar de lado antes do resultado."
-],
-      tags: ["Debate","Dilema","Votação","Amizade"]
+      ],
+      tags: ["Debate", "Dilema", "Votação", "Amizade"]
     },
     'es': {
       title: "⚖️ Debate de Dilemas Extremos",
@@ -374,8 +374,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Selecciona en secreto tu opción favorita en la primera fase.",
         "Debate por micrófono intentando convencer al bando opuesto.",
         "En la fase final, los indecisos pueden cambiar de equipo."
-],
-      tags: ["Debate","Dilemas","Opinión","Polémica"]
+      ],
+      tags: ["Debate", "Dilemas", "Opinión", "Polémica"]
     },
     'fr': {
       title: "⚖️ Débat des Choix Impossibles",
@@ -385,8 +385,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Votez secrètement pour votre option préférée en phase 1.",
         "Prenez la parole au micro pour convaincre l'équipe adverse.",
         "En phase 2, changez de camp si les arguments vous ont convaincu."
-],
-      tags: ["Débat","Dilemmes","Discussion","Convivial"]
+      ],
+      tags: ["Débat", "Dilemmes", "Discussion", "Convivial"]
     }
   },
 
@@ -433,8 +433,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Geheime Rollen (Mafia, Arzt, Detektiv, Bürger) werden verteilt.",
         "Nachts agieren die Spezialrollen im Geheimen.",
         "Tagsüber debattieren die Bürger und stimmen über Hinrichtungen ab."
-],
-      tags: ["Mafia","Deduktion","Rollen","Psychologie"]
+      ],
+      tags: ["Mafia", "Deduktion", "Rollen", "Psychologie"]
     },
     'pt': {
       title: "🤵 Máfia Inteligente",
@@ -444,8 +444,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Papéis secretos (Máfia, Médico, Policial, Cidadão) são atribuídos.",
         "À noite, habilidades especiais são ativadas em segredo.",
         "De dia, o vilarejo debate e vota para levar suspeitos ao julgamento."
-],
-      tags: ["Máfia","Dedução","Estratégia","Suspense"]
+      ],
+      tags: ["Máfia", "Dedução", "Estratégia", "Suspense"]
     },
     'es': {
       title: "🤵 Mafia Inteligente",
@@ -455,8 +455,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Se asignan roles secretos (Mafia, Médico, Policía, Ciudadano).",
         "Por la noche, las habilidades especiales se ejecutan en secreto.",
         "Durante el día, el pueblo debate y vota quién será ejecutado."
-],
-      tags: ["Mafia","Deducción","Engaño","Estrategia"]
+      ],
+      tags: ["Mafia", "Deducción", "Engaño", "Estrategia"]
     },
     'fr': {
       title: "🤵 Mafia Stratégique",
@@ -466,8 +466,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Des rôles secrets (Mafia, Docteur, Enquêteur, Citoyen) sont attribués.",
         "La nuit, les rôles spéciaux utilisent leurs capacités en secret.",
         "Le jour, les citoyens débattent et votent pour envoyer un suspect au procès."
-],
-      tags: ["Mafia","Déduction","Psychologie","Suspense"]
+      ],
+      tags: ["Mafia", "Déduction", "Psychologie", "Suspense"]
     }
   },
 
@@ -513,8 +513,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Das Roulette wählt den nächsten Sprecher und das Thema.",
         "Der ausgewählte Spieler erzählt seine Story am Mikrofon.",
         "Die Gruppe stimmt ab, wie witzig und unterhaltsam die Beichte war."
-],
-      tags: ["Erzählen","Roulette","Partyspaß","Eisbrecher"]
+      ],
+      tags: ["Erzählen", "Roulette", "Partyspaß", "Eisbrecher"]
     },
     'pt': {
       title: "🎡 Roleta de Histórias & Desafios",
@@ -524,8 +524,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "A roleta sorteia o contador da vez e o tema da história.",
         "O jogador sorteado abre o microfone e compartilha seu relato.",
         "Todos os outros avaliam com votos de aprovação ou risadas."
-],
-      tags: ["Histórias","Desafios","Roleta","Descontração"]
+      ],
+      tags: ["Histórias", "Desafios", "Roleta", "Descontração"]
     },
     'es': {
       title: "🎡 Ruleta de Anécdotas y Retos",
@@ -535,8 +535,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "La ruleta selecciona al orador y el tema de la confesión.",
         "El jugador elegido cuenta su vivencia por micrófono.",
         "El público vota y califica el nivel de diversión de la historia."
-],
-      tags: ["Anécdotas","Retos","Charla","Risas"]
+      ],
+      tags: ["Anécdotas", "Retos", "Charla", "Risas"]
     },
     'fr': {
       title: "🎡 Roulette des Anecdotes & Défis",
@@ -546,8 +546,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "La roulette sélectionne le conteur et le thème imposé.",
         "Le joueur désigné active son micro et raconte son anecdote.",
         "Les spectateurs votent en direct pour juger la prestation."
-],
-      tags: ["Anecdotes","Défis","Gages","Ambiance"]
+      ],
+      tags: ["Anecdotes", "Défis", "Gages", "Ambiance"]
     }
   },
 
@@ -590,7 +590,7 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         'Der gesamte Turnierbaum wird vorab gezeigt; Freilose gleichen die Teilnehmerzahl aus.',
         'Zwei Spieler treten nacheinander an, alle anderen stimmen ab. Sieger kommen weiter, Verlierer schauen zu und stimmen mit. Gleichstand: neue Aufgabe; dreimal Gleichstand oder kein Publikum: Losentscheid. Verlassen gilt als Aufgabe. Der Finalsieger gewinnt.'
       ],
-      tags: ["Parodie","Stimmen","Duell","Lachen"]
+      tags: ["Parodie", "Stimmen", "Duell", "Lachen"]
     },
     'pt': {
       title: "🎙️ Batalha de Imitação de Voz 1v1",
@@ -600,7 +600,7 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         'Veja a chave completa antes de começar; vagas vazias dão avanço automático.',
         'Dois jogadores se apresentam e os demais votam. Vencedores avançam, perdedores assistem e votam. Empates repetem com nova missão; três empates seguidos ou ausência de público levam a sorteio. Sair é desistir. O vencedor da final é campeão.'
       ],
-      tags: ["Imitação","Voz","Duelo 1v1","Humor"]
+      tags: ["Imitação", "Voz", "Duelo 1v1", "Humor"]
     },
     'es': {
       title: "🎙️ Duelo de Imitación de Voces 1v1",
@@ -610,7 +610,7 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         'Consulta el cuadro completo antes de empezar; las plazas vacías dan pase automático.',
         'Dos jugadores actúan por turnos y los demás votan. El ganador avanza y el perdedor observa y vota. Empate: nueva misión; tres empates seguidos o ausencia de público: sorteo. Salir es abandonar. El ganador de la final es campeón.'
       ],
-      tags: ["Imitación","Doblaje","Duelo","Cómico"]
+      tags: ["Imitación", "Doblaje", "Duelo", "Cómico"]
     },
     'fr': {
       title: "🎙️ Duel d'Imitation Vocale 1v1",
@@ -620,7 +620,7 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         'Consultez tout le tableau avant de commencer ; les places vides donnent une qualification automatique.',
         'Deux joueurs passent à tour de rôle, les autres votent. Les gagnants avancent ; les perdants regardent et votent. Égalité : nouvelle mission ; trois égalités de suite ou aucun public : tirage au sort. Quitter vaut abandon. Le gagnant de la finale est champion.'
       ],
-      tags: ["Imitation","Doublage","Tournoi","Fou rire"]
+      tags: ["Imitation", "Doublage", "Tournoi", "Fou rire"]
     }
   },
 
@@ -666,8 +666,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Spieler fügen reihum einen Satz zur Handlung hinzu.",
         "Nur der allerletzte Satz des Vorredners ist für dich sichtbar.",
         "Am Ende wird die vollendete, urkomische Geschichte enthüllt."
-],
-      tags: ["Kreativ","Schreiben","Staffel","Lustig"]
+      ],
+      tags: ["Kreativ", "Schreiben", "Staffel", "Lustig"]
     },
     'pt': {
       title: "📖 Construtor de Histórias em Revezamento",
@@ -677,8 +677,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Os participantes se revezam adicionando uma frase ao enredo.",
         "Você só consegue ver a última frase escrita pelo jogador anterior.",
         "Ao final de todas as rodadas, a história completa é revelada."
-],
-      tags: ["Escrita Criativa","Humor","Revezamento","Casual"]
+      ],
+      tags: ["Escrita Criativa", "Humor", "Revezamento", "Casual"]
     },
     'es': {
       title: "📖 Novela Encadenada Colectiva",
@@ -688,8 +688,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Los jugadores añaden una frase a la trama en su turno.",
         "Solo puedes ver la última línea dejada por el compañero anterior.",
         "Al completarse los turnos, se desvela el relato entero para reír."
-],
-      tags: ["Escritura","Creatividad","Humor","Relato"]
+      ],
+      tags: ["Escritura", "Creatividad", "Humor", "Relato"]
     },
     'fr': {
       title: "📖 Créateur de Roman Relais",
@@ -699,8 +699,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Les joueurs ajoutent à tour de rôle une phrase à l'intrigue.",
         "Seule la dernière phrase du joueur précédent vous est visible.",
         "À la fin des manches, l'histoire complète hilarante est dévoilée."
-],
-      tags: ["Écriture","Créativité","Relais","Divertissant"]
+      ],
+      tags: ["Écriture", "Créativité", "Relais", "Divertissant"]
     }
   },
 
@@ -743,7 +743,7 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         'Ein unbenutztes Wort mit mindestens zwei Zeichen und der vorgegebenen Silbe gibt die Bombe weiter.',
         'Start bei 10 Sekunden, pro Zug 0,5 weniger bis mindestens 0,5. Jede Weitergabe startet die Uhr neu. Explosion eliminiert sofort; eine Mehrheit der anderen kann ein ungültiges Wort ahnden. Letzter Überlebender gewinnt.'
       ],
-      tags: ["Schnelligkeit","Wortschatz","Panik","Action"]
+      tags: ["Schnelligkeit", "Wortschatz", "Panik", "Action"]
     },
     'pt': {
       title: "💣 Festa da Bomba de Palavras",
@@ -753,7 +753,7 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         'Digite uma palavra inédita de ao menos dois caracteres contendo a sílaba indicada para passar a bomba.',
         'Começa em 10 segundos e diminui 0,5 por turno até 0,5. Cada passe reinicia o cronômetro. Explosão elimina; contestação pela maioria dos demais elimina quem enviou a palavra. Último sobrevivente vence.'
       ],
-      tags: ["Bomba","Vocabulário","Pânico","Agilidade"]
+      tags: ["Bomba", "Vocabulário", "Pânico", "Agilidade"]
     },
     'es': {
       title: "💣 Bomba de Palabras Contrarreloj",
@@ -763,7 +763,7 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         'Escribe una palabra no usada de al menos dos caracteres con la sílaba indicada para pasar la bomba.',
         'Empieza en 10 segundos y baja 0,5 por turno hasta 0,5. Cada pase reinicia el reloj. La explosión elimina; una impugnación mayoritaria de los demás elimina al autor de la palabra. Gana el último superviviente.'
       ],
-      tags: ["Bomba","Vocabulario","Tensión","Reflejos"]
+      tags: ["Bomba", "Vocabulario", "Tensión", "Reflejos"]
     },
     'fr': {
       title: "💣 Passe la Bombe de Mots",
@@ -773,7 +773,7 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         'Saisissez un mot inédit d’au moins deux caractères contenant la syllabe indiquée pour passer la bombe.',
         'Départ à 10 secondes, puis 0,5 de moins par tour jusqu’à 0,5. Chaque passe relance le chrono. Explosion : élimination immédiate ; contestation majoritaire des autres : élimination de l’auteur. Le dernier survivant gagne.'
       ],
-      tags: ["Bombe","Vocabulaire","Panique","Réflexes"]
+      tags: ["Bombe", "Vocabulaire", "Panique", "Réflexes"]
     }
   },
 
@@ -819,8 +819,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Pikante Fragen werden allen Spielern gestellt.",
         "Jeder antwortet vollkommen anonym und ehrlich.",
         "Entdecke die schockierenden Ergebnisse und spekuliert gemeinsam."
-],
-      tags: ["Wahrheit","Eisbrecher","Pikant","Sozial"]
+      ],
+      tags: ["Wahrheit", "Eisbrecher", "Pikant", "Sozial"]
     },
     'pt': {
       title: "🎭 Cabine de Confissão Anônima",
@@ -830,8 +830,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Perguntas instigantes são feitas a todos os jogadores.",
         "Todos respondem com total garantia de anonimato.",
         "Descubra os resultados surpreendentes e debata com os amigos."
-],
-      tags: ["Verdades","Quebra-Gelo","Picante","Social"]
+      ],
+      tags: ["Verdades", "Quebra-Gelo", "Picante", "Social"]
     },
     'es': {
       title: "🎭 Confesionario Anónimo",
@@ -841,8 +841,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Se formulan preguntas atrevidas y directas a todo el grupo.",
         "Cada jugador vota con total anonimato y sinceridad.",
         "Descubre las estadísticas resultantes y abre el debate cómico."
-],
-      tags: ["Sinceridad","Picante","Risas","Social"]
+      ],
+      tags: ["Sinceridad", "Picante", "Risas", "Social"]
     },
     'fr': {
       title: "🎭 Confessions Anonymes Entre Amis",
@@ -852,8 +852,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Des questions épicées sont posées à l'ensemble des joueurs.",
         "Tout le monde répond en toute franchise sous anonymat complet.",
         "Découvrez les statistiques surprenantes et tentez de deviner les coupables."
-],
-      tags: ["Vérité","Soirée","Piquant","Convivial"]
+      ],
+      tags: ["Vérité", "Soirée", "Piquant", "Convivial"]
     }
   },
 
@@ -899,8 +899,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Halte deinen Finger ruhig, während die Uhr tickt.",
         "Klicke oder drücke Leertaste exakt im Moment des 12:00-Glockenschlags.",
         "Ein Frühstart gilt als Fehlschuss und führt zur Niederlage!"
-],
-      tags: ["Reflexe","Western","1v1 Duell","Arcade"]
+      ],
+      tags: ["Reflexe", "Western", "1v1 Duell", "Arcade"]
     },
     'pt': {
       title: "🤠 Duelo de Saque Rápido High Noon",
@@ -910,8 +910,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Mantenha o foco absoluto enquanto o relógio avança.",
         "Atire imediatamente no instante exato do sino das 12:00.",
         "Atirar antes do sinal resulta em tiro no pé e derrota imediata!"
-],
-      tags: ["Reflexo","Faroeste","Duelo 1v1","Agilidade"]
+      ],
+      tags: ["Reflexo", "Faroeste", "Duelo 1v1", "Agilidade"]
     },
     'es': {
       title: "🤠 Duelo al Mediodía (High Noon)",
@@ -921,8 +921,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Mantén la calma y la tensión mientras el reloj corre.",
         "Dispara inmediatamente al sonar la campana de las 12:00 en punto.",
         "¡Disparar antes de tiempo se penaliza con derrota automática!"
-],
-      tags: ["Reflejos","Western","Duelo 1v1","Reacción"]
+      ],
+      tags: ["Reflejos", "Western", "Duelo 1v1", "Reacción"]
     },
     'fr': {
       title: "🤠 Duel de Tir Express (High Noon)",
@@ -932,8 +932,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Gardez votre calme tandis que l'horloge s'approche de midi.",
         "Cliquez à la seconde précise du gong de 12:00 pour faire feu.",
         "Tout tir anticipé est sanctionné par une défaite instantanée !"
-],
-      tags: ["Réflexes","Western","Duel 1v1","Vitesse"]
+      ],
+      tags: ["Réflexes", "Western", "Duel 1v1", "Vitesse"]
     }
   },
 
@@ -979,8 +979,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Klicke wiederholt so schnell du menschlich kannst.",
         "Jeder Klick zieht die Seilanzeige in deine Richtung.",
         "Die höchste Klickrate pro Sekunde (CPS) gewinnt den Kampf!"
-],
-      tags: ["CPS","Tauziehen","Klicker","Wettkampf"]
+      ],
+      tags: ["CPS", "Tauziehen", "Klicker", "Wettkampf"]
     },
     'pt': {
       title: "⚡ Cabo de Guerra de Cliques Rápidos",
@@ -990,8 +990,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Clique o mais rápido possível no botão ou na tela.",
         "Cada clique puxa a barra de força para o seu lado.",
         "Quem mantiver o maior CPS ao final do tempo é o vencedor!"
-],
-      tags: ["CPS","Cabo de Guerra","Velocidade","Competitivo"]
+      ],
+      tags: ["CPS", "Cabo de Guerra", "Velocidade", "Competitivo"]
     },
     'es': {
       title: "⚡ Duelo de Clics y Cuerda Rápida",
@@ -1001,8 +1001,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Haz clic repetidamente con toda la velocidad que alcances.",
         "Cada clic desplaza la cuerda hacia tu lado de la arena.",
         "El jugador con mayor cantidad de clics por segundo gana el duelo."
-],
-      tags: ["CPS","Clics","Tirar Cuerda","Competición"]
+      ],
+      tags: ["CPS", "Clics", "Tirar Cuerda", "Competición"]
     },
     'fr': {
       title: "⚡ Tir à la Corde de Clics Express",
@@ -1012,8 +1012,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Cliquez aussi vite que possible sur l'écran ou la barre d'espace.",
         "Chaque clic attire la jauge de traction vers votre camp.",
         "Le joueur affichant le meilleur nombre de clics/seconde l'emporte !"
-],
-      tags: ["CPS","Tir à la Corde","Clics","Rapidité"]
+      ],
+      tags: ["CPS", "Tir à la Corde", "Clics", "Rapidité"]
     }
   },
 
@@ -1059,8 +1059,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Das Bild startet in extremer mikroskopischer Nahaufnahme.",
         "Die Kamera zoomt über 20 Sekunden hinweg langsam heraus.",
         "Tippe deine Antwort so früh wie möglich für maximale Bonuspunkte."
-],
-      tags: ["Makro-Zoom","Quiz","Beobachtung","Wettkampf"]
+      ],
+      tags: ["Makro-Zoom", "Quiz", "Beobachtung", "Wettkampf"]
     },
     'pt': {
       title: "🔍 Quiz de Zoom Macro Extremo",
@@ -1070,8 +1070,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "A imagem do quiz inicia com ampliação máxima de 1500%.",
         "A câmera se afasta gradualmente ao longo de 20 segundos.",
         "Digite sua resposta o mais rápido possível para pontuar alto."
-],
-      tags: ["Zoom Macro","Quiz","Observação","Adivinhação"]
+      ],
+      tags: ["Zoom Macro", "Quiz", "Observação", "Adivinhação"]
     },
     'es': {
       title: "🔍 Quiz de Zoom Extremo en Macro",
@@ -1081,8 +1081,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "La imagen comienza en un enfoque microscópico.",
         "La cámara se aleja progresivamente durante 20 segundos.",
         "Acierta lo antes posible para ganar la máxima puntuación."
-],
-      tags: ["Zoom Macro","Trivia","Observación","Ojo Clínico"]
+      ],
+      tags: ["Zoom Macro", "Trivia", "Observación", "Ojo Clínico"]
     },
     'fr': {
       title: "🔍 Quiz Zoom Macro Extrême",
@@ -1092,8 +1092,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "L'image commence avec un grossissement maximal de 1500%.",
         "La caméra recule progressivement sur une durée de 20 secondes.",
         "Tapez votre réponse le plus tôt possible pour rafler les points."
-],
-      tags: ["Zoom Macro","Quiz","Observation","Rapidité"]
+      ],
+      tags: ["Zoom Macro", "Quiz", "Observation", "Rapidité"]
     }
   },
 
@@ -1139,8 +1139,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Die Spieler erhalten nummerierte Kacheln von 0 bis 8.",
         "In jeder Runde legen beide verdeckt eine Kachel aus.",
         "Die höhere Zahl siegt; wer zuerst 5 Runden gewinnt, holt die Krone."
-],
-      tags: ["Denkspiel","Strategie","The Genius","1v1"]
+      ],
+      tags: ["Denkspiel", "Strategie", "The Genius", "1v1"]
     },
     'pt': {
       title: "🃏 Duelo Mental Preto & Branco",
@@ -1150,8 +1150,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Os jogadores recebem peças numeradas secretas de 0 a 8.",
         "A cada turno, ambos jogam uma peça simultaneamente.",
         "O maior número vence o ponto; o primeiro a atingir 5 vitórias vence."
-],
-      tags: ["Jogo Mental","Estratégia","The Genius","Duelo 1v1"]
+      ],
+      tags: ["Jogo Mental", "Estratégia", "The Genius", "Duelo 1v1"]
     },
     'es': {
       title: "🃏 Duelo Mental Blanco y Negro",
@@ -1161,8 +1161,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Cada jugador dispone de fichas numeradas del 0 al 8.",
         "En cada turno, ambos revelan una ficha simultáneamente.",
         "El número mayor anota el punto; el primero con 5 victorias gana."
-],
-      tags: ["Estrategia","Juego Mental","The Genius","1v1"]
+      ],
+      tags: ["Estrategia", "Juego Mental", "The Genius", "1v1"]
     },
     'fr': {
       title: "🃏 Duel Cérébral Noir & Blanc",
@@ -1172,8 +1172,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Les joueurs reçoivent des tuiles numérotées de 0 à 8.",
         "À chaque manche, les deux joueurs jouent une tuile face cachée.",
         "Le chiffre le plus élevé marque; le premier à 5 points gagne la partie."
-],
-      tags: ["Esprit","Stratégie","The Genius","1v1"]
+      ],
+      tags: ["Esprit", "Stratégie", "The Genius", "1v1"]
     }
   },
 
@@ -1219,8 +1219,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Der Zeichner erhält einen geheimen Begriff.",
         "Pinselstriche bleiben für den Zeichner während des Malens unsichtbar.",
         "Zuschauer versuchen in Echtzeit, das Kunstwerk im Chat zu erraten."
-],
-      tags: ["Zeichnen","Kunst","Herrlich","Kreativität"]
+      ],
+      tags: ["Zeichnen", "Kunst", "Herrlich", "Kreativität"]
     },
     'pt': {
       title: "🎨 Desenho às Cegas & Adivinhação",
@@ -1230,8 +1230,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "O artista recebe uma palavra-chave secreta.",
         "Os traços permanecem invisíveis para o desenhista na tela.",
         "Os amigos tentam adivinhar a obra no chat em tempo real."
-],
-      tags: ["Desenho","Arte","Hilário","Criatividade"]
+      ],
+      tags: ["Desenho", "Arte", "Hilário", "Criatividade"]
     },
     'es': {
       title: "🎨 Dibujo a Ciegas y Adivinanza",
@@ -1241,8 +1241,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "El dibujante recibe una palabra temática secreta.",
         "Los trazos permanecen ocultos a los ojos del artista.",
         "El público intenta descifrar la obra en tiempo real."
-],
-      tags: ["Dibujo","Creatividad","Risas","Adivina"]
+      ],
+      tags: ["Dibujo", "Creatividad", "Risas", "Adivina"]
     },
     'fr': {
       title: "🎨 Dessin à l'Aveugle & Devinette",
@@ -1252,8 +1252,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Un thème secret est attribué au dessinateur.",
         "Les coups de pinceau sont masqués aux yeux de l'artiste.",
         "Les spectateurs tentent de deviner le mot en direct."
-],
-      tags: ["Dessin","Art","Fou rire","Créativité"]
+      ],
+      tags: ["Dessin", "Art", "Fou rire", "Créativité"]
     }
   },
 
@@ -1299,8 +1299,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Alle kennen das geheime Wort, bis auf den falschen Künstler.",
         "Jeder fügt reihum genau einen durchgehenden Strich hinzu.",
         "Stimmt nach Runde 2 ab, um den Hochstapler zu entlarven."
-],
-      tags: ["Zeichnen","Social Deduction","Bluffen","Party"]
+      ],
+      tags: ["Zeichnen", "Social Deduction", "Bluffen", "Party"]
     },
     'pt': {
       title: "🎭 O Falso Artista Vai a Nova York",
@@ -1310,8 +1310,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Todos os artistas sabem a palavra secreta, exceto o Falso Artista.",
         "Cada jogador adiciona exatamente um traço contínuo em seu turno.",
         "Votem para desmascarar o impostor ao término da rodada 2."
-],
-      tags: ["Desenho","Dedução","Blefe","Party Game"]
+      ],
+      tags: ["Desenho", "Dedução", "Blefe", "Party Game"]
     },
     'es': {
       title: "🎭 Un Falso Artista va a Nueva York",
@@ -1321,8 +1321,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Todos conocen el tema secreto excepto el Falso Artista.",
         "Cada jugador aporta un único trazo continuo por turno.",
         "Al final de la segunda ronda, todos votan para cazar al impostor."
-],
-      tags: ["Dibujo","Deducción","Bluff","Social"]
+      ],
+      tags: ["Dibujo", "Deducción", "Bluff", "Social"]
     },
     'fr': {
       title: "🎭 Un Faux Artiste à New York",
@@ -1332,8 +1332,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Tous les artistes connaissent le mot secret, sauf le Faux Artiste.",
         "Chacun ajoute un trait unique et continu à tour de rôle.",
         "Votez pour démasquer l'imposteur à la fin de la 2e manche."
-],
-      tags: ["Dessin","Déduction","Bluff","Ambiance"]
+      ],
+      tags: ["Dessin", "Déduction", "Bluff", "Ambiance"]
     }
   },
 
@@ -1379,8 +1379,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Jeder sieht die Tabuwörter aller Mitspieler, aber nicht das eigene.",
         "Führe normale Gespräche und locke Rivalen in die Wortfalle.",
         "Klicke auf [ENTLARVT 🚨], sobald jemand sein Tabuwort ausspricht!"
-],
-      tags: ["Tabu","Überleben","Gespräch","Psychologie"]
+      ],
+      tags: ["Tabu", "Überleben", "Gespräch", "Psychologie"]
     },
     'pt': {
       title: "🤐 Sobrevivência à Palavra Tabu",
@@ -1390,8 +1390,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Todos veem as palavras tabu dos outros, exceto a sua própria.",
         "Converse naturalmente e arme armadilhas para os adversários.",
         "Clique em [FLAGRANTE 🚨] no instante em que alguém disser a palavra proibida!"
-],
-      tags: ["Palavra Tabu","Sobrevivência","Conversa","Estratégia"]
+      ],
+      tags: ["Palavra Tabu", "Sobrevivência", "Conversa", "Estratégia"]
     },
     'es': {
       title: "🤐 Supervivencia a la Palabra Tabú",
@@ -1401,8 +1401,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Todos ven las palabras prohibidas de los demás, menos la propia.",
         "Charla con naturalidad e incita a los demás a decir su palabra prohibida.",
         "¡Pulsa [ATRAPADO 🚨] en cuanto alguien pronuncie su término tabú!"
-],
-      tags: ["Tabú","Supervivencia","Conversación","Ingenio"]
+      ],
+      tags: ["Tabú", "Supervivencia", "Conversación", "Ingenio"]
     },
     'fr': {
       title: "🤐 Survie au Mot Tabou",
@@ -1412,8 +1412,8 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         "Chacun voit les mots tabous des autres mais pas le sien.",
         "Discutez naturellement et tendez des pièges dans la conversation.",
         "Cliquez sur [PIÉGÉ 🚨] dès qu'un joueur prononce son mot interdit !"
-],
-      tags: ["Mot Tabou","Survie","Conversation","Esprit"]
+      ],
+      tags: ["Mot Tabou", "Survie", "Conversation", "Esprit"]
     }
   },
 
@@ -1456,7 +1456,7 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         'Alle haben 3 Sekunden für drei Antworten. Nur die erste Einsendung zählt; ohne Antwort folgt die nächste Frage.',
         'Die anderen stimmen 5 Sekunden ab. Mindestens eine Zustimmung und mindestens so viele Ja- wie Nein-Stimmen ergeben 10 Punkte; keine Stimmen: 0. Automatischer Fragenwechsel, Rangliste nach Gesamtpunkten.'
       ],
-      tags: ["Schnelligkeit","Reflexe","Panik","Lustig"]
+      tags: ["Schnelligkeit", "Reflexe", "Panik", "Lustig"]
     },
     'pt': {
       title: "⏱️ Desafio Relâmpago da Regra dos 3 Segundos",
@@ -1466,7 +1466,7 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         'Todos têm 3 segundos para digitar três respostas. Só a primeira é julgada; sem resposta, a pergunta é pulada.',
         'Os demais votam por 5 segundos. Ao menos uma aprovação e aprovações ≥ rejeições rendem 10 pontos; sem votos: 0. Avanço automático e ranking por pontos totais.'
       ],
-      tags: ["Velocidade","Reflexos","Pânico","Diversão"]
+      tags: ["Velocidade", "Reflexos", "Pânico", "Diversão"]
     },
     'es': {
       title: "⏱️ Desafío de la Regla de los 3 Segundos",
@@ -1476,7 +1476,7 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         'Todos tienen 3 segundos para escribir tres respuestas. Solo se evalúa la primera; sin respuesta se pasa a la siguiente pregunta.',
         'Los demás votan durante 5 segundos. Al menos una aprobación y aprobaciones ≥ rechazos otorgan 10 puntos; sin votos: 0. Avance automático y clasificación por puntos totales.'
       ],
-      tags: ["Rapidez","Reflejos","Pánico","Risas"]
+      tags: ["Rapidez", "Reflejos", "Pánico", "Risas"]
     },
     'fr': {
       title: "⏱️ Défi Express de la Règle des 3 Secondes",
@@ -1486,7 +1486,7 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
         'Tous ont 3 secondes pour saisir trois réponses. Seule la première est jugée ; sans réponse, on passe à la question suivante.',
         'Les autres votent pendant 5 secondes. Au moins une approbation et autant ou plus d’approbations que de refus rapportent 10 points ; aucun vote : 0. Progression automatique, classement au total des points.'
       ],
-      tags: ["Rapidité","Réflexes","Panique","Hilarant"]
+      tags: ["Rapidité", "Réflexes", "Panique", "Hilarant"]
     }
   },
 
@@ -1562,86 +1562,7 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
       tags: []
     }
   }
-,
-  'drawing-telephone': {
-    en: {
-      title: '🎨 Cursed Drawing Telephone',
-      subtitle: 'Prompt → Draw → Guess relay! Watch every masterpiece go off the rails.',
-      description: 'Write a wild prompt, draw it under a 35s panic timer, and guess what on earth the last person drew! Then laugh and scream together during the synced step-by-step album reveal.',
-      rulesOverview: [
-        'Start with a prompt, then alternate drawing (35s) and guessing (25s) simultaneously for up to 5 steps.',
-        'You only ever see the single previous entry, and in-progress drafts auto-submit on timeout.',
-        'In the synced showcase theater, the host reveals each twist one frame at a time while everyone votes with laugh likes!'
-      ],
-      tags: ['Drawing', 'Relay', 'Hilarious', 'Voice Chat', 'Gartic']
-    },
-    ja: {
-      title: '🎨 爆笑お絵かき伝言ゲーム',
-      subtitle: 'お題→お絵かき→推理リレー！全員で崩壊アルバムを鑑賞しよう',
-      description: 'お題を書いて35秒でお絵かき、次の人が絵だけを見て推理！最後はホストが1コマずつ同時公開する上映会で大爆笑できるDiscord向けパーティーゲームです。',
-      rulesOverview: [
-        'お題作成のあと、お絵かき(35秒)と推理(25秒)を全員同時に最大5ステップ回します。',
-        '直前の1コマだけが表示され、時間切れでも描きかけの絵やテキストが自動送信されます。',
-        '上映会では1コマずつ順番に公開され、一番笑えたアルバムにいいねでMVPを決めます。'
-      ],
-      tags: ['お絵かき', '伝言ゲーム', '爆笑', '通話必須']
-    },
-    'zh-TW': {
-      title: '🎨 崩壞繪圖傳聲筒',
-      subtitle: '出題→作畫→猜題接力！一起見證神作徹底崩壞',
-      description: '寫下荒唐題目、限時35秒狂畫，再讓下一位只看圖猜題！最後在同步放映廳一格一格揭曉，保證在 Discord 語音裡笑到飆淚。',
-      rulesOverview: [
-        '全員同時進行出題、作畫（35秒）與猜題（25秒），依人數最多5階段。',
-        '只看得到上一個人的作品，超時會自動保留並送出未完成的草稿。',
-        '放映廳由房主逐格揭曉，大家一起按讚選出最好笑的崩壞相簿！'
-      ],
-      tags: ['繪圖', '接力', '爆笑', '語音必玩']
-    },
-    de: {
-      title: '🎨 Chaos-Zeichen-Stille-Post',
-      subtitle: 'Begriff → Zeichnen → Raten! Erlebt den totalen Absturz live.',
-      description: 'Denkt euch verrückte Begriffe aus, zeichnet in 35 Sekunden unter Zeitdruck und ratet, was das sein soll! Im gemeinsamen Kino deckt der Host Bild für Bild auf.',
-      rulesOverview: [
-        'Alle spielen gleichzeitig: Begriff, Zeichnen (35 s) und Raten (25 s) über bis zu 5 Schritte.',
-        'Ihr seht immer nur den vorherigen Eintrag; Entwürfe werden bei Zeitablauf automatisch abgegeben.',
-        'Im gemeinsamen Showcase deckt der Host Szene für Szene auf – mit Lach-Likes für das beste Chaos-Album!'
-      ],
-      tags: ['Zeichnen', 'Stille Post', 'Lustig', 'Voice-Chat']
-    },
-    pt: {
-      title: '🎨 Telefone Sem Fio Desenhado',
-      subtitle: 'Frase → Desenho → Palpite! Veja tudo sair do controle juntos.',
-      description: 'Invente frases absurdas, desenhe em 35 segundos no desespero e tente adivinhar o que o amigo rabiscou! Depois ria alto na sessão sincronizada de revelação.',
-      rulesOverview: [
-        'Todos jogam ao mesmo tempo alternando desenho (35 s) e palpite (25 s) por até 5 etapas.',
-        'Você só vê a etapa anterior; rascunhos são enviados automaticamente se o tempo acabar.',
-        'Na sala de exibição, o anfitrião revela uma cena por vez enquanto todos votam no álbum mais hilário!'
-      ],
-      tags: ['Desenho', 'Telefone', 'Hilário', 'Chat de Voz']
-    },
-    es: {
-      title: '🎨 Teléfono Dibujado del Caos',
-      subtitle: 'Frase → Dibujo → Adivinar: ¡miren cómo se arruina todo en vivo!',
-      description: 'Escribe frases locas, dibuja a contrarreloj en 35 segundos y adivina qué diablos dibujó tu amigo. ¡Luego ríanse a carcajadas en la sala de proyección sincronizada!',
-      rulesOverview: [
-        'Todos juegan a la vez alternando dibujo (35 s) y adivinanza (25 s) hasta 5 pasos.',
-        'Solo ves el paso anterior; si se acaba el tiempo se envía automáticamente tu borrador.',
-        'En el cine final, el anfitrión revela escena por escena y todos votan con likes por el mejor desastre.'
-      ],
-      tags: ['Dibujo', 'Teléfono', 'Risas', 'Voz Recomendada']
-    },
-    fr: {
-      title: '🎨 Téléphone Dessiné Chaos',
-      subtitle: 'Phrase → Dessin → Deviner ! Admirez le carnage ensemble.',
-      description: 'Écrivez des phrases absurdes, dessinez en 35 secondes chrono et devinez le chef-d’œuvre du joueur précédent ! Éclats de rire garantis lors de la projection synchronisée.',
-      rulesOverview: [
-        'Tout le monde joue en même temps : dessin (35 s) puis devinette (25 s) jusqu’à 5 étapes.',
-        'Seule l’étape précédente est visible ; les brouillons sont envoyés automatiquement à la fin du chrono.',
-        'Dans le cinéma final, l’hôte révèle chaque image une par une et tout le monde vote pour le pire carnage.'
-      ],
-      tags: ['Dessin', 'Relais', 'Hilarant', 'Vocaux']
-    }
-  }
+  
 };
 
 export function getLocalizedGame(game: GameInfo, lang: SupportedLanguage = 'ko'): GameInfo {

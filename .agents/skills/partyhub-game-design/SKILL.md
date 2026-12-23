@@ -54,8 +54,11 @@ Every new game shipped on PartyHub (`discordparty.com`) MUST pass the **Discord 
 
 - Any game that players can finish **in complete silence** by just clicking a button or reading alone, ending awkwardly with zero reaction or banter.
 - Solitaire-like or parallel-click games that lack real **interpersonal interaction across the 8 pillars above** (competition/sabotage, cooperation/relay, bluffing/truth-finding, asymmetric roles, hidden facets, improv reveal/validation, comedic failure/spotlight, or mind-reading).
-- Example rejected & removed: the old simple `noonchi-game` number-click button game.
-- Do not revive or reskin an auto-rejected mechanic without completely redesigning it around interpersonal interaction, laughter, shouting, tension, and voice chat.
+- Example rejected & removed:
+  - Simple `noonchi-game` number-click button game (silent, awkward, lacks interpersonal tension/laughter).
+  - Direct clone of an overly famous standalone game like Gartic Phone / `drawing-telephone` (already widely known elsewhere; lacks PartyHub-original freshness).
+- **Originality Rule (No Famous Clones)**: Do NOT ship straight clones of overly famous standalone party games (e.g., Gartic Phone, standard Skribbl). Every new game must introduce a fresh PartyHub-original twist, novel interpersonal premise, or distinct combination of the 8 social-dopamine pillars.
+- Do not revive or reskin an auto-rejected mechanic without completely redesigning it around originality, interpersonal interaction, laughter, shouting, tension, and voice chat.
 
 ## Implementation & Launch Checklist
 

@@ -22,7 +22,6 @@ import { BlackAndWhiteView } from './BlackAndWhiteView';
 import { BlindDrawingView } from './BlindDrawingView';
 import { FakeArtistView } from './FakeArtistView';
 import { FiveSecRuleView } from './FiveSecRuleView';
-import { DrawingTelephoneView } from './DrawingTelephoneView';
 
 interface Props {
   room: Room;
@@ -88,8 +87,6 @@ export const InGameRouter: React.FC<Props> = ({ room, myPlayerId, onLeaveRoom, o
       return <FakeArtistView room={room} myPlayerId={myPlayerId} />;
     case 'five-sec-rule':
       return <FiveSecRuleView room={room} myPlayerId={myPlayerId} />;
-    case 'drawing-telephone':
-      return <DrawingTelephoneView room={room} myPlayerId={myPlayerId} />;
     default:
       return <TriviaQuizView room={room} myPlayerId={myPlayerId} />;
   }
