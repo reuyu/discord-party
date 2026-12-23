@@ -22,6 +22,7 @@ import { BlackAndWhiteView } from './BlackAndWhiteView';
 import { BlindDrawingView } from './BlindDrawingView';
 import { FakeArtistView } from './FakeArtistView';
 import { FiveSecRuleView } from './FiveSecRuleView';
+import { NoonchiGameView } from './NoonchiGameView';
 
 interface Props {
   room: Room;
@@ -87,6 +88,8 @@ export const InGameRouter: React.FC<Props> = ({ room, myPlayerId, onLeaveRoom, o
       return <FakeArtistView room={room} myPlayerId={myPlayerId} />;
     case 'five-sec-rule':
       return <FiveSecRuleView room={room} myPlayerId={myPlayerId} />;
+    case 'noonchi-game':
+      return <NoonchiGameView room={room} myPlayerId={myPlayerId} />;
     default:
       return <TriviaQuizView room={room} myPlayerId={myPlayerId} />;
   }

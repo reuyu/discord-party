@@ -1562,6 +1562,93 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
       tags: []
     }
   }
+,
+  'noonchi-game': {
+    en: {
+      title: '🔢 Nunchi Count Survival',
+      subtitle: 'Call numbers in order—clash or finish last and lose a heart!',
+      description: 'A rapid-fire timing survival game for Discord voice calls! Race to call 1 through N without clicking within 0.45s of another player, and never be the last one left holding the bag.',
+      rulesOverview: [
+        'Everyone starts with 3 hearts and calls numbers starting from 1 each round.',
+        'Clicking within 0.45s of the previous call triggers a clash and deducts 1 heart from colliding players.',
+        'Each round lasts 15 seconds; the slowest uncalled player (or anyone timing out) also loses 1 heart.',
+        'Last player standing wins! Simultaneous elimination results in a draw.'
+      ],
+      tags: ['Timing', 'Reaction', 'Survival', 'Voice Chat']
+    },
+    ja: {
+      title: '🔢 リアルタイム空気読み数字ゲーム',
+      subtitle: '同時押しはアウト！最後まで残った人もハート-1！',
+      description: '1から生存人数までタイミングを読んで数字を叫ぶ超高速サバイバル！0.45秒以内の同時クリックは衝突ダメージ、最後まで押せなかった最下位もハートを1つ失います。',
+      rulesOverview: [
+        '全員ハート3つでスタートし、毎ラウンド1から順番に数字を叫びます。',
+        '前の入力から0.45秒以内にクリックすると衝突となり、該当者全員がハート-1。',
+        '制限時間は15秒。最後まで残った人や時間切れの人もハートを1つ失います。',
+        '最後まで生き残った1人の勝利！全員同時脱落は引き分けです。'
+      ],
+      tags: ['タイミング', '反射神経', 'サバイバル', '通話向け']
+    },
+    'zh-TW': {
+      title: '🔢 即時眼力報數生存戰',
+      subtitle: '同時喊數就出局！最後一名也會扣 1 顆心！',
+      description: '從 1 報數到存活人數的超刺激眼力生存遊戲！0.45 秒內同時點擊會發生碰撞扣心，撐到最後沒按的人也會失去 1 顆愛心。',
+      rulesOverview: [
+        '每位玩家以 3 顆愛心開局，每回合從 1 開始依序報數。',
+        '與上一位玩家點擊間隔少於 0.45 秒即發生碰撞，碰撞者各扣 1 顆心。',
+        '每回合限時 15 秒，最後未報數的人或逾時者同樣扣 1 顆心。',
+        '最後存活的 1 人獲勝，若同時淘汰則為平手。'
+      ],
+      tags: ['眼力', '反應', '生存戰', '語音推薦']
+    },
+    de: {
+      title: '🔢 Nunchi-Zahlen-Survival',
+      subtitle: 'Gleichzeitig klicken kostet ein Herz – Letzter sein auch!',
+      description: 'Ein schnelles Timing-Survival-Spiel für Discord! Zählt von 1 bis zur Spieleranzahl, ohne innerhalb von 0,45 s gleichzeitig zu klicken oder als Letzter übrig zu bleiben.',
+      rulesOverview: [
+        'Alle starten mit 3 Herzen und rufen jede Runde ab 1 aufwärts.',
+        'Klicks innerhalb von 0,45 s nach dem vorherigen Ruf lösen eine Kollision aus (−1 Herz).',
+        'Jede Runde dauert 15 Sekunden; der Letzte oder Säumige verliert ebenfalls 1 Herz.',
+        'Wer als Letzter überlebt, gewinnt; bei gleichzeitigem Ausscheiden gibt es ein Unentschieden.'
+      ],
+      tags: ['Timing', 'Reaktion', 'Survival', 'Voice-Chat']
+    },
+    pt: {
+      title: '🔢 Sobrevivência da Contagem (Nunchi)',
+      subtitle: 'Clicar junto perde coração — ficar por último também!',
+      description: 'Jogo relâmpago de timing para chamadas do Discord! Chame de 1 até o total de vivos sem colidir em 0,45 s e sem ser o último a clicar.',
+      rulesOverview: [
+        'Todos começam com 3 corações e chamam números a partir de 1 a cada rodada.',
+        'Cliques com menos de 0,45 s de diferença geram colisão (−1 coração).',
+        'Cada rodada dura 15 segundos; quem sobrar por último ou estourar o tempo também perde 1 coração.',
+        'O último sobrevivente vence; eliminação simultânea dá empate.'
+      ],
+      tags: ['Timing', 'Reação', 'Sobrevivência', 'Chat de Voz']
+    },
+    es: {
+      title: '🔢 Supervivencia del Conteo (Nunchi)',
+      subtitle: '¡Si coincides pierdes un corazón, y el último también!',
+      description: '¡Juego rápido de sincronización para Discord! Cuenta desde 1 sin pulsar en menos de 0,45 s junto a otro jugador y sin quedarte el último.',
+      rulesOverview: [
+        'Todos empiezan con 3 corazones y llaman números desde el 1 en cada ronda.',
+        'Pulsar con menos de 0,45 s respecto al turno anterior provoca choque (−1 corazón).',
+        'Cada ronda dura 15 segundos; el último en pulsar o quien agote el tiempo también pierde 1 corazón.',
+        'Gana el último superviviente; si todos caen a la vez hay empate.'
+      ],
+      tags: ['Timing', 'Reacción', 'Supervivencia', 'Voz Recomendada']
+    },
+    fr: {
+      title: '🔢 Survie du Décompte (Nunchi)',
+      subtitle: 'Cliquer en même temps coûte un cœur — finir dernier aussi !',
+      description: 'Un jeu de timing ultra-rapide pour Discord ! Comptez à partir de 1 sans cliquer à moins de 0,45 s d’un autre joueur ni finir dernier.',
+      rulesOverview: [
+        'Tout le monde commence avec 3 cœurs et annonce les nombres à partir de 1 à chaque manche.',
+        'Deux clics à moins de 0,45 s d’intervalle provoquent un choc (−1 cœur).',
+        'Chaque manche dure 15 secondes ; le dernier ou tout joueur hors délai perd aussi 1 cœur.',
+        'Le dernier survivant l’emporte ; une élimination simultanée donne une égalité.'
+      ],
+      tags: ['Timing', 'Réflexes', 'Survie', 'Vocaux']
+    }
+  }
 };
 
 export function getLocalizedGame(game: GameInfo, lang: SupportedLanguage = 'ko'): GameInfo {

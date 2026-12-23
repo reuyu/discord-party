@@ -16,7 +16,7 @@ export class SnakeRoyaleEngine extends BaseEngine {
       const direction = Math.abs(dx) > Math.abs(dy) ? dx > 0 ? 'RIGHT' : 'LEFT' : dy > 0 ? 'DOWN' : 'UP';
       const offsetX = direction === 'RIGHT' ? -1 : direction === 'LEFT' ? 1 : 0;
       const offsetY = direction === 'DOWN' ? -1 : direction === 'UP' ? 1 : 0;
-      snakes[p.id] = { id: p.id, name: p.name, avatar: p.avatar, color: colors[i], direction, nextDirection: direction, alive: true, body: [0,1,2].map(k => ({ x: x + offsetX * k, y: y + offsetY * k })) };
+      snakes[p.id] = { id: p.id, name: p.name, avatar: p.avatar, color: colors[i % colors.length], direction, nextDirection: direction, alive: true, body: [0,1,2].map(k => ({ x: x + offsetX * k, y: y + offsetY * k })) };
     });
     room.gameState = { phase: 'countdown', countdownSec: 3, startedAt: Date.now(), gridSize, snakes, alivePlayers: room.players.map(p => p.id), appleStats: Object.fromEntries(room.players.map(p => [p.id,0])), apples: [], zoneInset: 0, shrinkStartsSec: 20, shrinkIntervalSec: 8, nextShrinkAt: 0, lastTickAt: 0, winnerId: null };
     this.fillApples(room);

@@ -15,6 +15,7 @@ export function deadline(room: Room): { at: number; action: string } | null {
     case 'trivia-quiz:question': return make('timeout_question', 10);
     case 'bomb-party:playing': return make('explode_bomb', s.bombDurationSec);
     case 'chosung-quiz:guessing': return make('timeout_round', s.timerSec);
+    case 'chosung-quiz:roundEnd': return make('next_round', 3.5, s.roundEndedAt || s.startedAt);
     case 'zoom-quiz:zooming': return make('timeout_zoom', s.timerSec);
     case 'blind-drawing:drawing': return make('timeout_drawing', s.timerSec);
     case 'fake-artist:drawing': return make('timeout_turn', s.turnDurationSec, s.turnStartedAt);
@@ -25,6 +26,7 @@ export function deadline(room: Room): { at: number; action: string } | null {
     case 'clicker-clash:battle': return make('timeout_battle', s.timeLimitSec);
     case 'balance-debate:debate': return make('start_vote2', s.debateTimerSec);
     case 'balance-debate:vote2': return make('finish_round', 5);
+    case 'noonchi-game:playing': return s.pendingFinishAt ? { action: 'resolve_round', at: s.pendingFinishAt } : make('timeout_round', s.timerSec || 15);
   }
   return null;
 }
@@ -40,7 +42,7 @@ const hostActions = new Set(['next_round', 'next_match', 'next_item', 'next_ques
 export function dispatchAction(room: Room, playerId: string, action: any, io: Server) {
   if (!action || typeof action.type !== 'string' || !room.players.some(p => p.id === playerId) || room.status !== 'playing') return;
   // The server owns all expiry and physics events; an old client callback cannot advance a new turn.
-  if (action.type.startsWith('timeout_') || ['finish_night', 'explode_bomb', 'game_tick', 'tick', 'start_countdown', 'start_battle', 'start_vote2', 'finish_round'].includes(action.type)) return;
+  if (action.type.startsWith('timeout_') || ['finish_night', 'explode_bomb', 'game_tick', 'tick', 'start_countdown', 'start_battle', 'start_vote2', 'finish_round', 'resolve_round'].includes(action.type)) return;
   if (hostActions.has(action.type) && playerId !== room.hostId) return;
   const d = deadline(room);
   if (d && Date.now() >= d.at) { advanceClock(room, io); return; }
@@ -84,7 +86,16 @@ export function handleDeparture(room: Room, playerId: string, io: Server) {
       if (s.phase === 'execution_vote') replay(s.executionVotes, 'submit_execution_vote', 'vote');
       break;
     case 'fake-artist':
-      if (s.phase === 'drawing' && s.currentDrawerId === playerId) { s.currentTurnPlayerIndex = s.currentTurnPlayerIndex % room.players.length; s.currentDrawerId = room.players[s.currentTurnPlayerIndex].id; s.turnStartedAt = Date.now(); }
+      if (s.phase === 'drawing' && s.currentDrawerId === playerId) {
+        if (s.currentTurnPlayerIndex >= room.players.length * s.maxRounds) {
+          s.phase = 'voting';
+          s.votes = {};
+        } else {
+          s.currentDrawerId = room.players[s.currentTurnPlayerIndex % room.players.length].id;
+          s.currentRound = Math.floor(s.currentTurnPlayerIndex / room.players.length) + 1;
+          s.turnStartedAt = Date.now();
+        }
+      }
       for (const id of Object.keys(s.votes)) if (s.votes[id] === playerId) delete s.votes[id];
       if (s.phase === 'voting') replay(s.votes, 'submit_vote', 'targetId');
       break;

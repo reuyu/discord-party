@@ -55,7 +55,7 @@ export const GameResultScreen: React.FC<GameResultScreenProps> = ({
 
     if (gameId === 'voice-battle') {
       awards.push({ title: isKo ? '🎙️ 성대모사 토너먼트 우승' : '🎙️ Voice Tournament Champion', player: room.players.find(p => p.id === state.winnerId), desc: isKo ? '결승전 승자' : 'Winner of the final', reason: isKo ? '대진표를 따라 결승까지 진출하여 우승했습니다.' : 'Advanced through the bracket and won the final.', icon: '🏆', isPrimary: true });
-    } else if ((gameId === 'snake-royale' || gameId === 'black-and-white') && !state.winnerId) {
+    } else if ((gameId === 'snake-royale' || gameId === 'black-and-white' || gameId === 'noonchi-game') && !state.winnerId) {
       awards.push({ title: isKo ? '무승부' : 'Draw', player: null, desc: isKo ? '단독 승자가 없습니다.' : 'There is no sole winner.', reason: '', icon: '🤝', isPrimary: true });
     } else if (gameId === 'liar-game') {
       const liar = room.players.find(p => p.id === state.liarId);
@@ -166,6 +166,16 @@ export const GameResultScreen: React.FC<GameResultScreenProps> = ({
         desc: isKo ? '3초의 극한 긴장감 속에서도 번개 같은 속도로 3단어를 외쳤습니다!' : 'Named 3 valid items at breakneck speed under immense pressure!',
         reason: isKo ? '주제 제시 직후 지체 없이 3단어를 막힘없이 성공시켜 최다 득점 기록' : 'Delivered 3 prompt items instantly without freezing to lead the scoreboard',
         icon: '⚡',
+        isPrimary: true
+      });
+    } else if (gameId === 'noonchi-game') {
+      const winner = room.players.find(p => p.id === state.winnerId) || room.players[0];
+      awards.push({
+        title: isKo ? '🔢 천재 눈치왕 생존자 1위' : '🔢 Nunchi Survival Champion #1',
+        player: winner,
+        desc: isKo ? '동시 충돌과 꼴찌 위기를 모두 피해 최후까지 살아남았습니다!' : 'Dodged every clash and last-place trap to survive until the end!',
+        reason: isKo ? '하트 3개로 시작해 완벽한 타이밍 감각으로 마지막까지 생존' : 'Read the room with razor-sharp timing to remain the last survivor',
+        icon: '🏆',
         isPrimary: true
       });
     } else if (gameId === 'story-roulette') {

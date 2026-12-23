@@ -38,14 +38,15 @@ export class ChosungQuizEngine extends BaseEngine {
 
     // 1. 출제자가 문제 제출
     if (action.type === 'submit_quiz' && playerId === state.presenterId && state.phase === 'presenting') {
-      const { category, answer } = action.payload;
-      if (!category || !answer) return;
+      const category = typeof action.payload?.category === 'string' ? action.payload.category.trim() : '';
+      const trimmedAnswer = typeof action.payload?.answer === 'string' ? action.payload.answer.trim() : '';
+      if (!category || !trimmedAnswer) return;
+      if (/^[\u3131-\u314E\u314F-\u3163\s]+$/.test(trimmedAnswer)) return;
 
-      const trimmedAnswer = answer.trim();
       const chosung = this.extractChosung(trimmedAnswer);
 
       state.phase = 'guessing';
-      state.category = category.trim();
+      state.category = category;
       state.chosung = chosung;
       state.answer = trimmedAnswer;
       state.correctPlayers = [];
@@ -79,6 +80,11 @@ export class ChosungQuizEngine extends BaseEngine {
         }
 
         this.broadcastState(room, io);
+      } else {
+        const player = room.players.find(p => p.id === playerId);
+        if (player?.socketId) {
+          io.to(player.socketId).emit('game:action_event', { type: 'wrong_answer' });
+        }
       }
       return;
     }
@@ -124,7 +130,7 @@ export class ChosungQuizEngine extends BaseEngine {
         state.answer = '';
         state.correctPlayers = [];
         state.passVotes = [];
-        state.timerSec = 30;
+        state.timerSec = room.settings.timeLimitSec || 30;
         state.startedAt = Date.now();
         this.broadcastState(room, io);
       }
@@ -134,6 +140,7 @@ export class ChosungQuizEngine extends BaseEngine {
   private endRound(room: Room, io: Server, isAllPass = false) {
     const state = room.gameState;
     state.phase = 'roundEnd';
+    state.roundEndedAt = Date.now();
 
     if (!isAllPass) {
       const guesserCount = Math.max(1, room.players.length - 1);

@@ -508,6 +508,32 @@ export const INITIAL_GAMES: GameInfo[] = [
     ],
     defaultSettings: {"rounds":10,"timeLimitSec":10}
 
+  },
+
+  // 21. 실시간 눈치 숫자 밟기 (커스텀 팩 불필요 - 실시간 액션/타이밍)
+  {
+    id: 'noonchi-game',
+    title: '🔢 실시간 눈치 숫자 밟기',
+    subtitle: '동시에 외치면 폭사! 마지막 꼴찌도 하트 -1!',
+    description: '1부터 생존자 수까지 눈치를 보며 숫자를 외치는 초고속 서바이벌 게임! 0.45초 이내에 동시에 클릭하면 충돌 피해, 끝까지 못 외친 꼴찌도 하트 1개를 잃습니다.',
+    thumbnail: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800&auto=format&fit=crop&q=80',
+    minPlayers: 3,
+    maxPlayers: 20,
+    estimatedMinutes: 5,
+    category: 'action',
+    tags: ['눈치게임', '타이밍', '스피드', '서바이벌', '음성추천'],
+    isPopular: false,
+    isNew: true,
+    playCount: 0,
+    hasCustomPack: false,
+    accentColor: '#F97316',
+    rulesOverview: [
+      '모든 참가자는 하트 3개로 시작하며 매 라운드 1부터 순서대로 숫자를 외칩니다.',
+      '0.45초 이내에 두 명 이상이 동시에 누르면 충돌하여 모두 하트 1개를 잃습니다.',
+      '라운드 제한시간은 15초이며 끝까지 숫자를 외치지 못한 꼴찌(또는 미제출자)도 하트 1개를 잃습니다.',
+      '마지막까지 살아남은 1인이 승리하며, 동시 탈락으로 생존자가 0명이 되면 무승부입니다.'
+    ],
+    defaultSettings: { rounds: 1, timeLimitSec: 15 }
   }
 ];
 

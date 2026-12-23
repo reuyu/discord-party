@@ -98,12 +98,12 @@ export const translations: Record<SupportedLanguage, Record<string, string>> = {
     heroBadge: '🎉 디스코드 음성 채널 최적화 무설치 웹 게임',
     heroTitle1: '친구들과 링크 하나로',
     heroTitle2: '실시간 파티게임',
-    heroSubtitle: '설치 없이 브라우저에서 바로 즐기는 20종의 검증된 파티게임 & 심리전 미니게임!',
+    heroSubtitle: '설치 없이 브라우저에서 바로 즐기는 21종의 검증된 파티게임 & 심리전 미니게임!',
     heroQuickJoin: '초대 코드로 빠른 입장',
     heroEnterCode: '6자리 방 코드 입력',
     heroJoinBtn: '입장하기',
     heroBrowseGames: '게임 둘러보기',
-    statGames: '20종 파티게임',
+    statGames: '21종 파티게임',
     statPlayers: '최대 30명 동시',
     statZeroInstall: '무설치 원클릭',
 
@@ -196,7 +196,7 @@ export const translations: Record<SupportedLanguage, Record<string, string>> = {
     cancelBtn: '취소',
 
     // Footer
-    footerDesc: '디스코드 음성 채널에서 링크 하나로 즐기는 웹 파티게임 플랫폼. 무설치 원클릭으로 20종의 파티게임을 실시간으로 함께 플레이하세요!',
+    footerDesc: '디스코드 음성 채널에서 링크 하나로 즐기는 웹 파티게임 플랫폼. 무설치 원클릭으로 21종의 파티게임을 실시간으로 함께 플레이하세요!',
     termsOfService: '이용약관',
     privacyPolicy: '개인정보처리방침',
     contact: '문의 및 제휴',
@@ -315,12 +315,12 @@ export const translations: Record<SupportedLanguage, Record<string, string>> = {
     heroBadge: '🎉 Instant Web Games Built for Discord Voice Channels',
     heroTitle1: 'One Click to Play with Friends',
     heroTitle2: 'Real-time Party Games',
-    heroSubtitle: 'No install required! 20 high-octane social mini-games & psychological party games right in your browser.',
+    heroSubtitle: 'No install required! 21 high-octane social mini-games & psychological party games right in your browser.',
     heroQuickJoin: 'Quick Join by Room Code',
     heroEnterCode: 'Enter 6-digit room code',
     heroJoinBtn: 'Join Room',
     heroBrowseGames: 'Explore Games',
-    statGames: '20 Party Games',
+    statGames: '21 Party Games',
     statPlayers: 'Up to 30 Players',
     statZeroInstall: 'Instant Zero-Install',
 
@@ -413,7 +413,7 @@ export const translations: Record<SupportedLanguage, Record<string, string>> = {
     cancelBtn: 'Cancel',
 
     // Footer
-    footerDesc: 'The ultimate web party game platform for Discord voice channels. Play 20 proven multiplayer party games with one instant link!',
+    footerDesc: 'The ultimate web party game platform for Discord voice channels. Play 21 proven multiplayer party games with one instant link!',
     termsOfService: 'Terms of Service',
     privacyPolicy: 'Privacy Policy',
     contact: 'Contact & Partnerships',
@@ -532,12 +532,12 @@ export const translations: Record<SupportedLanguage, Record<string, string>> = {
     heroBadge: '🎉 Discordボイスチャンネル最適化 インストール不要Webゲーム',
     heroTitle1: 'リンクひとつで友達と',
     heroTitle2: 'リアルタイム パーティーゲーム',
-    heroSubtitle: 'ダウンロード不要！ブラウザですぐ遊べる厳選20種の心理戦＆パーティーミニゲーム。',
+    heroSubtitle: 'ダウンロード不要！ブラウザですぐ遊べる厳選21種の心理戦＆パーティーミニゲーム。',
     heroQuickJoin: '招待コードで素早く参加',
     heroEnterCode: '6桁の部屋コードを入力',
     heroJoinBtn: '参加する',
     heroBrowseGames: 'ゲーム一覧を見る',
-    statGames: '20種のパーティーゲーム',
+    statGames: '21種のパーティーゲーム',
     statPlayers: '最大30人同時プレイ',
     statZeroInstall: '完全無料・インストール不要',
 
@@ -630,7 +630,7 @@ export const translations: Record<SupportedLanguage, Record<string, string>> = {
     cancelBtn: 'キャンセル',
 
     // Footer
-    footerDesc: 'Discordの通話でリンクひとつですぐ遊べるWebパーティーゲーム。完全インストール不要で20種類のマルチゲームを楽しめます！',
+    footerDesc: 'Discordの通話でリンクひとつですぐ遊べるWebパーティーゲーム。完全インストール不要で21種類のマルチゲームを楽しめます！',
     termsOfService: '利用規約',
     privacyPolicy: 'プライバシーポリシー',
     contact: 'お問い合わせ・提携',
@@ -749,12 +749,12 @@ export const translations: Record<SupportedLanguage, Record<string, string>> = {
     heroBadge: '🎉 為 Discord 語音頻道打造 免安裝網頁派對遊戲',
     heroTitle1: '只需一個連結，與好友立即開玩',
     heroTitle2: '即時多人派對遊戲',
-    heroSubtitle: '無需下載安裝！在瀏覽器中暢玩 20 款經典派對與心理戰小遊戲。',
+    heroSubtitle: '無需下載安裝！在瀏覽器中暢玩 21 款經典派對與心理戰小遊戲。',
     heroQuickJoin: '使用房間代碼快速加入',
     heroEnterCode: '輸入 6 位數房間代碼',
     heroJoinBtn: '加入房間',
     heroBrowseGames: '瀏覽所有遊戲',
-    statGames: '20 款派對遊戲',
+    statGames: '21 款派對遊戲',
     statPlayers: '最多支援 30 人',
     statZeroInstall: '免安裝一鍵開玩',
 
@@ -847,7 +847,7 @@ export const translations: Record<SupportedLanguage, Record<string, string>> = {
     cancelBtn: '取消',
 
     // Footer
-    footerDesc: '專為 Discord 語音頻道打造的即時網頁派對遊戲平台。一個連結，與好友共同暢玩 20 款多人遊戲！',
+    footerDesc: '專為 Discord 語音頻道打造的即時網頁派對遊戲平台。一個連結，與好友共同暢玩 21 款多人遊戲！',
     termsOfService: '服務條款',
     privacyPolicy: '隱私權政策',
     contact: '聯絡我們與商務合作',
@@ -966,12 +966,12 @@ export const translations: Record<SupportedLanguage, Record<string, string>> = {
     heroBadge: '🎉 Optimiert für Discord-Sprachkanäle – Ohne Installation',
     heroTitle1: 'Mit einem Klick zusammen spielen',
     heroTitle2: 'Echtzeit-Partyspiele',
-    heroSubtitle: 'Kein Download erforderlich! 20 erstklassige Multiplayer-Minispiele direkt im Browser spielen.',
+    heroSubtitle: 'Kein Download erforderlich! 21 erstklassige Multiplayer-Minispiele direkt im Browser spielen.',
     heroQuickJoin: 'Schnellbeitritt per Raum-Code',
     heroEnterCode: '6-stelligen Code eingeben',
     heroJoinBtn: 'Beitreten',
     heroBrowseGames: 'Spiele ansehen',
-    statGames: '20 Partyspiele',
+    statGames: '21 Partyspiele',
     statPlayers: 'Bis zu 30 Spieler',
     statZeroInstall: 'Direkt im Browser',
 
@@ -1064,7 +1064,7 @@ export const translations: Record<SupportedLanguage, Record<string, string>> = {
     cancelBtn: 'Abbrechen',
 
     // Footer
-    footerDesc: 'Die Web-Partyspiel-Plattform für Discord. Spiele 20 Multiplayer-Spiele mit nur einem Klick!',
+    footerDesc: 'Die Web-Partyspiel-Plattform für Discord. Spiele 21 Multiplayer-Spiele mit nur einem Klick!',
     termsOfService: 'Nutzungsbedingungen',
     privacyPolicy: 'Datenschutz',
     contact: 'Kontakt',
@@ -1183,12 +1183,12 @@ export const translations: Record<SupportedLanguage, Record<string, string>> = {
     heroBadge: '🎉 Otimizado para Canais de Voz do Discord – Sem Instalação',
     heroTitle1: 'Jogue com amigos em um clique',
     heroTitle2: 'Jogos de Festa em Tempo Real',
-    heroSubtitle: 'Sem downloads! 20 mini-jogos e jogos sociais multiplayer direto no navegador.',
+    heroSubtitle: 'Sem downloads! 21 mini-jogos e jogos sociais multiplayer direto no navegador.',
     heroQuickJoin: 'Entrar com Código da Sala',
     heroEnterCode: 'Digite o código de 6 dígitos',
     heroJoinBtn: 'Entrar na Sala',
     heroBrowseGames: 'Explorar Jogos',
-    statGames: '20 Jogos de Festa',
+    statGames: '21 Jogos de Festa',
     statPlayers: 'Até 30 Jogadores',
     statZeroInstall: 'Instantâneo no Navegador',
 
@@ -1281,7 +1281,7 @@ export const translations: Record<SupportedLanguage, Record<string, string>> = {
     cancelBtn: 'Cancelar',
 
     // Footer
-    footerDesc: 'A plataforma definitiva de jogos sociais para canais de voz do Discord. 20 jogos multiplayer em um link!',
+    footerDesc: 'A plataforma definitiva de jogos sociais para canais de voz do Discord. 21 jogos multiplayer em um link!',
     termsOfService: 'Termos de Uso',
     privacyPolicy: 'Política de Privacidade',
     contact: 'Contato',
@@ -1400,12 +1400,12 @@ export const translations: Record<SupportedLanguage, Record<string, string>> = {
     heroBadge: '🎉 Optimizado para Canales de Voz de Discord – Sin Descargas',
     heroTitle1: 'Juega con amigos con un clic',
     heroTitle2: 'Juegos de Fiesta en Tiempo Real',
-    heroSubtitle: '¡Sin instalaciones! Disfruta de 20 mini-juegos y juegos de fiesta sociales directo en tu navegador.',
+    heroSubtitle: '¡Sin instalaciones! Disfruta de 21 mini-juegos y juegos de fiesta sociales directo en tu navegador.',
     heroQuickJoin: 'Entrar con Código de Sala',
     heroEnterCode: 'Ingresa código de 6 dígitos',
     heroJoinBtn: 'Entrar a la Sala',
     heroBrowseGames: 'Ver Todos los Juegos',
-    statGames: '20 Juegos de Fiesta',
+    statGames: '21 Juegos de Fiesta',
     statPlayers: 'Hasta 30 Jugadores',
     statZeroInstall: 'Directo en el Navegador',
 
@@ -1498,7 +1498,7 @@ export const translations: Record<SupportedLanguage, Record<string, string>> = {
     cancelBtn: 'Cancelar',
 
     // Footer
-    footerDesc: 'La plataforma definitiva de juegos de fiesta para Discord. ¡Juega 20 minijuegos multijugador con un solo enlace!',
+    footerDesc: 'La plataforma definitiva de juegos de fiesta para Discord. ¡Juega 21 minijuegos multijugador con un solo enlace!',
     termsOfService: 'Términos de Servicio',
     privacyPolicy: 'Política de Privacidad',
     contact: 'Contacto',
@@ -1617,12 +1617,12 @@ export const translations: Record<SupportedLanguage, Record<string, string>> = {
     heroBadge: '🎉 Optimisé pour les salons vocaux Discord – Sans installation',
     heroTitle1: 'Jouez entre amis en un clic',
     heroTitle2: 'Jeux de Soirée en Temps Réel',
-    heroSubtitle: 'Sans téléchargement ! 20 mini-jeux conviviaux et de déduction directement dans votre navigateur.',
+    heroSubtitle: 'Sans téléchargement ! 21 mini-jeux conviviaux et de déduction directement dans votre navigateur.',
     heroQuickJoin: 'Rejoindre via code de salon',
     heroEnterCode: 'Code à 6 chiffres',
     heroJoinBtn: 'Rejoindre',
     heroBrowseGames: 'Découvrir les Jeux',
-    statGames: '20 Jeux de Soirée',
+    statGames: '21 Jeux de Soirée',
     statPlayers: 'Jusqu\'à 30 joueurs',
     statZeroInstall: 'Sans Installation',
 
@@ -1715,7 +1715,7 @@ export const translations: Record<SupportedLanguage, Record<string, string>> = {
     cancelBtn: 'Annuler',
 
     // Footer
-    footerDesc: 'La plateforme de jeux d\'ambiance web pour Discord. Jouez à 20 mini-jeux multijoueurs avec un simple lien !',
+    footerDesc: 'La plateforme de jeux d\'ambiance web pour Discord. Jouez à 21 mini-jeux multijoueurs avec un simple lien !',
     termsOfService: 'Conditions d\'utilisation',
     privacyPolicy: 'Politique de confidentialité',
     contact: 'Contact & Partenariats',

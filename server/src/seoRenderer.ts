@@ -51,7 +51,7 @@ function buildNavFooterHtml(): string {
 }
 
 export function buildSitemapXml(): string {
-  const today = '2026-12-21';
+  const today = '2026-12-23';
   const urls: string[] = [
     `  <url>
     <loc>${SITE_ORIGIN}/</loc>
@@ -127,12 +127,12 @@ export function renderSeoPage(indexHtml: string, reqPath: string): { status: num
       status: 200,
       html: replaceMeta(indexHtml, {
         title: 'PartyHub - 디스코드 파티게임 & 미니게임 플랫폼 | 웹 게임',
-        description: '디스코드 음성 통화방에서 친구들과 링크 하나로 바로 즐기는 20종 실시간 웹 파티게임 플랫폼! 서부의 결투, 릴레이 막장 소설, 라이어 게임, 이상형 월드컵, 밸런스 토론 등을 브라우저에서 바로 플레이하세요.',
+        description: `디스코드 음성 통화방에서 친구들과 링크 하나로 바로 즐기는 ${INITIAL_GAMES.length}종 실시간 웹 파티게임 플랫폼! 서부의 결투, 릴레이 막장 소설, 라이어 게임, 이상형 월드컵, 밸런스 토론 등을 브라우저에서 바로 플레이하세요.`,
         canonicalPath: '/',
         bodyHtml: `<main style="max-width:960px;margin:0 auto;padding:24px;color:#E2E8F0;line-height:1.7;">
 <h1>PartyHub - 디스코드 파티게임 &amp; 미니게임 플랫폼</h1>
-<p>PartyHub는 디스코드(Discord) 음성 채널 및 웹 브라우저에서 친구들과 링크 하나로 바로 즐기는 20종 실시간 웹 파티게임 플랫폼입니다. 설치나 회원가입 없이 PC·모바일 어디서든 원클릭으로 방을 만들고 플레이할 수 있습니다.</p>
-<section><h2>수록 파티게임 20종 규칙 &amp; 가이드</h2><ul>${gameListHtml}</ul></section>
+<p>PartyHub는 디스코드(Discord) 음성 채널 및 웹 브라우저에서 친구들과 링크 하나로 바로 즐기는 ${INITIAL_GAMES.length}종 실시간 웹 파티게임 플랫폼입니다. 설치나 회원가입 없이 PC·모바일 어디서든 원클릭으로 방을 만들고 플레이할 수 있습니다.</p>
+<section><h2>수록 파티게임 ${INITIAL_GAMES.length}종 규칙 &amp; 가이드</h2><ul>${gameListHtml}</ul></section>
 <section><h2>추천 파티게임 가이드 &amp; 공략</h2><ul>${guideListHtml}</ul></section>
 ${buildNavFooterHtml()}
 </main>`
@@ -159,9 +159,9 @@ ${buildNavFooterHtml()}
         canonicalPath: '/guides',
         bodyHtml: `<main style="max-width:960px;margin:0 auto;padding:24px;color:#E2E8F0;line-height:1.7;">
 <h1>디스코드 파티게임 가이드 &amp; 공략 모음</h1>
-<p>친구들과 디스코드 음성방에서 PartyHub의 20종 웹 파티게임을 더 재미있게 즐기기 위한 실전 가이드와 공략집입니다.</p>
+<p>친구들과 디스코드 음성방에서 PartyHub의 ${INITIAL_GAMES.length}종 웹 파티게임을 더 재미있게 즐기기 위한 실전 가이드와 공략집입니다.</p>
 ${articlesHtml}
-<section><h2>전체 20종 게임별 상세 규칙 사전</h2><ul>${gamesHtml}</ul></section>
+<section><h2>전체 ${INITIAL_GAMES.length}종 게임별 상세 규칙 사전</h2><ul>${gamesHtml}</ul></section>
 ${buildNavFooterHtml()}
 </main>`
       })
@@ -318,13 +318,13 @@ ${buildNavFooterHtml()}
     return {
       status: 200,
       html: replaceMeta(indexHtml, {
-        title: 'PartyHub 소개 및 20종 디스코드 파티게임 가이드',
-        description: 'PartyHub(파티허브)는 디스코드 음성 채널 및 웹 브라우저에서 링크 하나로 바로 즐기는 20종 실시간 파티게임 플랫폼입니다.',
+        title: `PartyHub 소개 및 ${INITIAL_GAMES.length}종 디스코드 파티게임 가이드`,
+        description: `PartyHub(파티허브)는 디스코드 음성 채널 및 웹 브라우저에서 링크 하나로 바로 즐기는 ${INITIAL_GAMES.length}종 실시간 파티게임 플랫폼입니다.`,
         canonicalPath: '/about',
         bodyHtml: `<article style="max-width:920px;margin:0 auto;padding:24px;color:#E2E8F0;line-height:1.75;">
 <h1>PartyHub 소개 및 이용 안내</h1>
 <p>PartyHub(파티허브)는 디스코드(Discord) 음성 채널 및 웹 브라우저에서 친구들과 링크 하나로 별도의 설치 없이 즉시 즐길 수 있는 실시간 웹 파티게임 &amp; 미니게임 플랫폼입니다.</p>
-<section><h2>주요 특징</h2><ul><li>무설치 원클릭 플레이</li><li>20종 실시간 파티게임 완비</li><li>디스코드 음성 통화 최적화</li><li>커스텀 팩 및 8개 국어 다국어 지원</li></ul></section>
+<section><h2>주요 특징</h2><ul><li>무설치 원클릭 플레이</li><li>${INITIAL_GAMES.length}종 실시간 파티게임 완비</li><li>디스코드 음성 통화 최적화</li><li>커스텀 팩 및 8개 국어 다국어 지원</li></ul></section>
 <section><h2>수록 게임 전체 목록</h2><ul>${gamesHtml}</ul></section>
 <section><h2>문의 및 지원</h2><p>이메일: chanchan6310@gmail.com</p></section>
 ${buildNavFooterHtml()}

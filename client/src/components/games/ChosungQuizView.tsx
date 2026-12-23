@@ -1,11 +1,12 @@
 // client/src/components/games/ChosungQuizView.tsx
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Room } from '../../../../shared/types';
 import { socket } from '../../socket';
 import { CountdownTimer } from '../common/CountdownTimer';
 import { sounds } from '../../utils/audio';
-import { Award, AlertCircle, Send, CheckCircle2, Ban } from 'lucide-react';
+import { Award, AlertCircle, Send, CheckCircle2, Ban, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { getLocalizedGame } from '../../../../shared/gamesData';
 
 interface Props {
   room: Room;
@@ -13,24 +14,48 @@ interface Props {
 }
 
 export const ChosungQuizView: React.FC<Props> = ({ room, myPlayerId }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const state = room.gameState;
   const [presentCategory, setPresentCategory] = useState('');
   const [presentAnswer, setPresentAnswer] = useState('');
   const [chatGuess, setChatGuess] = useState('');
   const [warningMsg, setWarningMsg] = useState<string | null>(null);
+  const prevAnsweredRef = useRef(false);
 
   const isPresenter = state?.presenterId === myPlayerId;
   const isHost = room.hostId === myPlayerId;
-  const hasAnswered = state?.correctPlayers?.includes(myPlayerId);
-  const hasVotedPass = state?.passVotes?.includes(myPlayerId);
+  const hasAnswered = !!state?.correctPlayers?.includes(myPlayerId);
+  const hasVotedPass = !!state?.passVotes?.includes(myPlayerId);
 
   // 초성만 입력했는지 검사하는 헬퍼 함수
   const isOnlyChosung = (text: string) => {
     return /^[\u3131-\u314E\u314F-\u3163\s]+$/.test(text);
   };
 
-  // 라운드 종료(roundEnd) 시 방장이 3.5초 뒤 자동으로 다음 라운드 격발
+  // 정답 승인 시 효과음 재생 (PublicState에서 answer가 제거되므로 서버 상태 변경 감지)
+  useEffect(() => {
+    if (hasAnswered && !prevAnsweredRef.current) {
+      sounds.playCorrect();
+    }
+    prevAnsweredRef.current = hasAnswered;
+  }, [hasAnswered]);
+
+  // 오답 이벤트 수신
+  useEffect(() => {
+    const handleActionEvent = (data: any) => {
+      if (data?.type === 'wrong_answer') {
+        sounds.playWrong();
+        setWarningMsg('❌ 오답입니다! 다시 시도해보세요.');
+        setTimeout(() => setWarningMsg(null), 1800);
+      }
+    };
+    (socket as any).on('game:action_event', handleActionEvent);
+    return () => {
+      (socket as any).off('game:action_event', handleActionEvent);
+    };
+  }, []);
+
+  // 라운드 종료(roundEnd) 시 방장이 3.5초 뒤 자동으로 다음 라운드 격발 (서버 deadline과 이중 안전망)
   useEffect(() => {
     if (state?.phase === 'roundEnd' && isHost) {
       const timer = setTimeout(() => {
@@ -77,12 +102,7 @@ export const ChosungQuizView: React.FC<Props> = ({ room, myPlayerId }) => {
       return;
     }
 
-    if (input.toLowerCase() === state.answer.toLowerCase()) {
-      sounds.playCorrect();
-    } else {
-      sounds.playWrong();
-    }
-
+    sounds.playClick();
     socket.emit('game:action', {
       type: 'submit_answer',
       payload: { answer: input }
@@ -106,15 +126,17 @@ export const ChosungQuizView: React.FC<Props> = ({ room, myPlayerId }) => {
   return (
     <div className="game-container" style={{ maxWidth: '850px', margin: '0 auto', padding: '20px' }}>
       {/* 상단 라운드 & 출제자 정보 */}
-      <div className="glass-panel" style={{ padding: '16px 24px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div className="glass-panel" style={{ padding: '16px 20px', marginBottom: '20px', display: 'flex', flexWrap: 'wrap', gap: '10px', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
           <span className="badge-pill" style={{ background: 'var(--primary)', color: '#FFF' }}>
             {t('inGameRound', { current: state.currentRound, total: state.totalRounds })}
           </span>
-          <h3 style={{ marginTop: '6px', fontSize: '1.15rem', fontWeight: 800 }}>⏱️ {t('chosungQuiz') || 'Chosung Quiz'}</h3>
+          <h3 style={{ marginTop: '6px', fontSize: '1.15rem', fontWeight: 800 }}>
+            {getLocalizedGame(room.gameInfo, language).title}
+          </h3>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '14px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#FBBF24', fontWeight: 700 }}>
             <Award size={18} />
             <span>{t('inGameScore', { score: state.scores?.[myPlayerId] || 0 })}</span>
@@ -192,7 +214,7 @@ export const ChosungQuizView: React.FC<Props> = ({ room, myPlayerId }) => {
             카테고리: {state.category}
           </span>
 
-          <div style={{ fontSize: '3.8rem', fontWeight: 900, letterSpacing: '14px', margin: '24px 0', color: '#6EE7B7', textShadow: '0 0 20px rgba(110, 231, 183, 0.5)' }}>
+          <div style={{ fontSize: 'clamp(2.2rem, 8vw, 3.8rem)', fontWeight: 900, letterSpacing: 'clamp(6px, 2vw, 14px)', wordBreak: 'break-word', margin: '24px 0', color: '#6EE7B7', textShadow: '0 0 20px rgba(110, 231, 183, 0.5)' }}>
             {state.chosung}
           </div>
 
@@ -210,17 +232,18 @@ export const ChosungQuizView: React.FC<Props> = ({ room, myPlayerId }) => {
                   <span>🚨 PASS 투표 완료 (정답 미달성자 전원 PASS 시 스킵)</span>
                 </div>
               ) : (
-                <form onSubmit={handleGuessSubmit} style={{ display: 'flex', gap: '8px' }}>
+                <form onSubmit={handleGuessSubmit} style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                   <input
                     type="text"
                     className="input-field"
+                    style={{ flex: '1 1 200px' }}
                     placeholder="완성된 전체 정답 단어를 입력하세요..."
                     value={chatGuess}
                     onChange={(e) => setChatGuess(e.target.value)}
                     autoFocus
                     required
                   />
-                  <button type="submit" className="btn btn-primary" style={{ padding: '0 20px' }}>
+                  <button type="submit" className="btn btn-primary" style={{ padding: '12px 20px' }}>
                     <Send size={18} />
                   </button>
                   <button type="button" className="btn btn-secondary" onClick={handleVotePass} title="난해한 문제일 때 PASS 투표">
@@ -245,8 +268,18 @@ export const ChosungQuizView: React.FC<Props> = ({ room, myPlayerId }) => {
             🎉 정답 공개: <span style={{ color: '#6EE7B7' }}>{state.answer}</span>
           </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', marginBottom: '16px' }}>
-            정답 맞힌 인원: {state.correctPlayers?.length || 0}명 / 3초 후 자동으로 다음으로 진행됩니다...
+            정답 맞힌 인원: {state.correctPlayers?.length || 0}명 / 3.5초 후 자동으로 다음으로 진행됩니다...
           </p>
+          {isHost && (
+            <button
+              className="btn btn-primary"
+              onClick={() => socket.emit('game:action', { type: 'next_round' })}
+              style={{ padding: '10px 24px' }}
+            >
+              <span>{state.currentRound >= state.totalRounds ? '최종 결과 보기' : '다음 라운드'}</span>
+              <ArrowRight size={16} />
+            </button>
+          )}
         </div>
       )}
 
@@ -256,7 +289,7 @@ export const ChosungQuizView: React.FC<Props> = ({ room, myPlayerId }) => {
           🏆 실시간 점수 순위
         </h4>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-          {room.players
+          {[...room.players]
             .sort((a, b) => (state.scores?.[b.id] || 0) - (state.scores?.[a.id] || 0))
             .map((p, rank) => (
               <div key={p.id} className="badge-pill" style={{ background: 'var(--bg-surface-elevated)', border: '1px solid var(--border-glass)', padding: '6px 12px', fontSize: '0.85rem' }}>

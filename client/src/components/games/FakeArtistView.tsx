@@ -25,6 +25,7 @@ export const FakeArtistView: React.FC<Props> = ({ room, myPlayerId }) => {
   // 드로잉 상태
   const [isDrawing, setIsDrawing] = useState(false);
   const [inkLeft, setInkLeft] = useState<number>(MAX_INK);
+  const inkLeftRef = useRef<number>(MAX_INK);
   const currentStrokePoints = useRef<[number, number][]>([]);
   const lastPoint = useRef<[number, number] | null>(null);
 
@@ -91,6 +92,7 @@ export const FakeArtistView: React.FC<Props> = ({ room, myPlayerId }) => {
   useEffect(() => {
     redrawCanvas();
     if (isMyTurn) {
+      inkLeftRef.current = MAX_INK;
       setInkLeft(MAX_INK);
       currentStrokePoints.current = [];
       lastPoint.current = null;
@@ -121,14 +123,21 @@ export const FakeArtistView: React.FC<Props> = ({ room, myPlayerId }) => {
     setIsDrawing(false);
     currentStrokePoints.current = [];
     lastPoint.current = null;
+    inkLeftRef.current = MAX_INK;
     setInkLeft(MAX_INK);
   };
 
-  // 마우스 다운
-  const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
+  // 포인터 다운 (마우스 + 터치 통합)
+  const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (!isMyTurn || state.phase !== 'drawing') return;
     const canvas = canvasRef.current;
     if (!canvas) return;
+    e.preventDefault();
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // 일부 브라우저 포인터 캡처 미지원 무시
+    }
 
     const rect = canvas.getBoundingClientRect();
     const scaleX = canvas.width / rect.width;
@@ -141,11 +150,12 @@ export const FakeArtistView: React.FC<Props> = ({ room, myPlayerId }) => {
     lastPoint.current = [x, y];
   };
 
-  // 마우스 이동 (잉크 소모 계산)
-  const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
+  // 포인터 이동 (잉크 소모 계산)
+  const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (!isDrawing || !isMyTurn || state.phase !== 'drawing') return;
     const canvas = canvasRef.current;
     if (!canvas || !lastPoint.current) return;
+    e.preventDefault();
 
     const rect = canvas.getBoundingClientRect();
     const scaleX = canvas.width / rect.width;
@@ -158,16 +168,18 @@ export const FakeArtistView: React.FC<Props> = ({ room, myPlayerId }) => {
 
     if (distance < 2) return; // 미세한 떨림 방지
 
-    // 잉크 잔여량 체크
-    if (inkLeft - distance <= 0) {
-      // 잉크 고갈! 획 강제 종료
+    // 잉크 잔여량 체크 (ref 기반 즉시 반영으로 빠른 프레임 유실 방지)
+    const nextInk = inkLeftRef.current - distance;
+    if (nextInk <= 0) {
+      inkLeftRef.current = 0;
       setInkLeft(0);
       currentStrokePoints.current.push([x, y]);
       finishCurrentStroke();
       return;
     }
 
-    setInkLeft(prev => Math.max(0, prev - distance));
+    inkLeftRef.current = nextInk;
+    setInkLeft(nextInk);
     currentStrokePoints.current.push([x, y]);
     lastPoint.current = [x, y];
 
@@ -185,8 +197,8 @@ export const FakeArtistView: React.FC<Props> = ({ room, myPlayerId }) => {
     }
   };
 
-  // 마우스 업 (1획 완료)
-  const handleMouseUp = () => {
+  // 포인터 업/취소/이탈 (1획 완료)
+  const handlePointerUp = () => {
     if (isDrawing && isMyTurn) {
       finishCurrentStroke();
     }
@@ -227,20 +239,20 @@ export const FakeArtistView: React.FC<Props> = ({ room, myPlayerId }) => {
   return (
     <div className="game-container" style={{ maxWidth: '850px', margin: '0 auto', padding: '20px', textAlign: 'center' }}>
       {/* 상단 라운드 정보 및 타이머 */}
-      <div className="glass-panel" style={{ padding: '16px 24px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div className="glass-panel" style={{ padding: '16px 20px', marginBottom: '20px', display: 'flex', flexWrap: 'wrap', gap: '10px', justifyContent: 'space-between', alignItems: 'center' }}>
         <div style={{ textAlign: 'left' }}>
-          <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '4px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', marginBottom: '4px' }}>
             <span className="badge-pill" style={{ background: '#EC4899', color: '#FFF' }}>
               카테고리: {state.category}
             </span>
             <span className="badge-pill" style={{ background: '#3B82F6', color: '#FFF', fontWeight: 800 }}>
-              📌 {state.currentRound || 1} / {state.maxRounds || 2} 라운드
+              📌 {state.currentRound || 1} / {state.maxRounds || 3} 라운드
             </span>
           </div>
           <h3 style={{ fontSize: '1.2rem', fontWeight: 900, color: '#FFF' }}>🎨 가짜 화가 찾기</h3>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px' }}>
           <div className="badge-pill" style={{ background: isFake ? 'rgba(239,68,68,0.2)' : 'rgba(16,185,129,0.2)', border: isFake ? '1px solid #EF4444' : '1px solid #10B981', color: '#FFF', fontWeight: 800 }}>
             {isFake ? '🎭 당신은 가짜 화가입니다 (제시어 모름)' : `🔑 제시어: ${state.targetWord || state.secretWord}`}
           </div>
@@ -267,6 +279,8 @@ export const FakeArtistView: React.FC<Props> = ({ room, myPlayerId }) => {
           borderRadius: '14px',
           marginBottom: '16px',
           display: 'flex',
+          flexWrap: 'wrap',
+          gap: '10px',
           justifyContent: 'space-between',
           alignItems: 'center'
         }}>
@@ -304,17 +318,19 @@ export const FakeArtistView: React.FC<Props> = ({ room, myPlayerId }) => {
           ref={canvasRef}
           width={600}
           height={360}
-          onMouseDown={handleMouseDown}
-          onMouseMove={handleMouseMove}
-          onMouseUp={handleMouseUp}
-          onMouseLeave={handleMouseUp}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+          onPointerLeave={handlePointerUp}
           style={{
             background: '#1E1B4B',
             borderRadius: '12px',
             cursor: (state.phase === 'drawing' && isMyTurn) ? 'crosshair' : 'default',
             width: '100%',
             maxWidth: '600px',
-            height: '360px',
+            aspectRatio: '5 / 3',
+            height: 'auto',
             touchAction: 'none',
             boxShadow: (state.phase === 'drawing' && isMyTurn) ? `0 0 16px ${myColor}55` : 'none',
             display: 'block',
@@ -357,8 +373,11 @@ export const FakeArtistView: React.FC<Props> = ({ room, myPlayerId }) => {
           <h2 style={{ fontSize: '1.35rem', fontWeight: 900, marginBottom: '6px', color: '#FBBF24' }}>
             🗳️ 위 그림을 보고 가짜 화가로 의심되는 사람을 지목하세요!
           </h2>
-          <p style={{ color: 'var(--text-secondary)', marginBottom: '18px', fontSize: '0.9rem' }}>
+          <p style={{ color: 'var(--text-secondary)', marginBottom: '10px', fontSize: '0.9rem' }}>
             제시어를 몰라 엉뚱한 선을 그렸거나 눈치를 보던 색상의 화가를 찾아내세요.
+          </p>
+          <p style={{ color: '#A5B4FC', marginBottom: '16px', fontSize: '0.88rem', fontWeight: 700 }}>
+            투표 현황: {Object.keys(state.votes || {}).length} / {room.players.length}명 완료
           </p>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '12px' }}>
@@ -402,17 +421,18 @@ export const FakeArtistView: React.FC<Props> = ({ room, myPlayerId }) => {
           </p>
 
           {isFake ? (
-            <form onSubmit={handleFakeGuess} style={{ maxWidth: '460px', margin: '0 auto', display: 'flex', gap: '8px' }}>
+            <form onSubmit={handleFakeGuess} style={{ maxWidth: '460px', margin: '0 auto', display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
               <input
                 type="text"
                 className="input-field"
+                style={{ flex: '1 1 200px' }}
                 placeholder="그림을 보고 추리한 정답 제시어 입력..."
                 value={fakeGuess}
                 onChange={(e) => setFakeGuess(e.target.value)}
                 autoFocus
                 required
               />
-              <button type="submit" className="btn btn-primary" style={{ padding: '0 24px', background: '#EF4444', borderColor: '#EF4444' }}>
+              <button type="submit" className="btn btn-primary" style={{ padding: '12px 24px', background: '#EF4444', borderColor: '#EF4444' }}>
                 <Send size={18} />
                 <span>정답 제출!</span>
               </button>

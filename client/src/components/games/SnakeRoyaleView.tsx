@@ -13,6 +13,29 @@ export const SnakeRoyaleView: React.FC<Props> = ({ room, myPlayerId }) => {
   const { language } = useLanguage();
   const state = room.gameState;
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+
+  const sendDirection = (dir: 'UP' | 'DOWN' | 'LEFT' | 'RIGHT') => {
+    socket.emit('game:action', { type: 'change_dir', payload: { dir } });
+  };
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    const t = e.touches[0];
+    if (!t) return;
+    touchStartRef.current = { x: t.clientX, y: t.clientY };
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    const start = touchStartRef.current;
+    const t = e.changedTouches[0];
+    touchStartRef.current = null;
+    if (!start || !t) return;
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+    if (Math.abs(dx) > Math.abs(dy)) sendDirection(dx > 0 ? 'RIGHT' : 'LEFT');
+    else sendDirection(dy > 0 ? 'DOWN' : 'UP');
+  };
 
   useEffect(() => {
     // 키보드 방향키 이벤트 리스너
@@ -229,13 +252,23 @@ export const SnakeRoyaleView: React.FC<Props> = ({ room, myPlayerId }) => {
   const isCountdown = state.phase === 'countdown';
 
   return (
-    <div className="game-container" style={{ maxWidth: '850px', margin: '0 auto', padding: '20px', textAlign: 'center' }}>
-      <div className="glass-panel" style={{ padding: '14px 24px', marginBottom: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div>
-          <span className="badge-pill" style={{ background: '#10B981', color: '#FFF' }}>
-            🐍 꼬리잡기 배틀로얄 ({state.gridSize}x{state.gridSize})
-          </span>
-          <h3 style={{ marginTop: '4px', fontSize: '1.15rem', fontWeight: 800 }}>
+    <div className="game-container" style={{ maxWidth: '850px', width: '100%', overflowX: 'hidden', margin: '0 auto', padding: '16px 12px', textAlign: 'center', boxSizing: 'border-box' }}>
+      <div className="glass-panel" style={{ padding: '14px 18px', marginBottom: '16px', display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ textAlign: 'left' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
+            <span className="badge-pill" style={{ background: '#10B981', color: '#FFF' }}>
+              🐍 꼬리잡기 ({state.gridSize}×{state.gridSize})
+            </span>
+            <span className="badge-pill" style={{ background: 'rgba(255,255,255,0.1)', color: '#E2E8F0' }}>
+              생존: {state.alivePlayers?.length ?? 0} / {room.players.length}명
+            </span>
+            {(state.zoneInset || 0) > 0 && (
+              <span className="badge-pill" style={{ background: 'rgba(239,68,68,0.25)', color: '#FCA5A5', border: '1px solid #EF4444' }}>
+                🔥 자기장 축소 {state.zoneInset}단계
+              </span>
+            )}
+          </div>
+          <h3 style={{ marginTop: '6px', fontSize: '1.05rem', fontWeight: 800 }}>
             {isCountdown
               ? '⏳ 게임 시작 준비! 내 지렁이 위치를 확인하세요!'
               : mySnake?.alive
@@ -248,13 +281,24 @@ export const SnakeRoyaleView: React.FC<Props> = ({ room, myPlayerId }) => {
         </div>
       </div>
 
-      <div style={{ position: 'relative', display: 'inline-block' }}>
-        <div className="glass-panel" style={{ padding: '16px', borderRadius: '16px', background: '#07090E' }}>
+      <div
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        style={{ position: 'relative', width: '100%', maxWidth: '612px', margin: '0 auto', touchAction: 'none' }}
+      >
+        <div className="glass-panel" style={{ padding: '12px', borderRadius: '16px', background: '#07090E', width: '100%', boxSizing: 'border-box' }}>
           <canvas
             ref={canvasRef}
             width={580}
             height={580}
             style={{
+              width: '100%',
+              maxWidth: '580px',
+              aspectRatio: '1 / 1',
+              height: 'auto',
+              display: 'block',
+              margin: '0 auto',
+              touchAction: 'none',
               borderRadius: '12px',
               border: '2px solid rgba(99, 102, 241, 0.4)',
               boxShadow: '0 0 30px rgba(0,0,0,0.9)'
@@ -277,7 +321,7 @@ export const SnakeRoyaleView: React.FC<Props> = ({ room, myPlayerId }) => {
             zIndex: 10
           }}>
             <div style={{
-              fontSize: '6rem',
+              fontSize: 'clamp(3.2rem, 12vw, 6rem)',
               fontWeight: 900,
               color: '#FBBF24',
               textShadow: '0 0 30px #F59E0B, 0 0 60px #F59E0B',
@@ -287,13 +331,14 @@ export const SnakeRoyaleView: React.FC<Props> = ({ room, myPlayerId }) => {
             </div>
             <div style={{
               background: 'rgba(0,0,0,0.75)',
-              padding: '8px 20px',
+              padding: '8px 16px',
               borderRadius: '20px',
               border: '1px solid #FBBF24',
               color: '#FFF',
               fontWeight: 800,
-              fontSize: '1rem',
-              marginTop: '10px'
+              fontSize: '0.9rem',
+              marginTop: '10px',
+              whiteSpace: 'nowrap'
             }}>
               {language === 'ko' ? '📍 노란색 ★ 핀이 당신의 지렁이입니다!' : '📍 Yellow ★ pin marks your snake!'}
             </div>
@@ -301,34 +346,34 @@ export const SnakeRoyaleView: React.FC<Props> = ({ room, myPlayerId }) => {
         )}
       </div>
 
-      {/* 모바일/마우스 조작 지원 버튼 */}
+      {/* 모바일/마우스 조작 지원 버튼 (터치 스와이프도 지원) */}
       <div style={{ marginTop: '16px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
         <button
           className="btn btn-secondary"
-          onClick={() => socket.emit('game:action', { type: 'change_dir', payload: { dir: 'UP' } })}
-          style={{ width: '64px', height: '46px', fontWeight: 900, fontSize: '1.2rem' }}
+          onClick={() => sendDirection('UP')}
+          style={{ width: '64px', height: '48px', fontWeight: 900, fontSize: '1.2rem', touchAction: 'manipulation' }}
         >
           ▲
         </button>
         <div style={{ display: 'flex', gap: '14px' }}>
           <button
             className="btn btn-secondary"
-            onClick={() => socket.emit('game:action', { type: 'change_dir', payload: { dir: 'LEFT' } })}
-            style={{ width: '64px', height: '46px', fontWeight: 900, fontSize: '1.2rem' }}
+            onClick={() => sendDirection('LEFT')}
+            style={{ width: '64px', height: '48px', fontWeight: 900, fontSize: '1.2rem', touchAction: 'manipulation' }}
           >
             ◀
           </button>
           <button
             className="btn btn-secondary"
-            onClick={() => socket.emit('game:action', { type: 'change_dir', payload: { dir: 'DOWN' } })}
-            style={{ width: '64px', height: '46px', fontWeight: 900, fontSize: '1.2rem' }}
+            onClick={() => sendDirection('DOWN')}
+            style={{ width: '64px', height: '48px', fontWeight: 900, fontSize: '1.2rem', touchAction: 'manipulation' }}
           >
             ▼
           </button>
           <button
             className="btn btn-secondary"
-            onClick={() => socket.emit('game:action', { type: 'change_dir', payload: { dir: 'RIGHT' } })}
-            style={{ width: '64px', height: '46px', fontWeight: 900, fontSize: '1.2rem' }}
+            onClick={() => sendDirection('RIGHT')}
+            style={{ width: '64px', height: '48px', fontWeight: 900, fontSize: '1.2rem', touchAction: 'manipulation' }}
           >
             ▶
           </button>

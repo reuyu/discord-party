@@ -9,7 +9,9 @@ export class FakeArtistEngine extends BaseEngine {
 
   onStart(room: Room, customPackData?: any): any {
     const defaultData = REAL_DEFAULT_PACKS['fake-artist']?.[0]?.data || this.PROMPTS;
-    const prompts = customPackData?.length ? customPackData : defaultData;
+    const prompts = Array.isArray(customPackData) && customPackData.length > 0
+      ? customPackData
+      : (Array.isArray(defaultData) && defaultData.length > 0 ? defaultData : this.PROMPTS);
     const secretWord = prompts[Math.floor(Math.random() * prompts.length)];
 
     const fakeIndex = Math.floor(Math.random() * room.players.length);
@@ -76,34 +78,34 @@ export class FakeArtistEngine extends BaseEngine {
       }
 
       if (Object.keys(state.votes).length >= room.players.length) {
-        // 투표 집계
+        // 투표 집계 (동점 처리 포함)
         const counts: Record<string, number> = {};
         Object.values(state.votes as Record<string, string>).forEach(tId => {
           counts[tId] = (counts[tId] || 0) + 1;
         });
 
-        let maxV = 0;
-        let suspectedId = '';
-        Object.entries(counts).forEach(([tId, count]) => {
-          if (count > maxV) {
-            maxV = count;
-            suspectedId = tId;
-          }
-        });
+        const topCount = Math.max(0, ...Object.values(counts));
+        const topCandidates = Object.entries(counts).filter(([, count]) => count === topCount);
+        const isTie = topCandidates.length !== 1;
+        const suspectedId = isTie ? '' : topCandidates[0][0];
 
         state.suspectedId = suspectedId;
-        const isSuspectFake = suspectedId === state.fakeArtistId;
+        const isSuspectFake = !isTie && suspectedId === state.fakeArtistId;
 
         if (isSuspectFake) {
           // 가짜 화가가 지목됨 -> 가짜 화가에게 역전 기회 (정답 단어 맞추기)
           state.phase = 'fake_guess';
         } else {
-          // 시민이 억울하게 지목됨 -> 가짜 화가 즉시 승리!
+          // 동점이거나 시민이 억울하게 지목됨 -> 가짜 화가 즉시 승리!
           state.phase = 'gameEnd';
           state.winner = 'fake';
+          state.winReason = isTie
+            ? '투표가 동점으로 끝나 가짜 화가가 정체를 숨기는 데 성공했습니다!'
+            : '시민이 억울하게 지목되어 가짜 화가가 승리했습니다!';
           const scores: Record<string, number> = {};
           scores[state.fakeArtistId] = 100;
-          this.endGame(room, { winnerId: state.fakeArtistId, scores, winnerTeam: 'fake', suspectedId }, io);
+          this.endGame(room, { winnerId: state.fakeArtistId, scores, winnerTeam: 'fake', suspectedId, winReason: state.winReason }, io);
+          return;
         }
       }
 
@@ -124,18 +126,20 @@ export class FakeArtistEngine extends BaseEngine {
       if (isWordCorrect) {
         // 가짜 화가가 정답을 맞춰서 역전승!
         state.winner = 'fake';
+        state.winReason = '가짜 화가가 비밀 제시어를 맞혀 대역전승을 거뒀습니다!';
         scores[state.fakeArtistId] = 100;
-        this.endGame(room, { winnerId: state.fakeArtistId, scores, winnerTeam: 'fake', guessedCorrectly: true }, io);
+        this.endGame(room, { winnerId: state.fakeArtistId, scores, winnerTeam: 'fake', guessedCorrectly: true, winReason: state.winReason }, io);
       } else {
         // 시민 승리!
         state.winner = 'artists';
+        state.winReason = '가짜 화가가 제시어를 맞히지 못해 진짜 화가들이 승리했습니다!';
         room.players.forEach(p => {
           if (p.id !== state.fakeArtistId) {
             scores[p.id] = 50;
           }
         });
         const firstCitizenId = room.players.find(p => p.id !== state.fakeArtistId)?.id || room.players[0].id;
-        this.endGame(room, { winnerId: firstCitizenId, scores, winnerTeam: 'artists', guessedCorrectly: false }, io);
+        this.endGame(room, { winnerId: firstCitizenId, scores, winnerTeam: 'artists', guessedCorrectly: false, winReason: state.winReason }, io);
       }
     }
   }

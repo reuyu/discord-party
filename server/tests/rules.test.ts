@@ -137,5 +137,106 @@ try {
     act(sr, 'p0', 'next_round');
     assert.equal(sr.status, 'ended');
   });
+  test('Fake artist tie vote gives fake winReason and drawer departure keeps round monotonic', () => {
+    const fa = room('fake-artist', 4, 3);
+    const s = fa.gameState;
+    s.phase = 'voting';
+    act(fa, 'p0', 'submit_vote', { targetPlayerId: 'p0' });
+    act(fa, 'p1', 'submit_vote', { targetPlayerId: 'p0' });
+    act(fa, 'p2', 'submit_vote', { targetPlayerId: 'p1' });
+    act(fa, 'p3', 'submit_vote', { targetPlayerId: 'p1' });
+    assert.equal(fa.status, 'ended');
+    assert.equal(s.winner, 'fake');
+    assert.ok(typeof s.winReason === 'string' && s.winReason.length > 0);
+
+    const fa2 = room('fake-artist', 4, 3);
+    fa2.gameState.currentTurnPlayerIndex = 5;
+    fa2.gameState.currentRound = 2;
+    fa2.gameState.currentDrawerId = 'p1';
+    leave(fa2, 'p1');
+    assert.ok(fa2.gameState.currentRound >= 2);
+  });
+  test('Chosung quiz rejects chosung-only, hides answer safely, auto-advances roundEnd, preserves timeLimitSec', () => {
+    const cq = room('chosung-quiz', 3, 2);
+    cq.settings.timeLimitSec = 25;
+    act(cq, 'p0', 'submit_quiz', { category: '음식', answer: 'ㅊㅋ' });
+    assert.equal(cq.gameState.phase, 'presenting');
+    act(cq, 'p0', 'submit_quiz', { category: '음식', answer: '치킨' });
+    assert.equal(cq.gameState.phase, 'guessing');
+    assert.equal(publicState(cq, 'p1').answer, undefined);
+    act(cq, 'p1', 'submit_answer', { answer: '피자' });
+    assert.equal(cq.gameState.correctPlayers.length, 0);
+    act(cq, 'p1', 'submit_answer', { answer: '치킨' });
+    act(cq, 'p2', 'submit_answer', { answer: '치킨' });
+    assert.equal(cq.gameState.phase, 'roundEnd');
+    now += 3500;
+    advanceClock(cq, io);
+    assert.equal(cq.gameState.phase, 'presenting');
+    assert.equal(cq.gameState.currentRound, 2);
+    assert.equal(cq.gameState.timerSec, 25);
+  });
+  test('Noonchi game double-call guard, clash, grace resolve, host next_round, timeout, and draw/win', () => {
+    const ng = room('noonchi-game', 3);
+    act(ng, 'p0', 'call_number');
+    assert.equal(ng.gameState.currentNumber, 2);
+    act(ng, 'p0', 'call_number');
+    assert.equal(ng.gameState.currentNumber, 2);
+
+    // Simultaneous clash within 450ms
+    now += 200;
+    act(ng, 'p1', 'call_number');
+    assert.equal(ng.gameState.phase, 'clash');
+    assert.equal(ng.gameState.lastEventReason, 'clash');
+    assert.equal(ng.gameState.lives.p0, 2);
+    assert.equal(ng.gameState.lives.p1, 2);
+    assert.equal(ng.gameState.lives.p2, 3);
+
+    // Non-host cannot advance
+    act(ng, 'p1', 'next_round');
+    assert.equal(ng.gameState.phase, 'clash');
+    act(ng, 'p0', 'next_round');
+    assert.equal(ng.gameState.phase, 'playing');
+    assert.equal(ng.gameState.round, 2);
+
+    // Clean sequence + grace window slowest penalty
+    act(ng, 'p0', 'call_number');
+    now += 600;
+    act(ng, 'p1', 'call_number');
+    assert.ok(ng.gameState.pendingFinishAt > now);
+    // Client cannot force resolve_round
+    act(ng, 'p0', 'resolve_round');
+    assert.equal(ng.gameState.phase, 'playing');
+    now += 500;
+    advanceClock(ng, io);
+    assert.equal(ng.gameState.phase, 'round_end');
+    assert.equal(ng.gameState.lastEventReason, 'slowest');
+    assert.equal(ng.gameState.lives.p2, 2);
+
+    // Timeout penalizes all uncalled players
+    act(ng, 'p0', 'next_round');
+    act(ng, 'p0', 'call_number');
+    now += 15000;
+    advanceClock(ng, io);
+    assert.equal(ng.gameState.lastEventReason, 'timeout');
+    assert.equal(ng.gameState.lives.p1, 1);
+    assert.equal(ng.gameState.lives.p2, 1);
+
+    // Final clash -> sole survivor wins
+    act(ng, 'p0', 'next_round');
+    act(ng, 'p1', 'call_number');
+    now += 100;
+    act(ng, 'p2', 'call_number');
+    assert.equal(ng.status, 'ended');
+    assert.equal(ng.gameState.winnerId, 'p0');
+
+    // Simultaneous all-zero -> draw
+    const ngDraw = room('noonchi-game', 2);
+    ngDraw.gameState.lives = { p0: 1, p1: 1 };
+    act(ngDraw, 'p0', 'call_number');
+    now += 100;
+    act(ngDraw, 'p1', 'call_number');
+    assert.equal(ngDraw.status, 'ended');
+    assert.equal(ngDraw.gameState.winnerId, null);
+  });
   console.log(`${passed} rule suites passed.`);
 } finally { Date.now = originalNow; }
