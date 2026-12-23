@@ -63,8 +63,15 @@ export class DrawingTelephoneEngine extends BaseEngine {
       if (raw.startsWith('data:image/') && raw.length <= MAX_IMAGE_LEN) return raw;
       return null;
     }
-    const trimmed = raw.trim().slice(0, MAX_TEXT_LEN);
-    return trimmed.length > 0 ? trimmed : null;
+    const trimmed = raw.trim();
+    if (!trimmed || trimmed.startsWith('data:image/')) return null;
+    return trimmed.slice(0, MAX_TEXT_LEN);
+  }
+
+  private matchesCurrentStep(state: any, payload: any): boolean {
+    if (payload?.step !== undefined && payload.step !== state.step) return false;
+    if (payload?.kind !== undefined && payload.kind !== state.stepKind) return false;
+    return true;
   }
 
   private recomputeScores(state: any): void {
@@ -142,6 +149,7 @@ export class DrawingTelephoneEngine extends BaseEngine {
 
     // 1. 초안 저장 (타임아웃 시 작성 중인 문장/그림 자동 보존)
     if (action.type === 'update_draft' && state.phase === 'playing') {
+      if (!this.matchesCurrentStep(state, action.payload)) return;
       if (!state.drafts) state.drafts = {};
       const cleaned = this.sanitizeContent(state.stepKind, action.payload?.content);
       if (cleaned) state.drafts[playerId] = cleaned;
@@ -151,6 +159,7 @@ export class DrawingTelephoneEngine extends BaseEngine {
 
     // 2. 제출 확정
     if (action.type === 'submit_entry' && state.phase === 'playing') {
+      if (!this.matchesCurrentStep(state, action.payload)) return;
       const cleaned = this.sanitizeContent(state.stepKind, action.payload?.content);
       if (!cleaned) return;
 
@@ -168,6 +177,7 @@ export class DrawingTelephoneEngine extends BaseEngine {
 
     // 3. 제출 취소 및 수정
     if (action.type === 'cancel_submission' && state.phase === 'playing') {
+      if (!this.matchesCurrentStep(state, action.payload)) return;
       delete state.currentSubmissions[playerId];
       this.broadcastState(room, io);
       return;

@@ -92,12 +92,12 @@ export const LobbyView: React.FC<LobbyViewProps> = ({ onCreateRoom, onNavigate, 
   // 초기 큐레이션 추천 게임 순서 (HOT 게임 없을 때 상위 노출)
   const FEATURED_ORDER = ['snake-royale', 'high-noon-duel', 'taboo-talk', 'relay-novel', 'anonymous-exposed'];
 
-  // 상위 5개에만 동적으로 isPopular = true 적용 및 NEW 태그는 완전 제거(false)
+  // 상위 5개에만 동적으로 isPopular = true 적용 및 신규 게임 isNew 유지
   const activeGames = useMemo(() => {
     return gamesWithStats.map(g => ({
       ...g,
       isPopular: top5PopularGameIds.includes(g.id),
-      isNew: false
+      isNew: Boolean(g.isNew)
     }));
   }, [gamesWithStats, top5PopularGameIds]);
 

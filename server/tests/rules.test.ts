@@ -214,6 +214,14 @@ try {
     assert.equal(p2Album.entries.length, 1);
     assert.equal(p2Album.entries[0].kind, 'draw');
 
+    // Stale Step 2 draw payloads / data URLs rejected during Step 3 guess
+    act(dt, 'p1', 'submit_entry', { content: sampleImg, step: 2, kind: 'draw' });
+    assert.equal(s.currentSubmissions.p1, undefined);
+    act(dt, 'p1', 'submit_entry', { content: sampleImg });
+    assert.equal(s.currentSubmissions.p1, undefined);
+    act(dt, 'p1', 'update_draft', { content: sampleImg, step: 2, kind: 'draw' });
+    assert.equal(s.drafts.p1, undefined);
+
     // Mid-game leave advances step once remaining players submitted
     act(dt, 'p0', 'submit_entry', { content: '아이언맨' });
     act(dt, 'p1', 'submit_entry', { content: '펭귄' });

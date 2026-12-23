@@ -158,10 +158,14 @@ export const DrawingTelephoneView: React.FC<Props> = ({ room, myPlayerId }) => {
   useEffect(() => {
     if (state?.phase !== 'playing' || stepKind === 'draw' || isSubmitted) return;
     if (draftTimerRef.current) clearTimeout(draftTimerRef.current);
+    const trimmed = textInput.trim();
+    if (!trimmed) return;
+    const targetStep = step;
+    const targetKind = stepKind;
     draftTimerRef.current = setTimeout(() => {
       socket.emit('game:action', {
         type: 'update_draft',
-        payload: { content: textInput.trim() }
+        payload: { content: trimmed, step: targetStep, kind: targetKind }
       });
     }, 350);
     return () => {
@@ -170,7 +174,7 @@ export const DrawingTelephoneView: React.FC<Props> = ({ room, myPlayerId }) => {
         draftTimerRef.current = null;
       }
     };
-  }, [textInput, state?.phase, stepKind, isSubmitted]);
+  }, [textInput, state?.phase, step, stepKind, isSubmitted]);
 
   // 쇼케이스 공개 사운드
   useEffect(() => {
@@ -189,14 +193,16 @@ export const DrawingTelephoneView: React.FC<Props> = ({ room, myPlayerId }) => {
 
   const scheduleDrawDraft = () => {
     const canvas = canvasRef.current;
-    if (!canvas || isSubmitted) return;
+    if (!canvas || isSubmitted || stepKind !== 'draw') return;
     if (draftTimerRef.current) clearTimeout(draftTimerRef.current);
+    const targetStep = step;
+    const targetKind = stepKind;
     draftTimerRef.current = setTimeout(() => {
       if (!canvasRef.current) return;
       const dataUrl = canvasRef.current.toDataURL('image/jpeg', 0.6);
       socket.emit('game:action', {
         type: 'update_draft',
-        payload: { content: dataUrl }
+        payload: { content: dataUrl, step: targetStep, kind: targetKind }
       });
     }, 300);
   };
@@ -277,27 +283,35 @@ export const DrawingTelephoneView: React.FC<Props> = ({ room, myPlayerId }) => {
     e.preventDefault();
     const trimmed = textInput.trim();
     if (!trimmed) return;
+    if (draftTimerRef.current) {
+      clearTimeout(draftTimerRef.current);
+      draftTimerRef.current = null;
+    }
     sounds.playClick();
     socket.emit('game:action', {
       type: 'submit_entry',
-      payload: { content: trimmed }
+      payload: { content: trimmed, step, kind: stepKind }
     });
   };
 
   const handleSubmitDrawing = () => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || stepKind !== 'draw') return;
+    if (draftTimerRef.current) {
+      clearTimeout(draftTimerRef.current);
+      draftTimerRef.current = null;
+    }
     sounds.playClick();
     const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
     socket.emit('game:action', {
       type: 'submit_entry',
-      payload: { content: dataUrl }
+      payload: { content: dataUrl, step, kind: stepKind }
     });
   };
 
   const handleCancelSubmission = () => {
     sounds.playClick();
-    socket.emit('game:action', { type: 'cancel_submission' });
+    socket.emit('game:action', { type: 'cancel_submission', payload: { step, kind: stepKind } });
     if (stepKind === 'draw') {
       requestAnimationFrame(redrawCanvas);
     }
