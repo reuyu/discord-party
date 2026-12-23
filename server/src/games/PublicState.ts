@@ -77,6 +77,16 @@ export function publicState(room: Room, playerId: string): any {
         }
       }
       break;
+    case 'drawing-telephone':
+      delete s.drafts;
+      if (s.phase === 'playing') {
+        s.currentSubmissions = submitted(s.currentSubmissions);
+        for (const id of Object.keys(s.albums || {})) {
+          if (s.schedule?.[id]?.[s.step - 1] !== playerId) delete s.albums[id];
+          else s.albums[id].entries = (s.albums[id].entries || []).slice(-1);
+        }
+      }
+      break;
   }
   return s;
 }

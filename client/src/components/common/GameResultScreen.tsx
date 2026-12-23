@@ -55,7 +55,7 @@ export const GameResultScreen: React.FC<GameResultScreenProps> = ({
 
     if (gameId === 'voice-battle') {
       awards.push({ title: isKo ? '🎙️ 성대모사 토너먼트 우승' : '🎙️ Voice Tournament Champion', player: room.players.find(p => p.id === state.winnerId), desc: isKo ? '결승전 승자' : 'Winner of the final', reason: isKo ? '대진표를 따라 결승까지 진출하여 우승했습니다.' : 'Advanced through the bracket and won the final.', icon: '🏆', isPrimary: true });
-    } else if ((gameId === 'snake-royale' || gameId === 'black-and-white' || gameId === 'noonchi-game') && !state.winnerId) {
+    } else if ((gameId === 'snake-royale' || gameId === 'black-and-white') && !state.winnerId) {
       awards.push({ title: isKo ? '무승부' : 'Draw', player: null, desc: isKo ? '단독 승자가 없습니다.' : 'There is no sole winner.', reason: '', icon: '🤝', isPrimary: true });
     } else if (gameId === 'liar-game') {
       const liar = room.players.find(p => p.id === state.liarId);
@@ -168,14 +168,16 @@ export const GameResultScreen: React.FC<GameResultScreenProps> = ({
         icon: '⚡',
         isPrimary: true
       });
-    } else if (gameId === 'noonchi-game') {
-      const winner = room.players.find(p => p.id === state.winnerId) || room.players[0];
+    } else if (gameId === 'drawing-telephone') {
+      const winner = room.players.find(p => p.id === (state.bestAlbumId || state.winnerId)) || room.players[0];
       awards.push({
-        title: isKo ? '🔢 천재 눈치왕 생존자 1위' : '🔢 Nunchi Survival Champion #1',
+        title: isKo ? '🎨 오늘의 대환장 명작상' : '🎨 Best Cursed Masterpiece MVP',
         player: winner,
-        desc: isKo ? '동시 충돌과 꼴찌 위기를 모두 피해 최후까지 살아남았습니다!' : 'Dodged every clash and last-place trap to survive until the end!',
-        reason: isKo ? '하트 3개로 시작해 완벽한 타이밍 감각으로 마지막까지 생존' : 'Read the room with razor-sharp timing to remain the last survivor',
-        icon: '🏆',
+        desc: state.bestAlbumTitle
+          ? (isKo ? `"${state.bestAlbumTitle}" 앨범이 가장 많은 폭소 좋아요를 받았습니다!` : `"${state.bestAlbumTitle}" won the most laugh likes!`)
+          : (isKo ? '모두를 배꼽 잡게 만든 최고의 변질 앨범!' : 'The funniest chaotic album of the night!'),
+        reason: isKo ? '제시어에서 그림, 추리로 이어지는 대참사 전개가 가장 큰 웃음을 이끌어냈습니다.' : 'Delivered the wildest chain of drawing-and-guessing chaos.',
+        icon: '🎨',
         isPrimary: true
       });
     } else if (gameId === 'story-roulette') {

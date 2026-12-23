@@ -1563,90 +1563,83 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
     }
   }
 ,
-  'noonchi-game': {
+  'drawing-telephone': {
     en: {
-      title: '🔢 Nunchi Count Survival',
-      subtitle: 'Call numbers in order—clash or finish last and lose a heart!',
-      description: 'A rapid-fire timing survival game for Discord voice calls! Race to call 1 through N without clicking within 0.45s of another player, and never be the last one left holding the bag.',
+      title: '🎨 Cursed Drawing Telephone',
+      subtitle: 'Prompt → Draw → Guess relay! Watch every masterpiece go off the rails.',
+      description: 'Write a wild prompt, draw it under a 35s panic timer, and guess what on earth the last person drew! Then laugh and scream together during the synced step-by-step album reveal.',
       rulesOverview: [
-        'Everyone starts with 3 hearts and calls numbers starting from 1 each round.',
-        'Clicking within 0.45s of the previous call triggers a clash and deducts 1 heart from colliding players.',
-        'Each round lasts 15 seconds; the slowest uncalled player (or anyone timing out) also loses 1 heart.',
-        'Last player standing wins! Simultaneous elimination results in a draw.'
+        'Start with a prompt, then alternate drawing (35s) and guessing (25s) simultaneously for up to 5 steps.',
+        'You only ever see the single previous entry, and in-progress drafts auto-submit on timeout.',
+        'In the synced showcase theater, the host reveals each twist one frame at a time while everyone votes with laugh likes!'
       ],
-      tags: ['Timing', 'Reaction', 'Survival', 'Voice Chat']
+      tags: ['Drawing', 'Relay', 'Hilarious', 'Voice Chat', 'Gartic']
     },
     ja: {
-      title: '🔢 リアルタイム空気読み数字ゲーム',
-      subtitle: '同時押しはアウト！最後まで残った人もハート-1！',
-      description: '1から生存人数までタイミングを読んで数字を叫ぶ超高速サバイバル！0.45秒以内の同時クリックは衝突ダメージ、最後まで押せなかった最下位もハートを1つ失います。',
+      title: '🎨 爆笑お絵かき伝言ゲーム',
+      subtitle: 'お題→お絵かき→推理リレー！全員で崩壊アルバムを鑑賞しよう',
+      description: 'お題を書いて35秒でお絵かき、次の人が絵だけを見て推理！最後はホストが1コマずつ同時公開する上映会で大爆笑できるDiscord向けパーティーゲームです。',
       rulesOverview: [
-        '全員ハート3つでスタートし、毎ラウンド1から順番に数字を叫びます。',
-        '前の入力から0.45秒以内にクリックすると衝突となり、該当者全員がハート-1。',
-        '制限時間は15秒。最後まで残った人や時間切れの人もハートを1つ失います。',
-        '最後まで生き残った1人の勝利！全員同時脱落は引き分けです。'
+        'お題作成のあと、お絵かき(35秒)と推理(25秒)を全員同時に最大5ステップ回します。',
+        '直前の1コマだけが表示され、時間切れでも描きかけの絵やテキストが自動送信されます。',
+        '上映会では1コマずつ順番に公開され、一番笑えたアルバムにいいねでMVPを決めます。'
       ],
-      tags: ['タイミング', '反射神経', 'サバイバル', '通話向け']
+      tags: ['お絵かき', '伝言ゲーム', '爆笑', '通話必須']
     },
     'zh-TW': {
-      title: '🔢 即時眼力報數生存戰',
-      subtitle: '同時喊數就出局！最後一名也會扣 1 顆心！',
-      description: '從 1 報數到存活人數的超刺激眼力生存遊戲！0.45 秒內同時點擊會發生碰撞扣心，撐到最後沒按的人也會失去 1 顆愛心。',
+      title: '🎨 崩壞繪圖傳聲筒',
+      subtitle: '出題→作畫→猜題接力！一起見證神作徹底崩壞',
+      description: '寫下荒唐題目、限時35秒狂畫，再讓下一位只看圖猜題！最後在同步放映廳一格一格揭曉，保證在 Discord 語音裡笑到飆淚。',
       rulesOverview: [
-        '每位玩家以 3 顆愛心開局，每回合從 1 開始依序報數。',
-        '與上一位玩家點擊間隔少於 0.45 秒即發生碰撞，碰撞者各扣 1 顆心。',
-        '每回合限時 15 秒，最後未報數的人或逾時者同樣扣 1 顆心。',
-        '最後存活的 1 人獲勝，若同時淘汰則為平手。'
+        '全員同時進行出題、作畫（35秒）與猜題（25秒），依人數最多5階段。',
+        '只看得到上一個人的作品，超時會自動保留並送出未完成的草稿。',
+        '放映廳由房主逐格揭曉，大家一起按讚選出最好笑的崩壞相簿！'
       ],
-      tags: ['眼力', '反應', '生存戰', '語音推薦']
+      tags: ['繪圖', '接力', '爆笑', '語音必玩']
     },
     de: {
-      title: '🔢 Nunchi-Zahlen-Survival',
-      subtitle: 'Gleichzeitig klicken kostet ein Herz – Letzter sein auch!',
-      description: 'Ein schnelles Timing-Survival-Spiel für Discord! Zählt von 1 bis zur Spieleranzahl, ohne innerhalb von 0,45 s gleichzeitig zu klicken oder als Letzter übrig zu bleiben.',
+      title: '🎨 Chaos-Zeichen-Stille-Post',
+      subtitle: 'Begriff → Zeichnen → Raten! Erlebt den totalen Absturz live.',
+      description: 'Denkt euch verrückte Begriffe aus, zeichnet in 35 Sekunden unter Zeitdruck und ratet, was das sein soll! Im gemeinsamen Kino deckt der Host Bild für Bild auf.',
       rulesOverview: [
-        'Alle starten mit 3 Herzen und rufen jede Runde ab 1 aufwärts.',
-        'Klicks innerhalb von 0,45 s nach dem vorherigen Ruf lösen eine Kollision aus (−1 Herz).',
-        'Jede Runde dauert 15 Sekunden; der Letzte oder Säumige verliert ebenfalls 1 Herz.',
-        'Wer als Letzter überlebt, gewinnt; bei gleichzeitigem Ausscheiden gibt es ein Unentschieden.'
+        'Alle spielen gleichzeitig: Begriff, Zeichnen (35 s) und Raten (25 s) über bis zu 5 Schritte.',
+        'Ihr seht immer nur den vorherigen Eintrag; Entwürfe werden bei Zeitablauf automatisch abgegeben.',
+        'Im gemeinsamen Showcase deckt der Host Szene für Szene auf – mit Lach-Likes für das beste Chaos-Album!'
       ],
-      tags: ['Timing', 'Reaktion', 'Survival', 'Voice-Chat']
+      tags: ['Zeichnen', 'Stille Post', 'Lustig', 'Voice-Chat']
     },
     pt: {
-      title: '🔢 Sobrevivência da Contagem (Nunchi)',
-      subtitle: 'Clicar junto perde coração — ficar por último também!',
-      description: 'Jogo relâmpago de timing para chamadas do Discord! Chame de 1 até o total de vivos sem colidir em 0,45 s e sem ser o último a clicar.',
+      title: '🎨 Telefone Sem Fio Desenhado',
+      subtitle: 'Frase → Desenho → Palpite! Veja tudo sair do controle juntos.',
+      description: 'Invente frases absurdas, desenhe em 35 segundos no desespero e tente adivinhar o que o amigo rabiscou! Depois ria alto na sessão sincronizada de revelação.',
       rulesOverview: [
-        'Todos começam com 3 corações e chamam números a partir de 1 a cada rodada.',
-        'Cliques com menos de 0,45 s de diferença geram colisão (−1 coração).',
-        'Cada rodada dura 15 segundos; quem sobrar por último ou estourar o tempo também perde 1 coração.',
-        'O último sobrevivente vence; eliminação simultânea dá empate.'
+        'Todos jogam ao mesmo tempo alternando desenho (35 s) e palpite (25 s) por até 5 etapas.',
+        'Você só vê a etapa anterior; rascunhos são enviados automaticamente se o tempo acabar.',
+        'Na sala de exibição, o anfitrião revela uma cena por vez enquanto todos votam no álbum mais hilário!'
       ],
-      tags: ['Timing', 'Reação', 'Sobrevivência', 'Chat de Voz']
+      tags: ['Desenho', 'Telefone', 'Hilário', 'Chat de Voz']
     },
     es: {
-      title: '🔢 Supervivencia del Conteo (Nunchi)',
-      subtitle: '¡Si coincides pierdes un corazón, y el último también!',
-      description: '¡Juego rápido de sincronización para Discord! Cuenta desde 1 sin pulsar en menos de 0,45 s junto a otro jugador y sin quedarte el último.',
+      title: '🎨 Teléfono Dibujado del Caos',
+      subtitle: 'Frase → Dibujo → Adivinar: ¡miren cómo se arruina todo en vivo!',
+      description: 'Escribe frases locas, dibuja a contrarreloj en 35 segundos y adivina qué diablos dibujó tu amigo. ¡Luego ríanse a carcajadas en la sala de proyección sincronizada!',
       rulesOverview: [
-        'Todos empiezan con 3 corazones y llaman números desde el 1 en cada ronda.',
-        'Pulsar con menos de 0,45 s respecto al turno anterior provoca choque (−1 corazón).',
-        'Cada ronda dura 15 segundos; el último en pulsar o quien agote el tiempo también pierde 1 corazón.',
-        'Gana el último superviviente; si todos caen a la vez hay empate.'
+        'Todos juegan a la vez alternando dibujo (35 s) y adivinanza (25 s) hasta 5 pasos.',
+        'Solo ves el paso anterior; si se acaba el tiempo se envía automáticamente tu borrador.',
+        'En el cine final, el anfitrión revela escena por escena y todos votan con likes por el mejor desastre.'
       ],
-      tags: ['Timing', 'Reacción', 'Supervivencia', 'Voz Recomendada']
+      tags: ['Dibujo', 'Teléfono', 'Risas', 'Voz Recomendada']
     },
     fr: {
-      title: '🔢 Survie du Décompte (Nunchi)',
-      subtitle: 'Cliquer en même temps coûte un cœur — finir dernier aussi !',
-      description: 'Un jeu de timing ultra-rapide pour Discord ! Comptez à partir de 1 sans cliquer à moins de 0,45 s d’un autre joueur ni finir dernier.',
+      title: '🎨 Téléphone Dessiné Chaos',
+      subtitle: 'Phrase → Dessin → Deviner ! Admirez le carnage ensemble.',
+      description: 'Écrivez des phrases absurdes, dessinez en 35 secondes chrono et devinez le chef-d’œuvre du joueur précédent ! Éclats de rire garantis lors de la projection synchronisée.',
       rulesOverview: [
-        'Tout le monde commence avec 3 cœurs et annonce les nombres à partir de 1 à chaque manche.',
-        'Deux clics à moins de 0,45 s d’intervalle provoquent un choc (−1 cœur).',
-        'Chaque manche dure 15 secondes ; le dernier ou tout joueur hors délai perd aussi 1 cœur.',
-        'Le dernier survivant l’emporte ; une élimination simultanée donne une égalité.'
+        'Tout le monde joue en même temps : dessin (35 s) puis devinette (25 s) jusqu’à 5 étapes.',
+        'Seule l’étape précédente est visible ; les brouillons sont envoyés automatiquement à la fin du chrono.',
+        'Dans le cinéma final, l’hôte révèle chaque image une par une et tout le monde vote pour le pire carnage.'
       ],
-      tags: ['Timing', 'Réflexes', 'Survie', 'Vocaux']
+      tags: ['Dessin', 'Relais', 'Hilarant', 'Vocaux']
     }
   }
 };

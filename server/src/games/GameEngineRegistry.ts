@@ -20,7 +20,7 @@ import { FakeArtistEngine } from './FakeArtistEngine';
 import { TabooTalkEngine } from './TabooTalkEngine';
 import { FiveSecRuleEngine } from './FiveSecRuleEngine';
 import { TriviaQuizEngine } from './TriviaQuizEngine';
-import { NoonchiGameEngine } from './NoonchiGameEngine';
+import { DrawingTelephoneEngine } from './DrawingTelephoneEngine';
 
 const engines: Record<string, BaseEngine> = {
   'liar-game': new LiarGameEngine(),
@@ -43,7 +43,7 @@ const engines: Record<string, BaseEngine> = {
   'taboo-talk': new TabooTalkEngine(),
   'five-sec-rule': new FiveSecRuleEngine(),
   'trivia-quiz': new TriviaQuizEngine(),
-  'noonchi-game': new NoonchiGameEngine()
+  'drawing-telephone': new DrawingTelephoneEngine()
 };
 
 export function getGameEngine(gameId: string): BaseEngine {

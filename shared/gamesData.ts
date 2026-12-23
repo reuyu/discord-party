@@ -510,30 +510,29 @@ export const INITIAL_GAMES: GameInfo[] = [
 
   },
 
-  // 21. 실시간 눈치 숫자 밟기 (커스텀 팩 불필요 - 실시간 액션/타이밍)
+  // 21. 막장 그림 전화기 (커스텀 팩 불필요 - 실시간 드로잉/추리 릴레이)
   {
-    id: 'noonchi-game',
-    title: '🔢 실시간 눈치 숫자 밟기',
-    subtitle: '동시에 외치면 폭사! 마지막 꼴찌도 하트 -1!',
-    description: '1부터 생존자 수까지 눈치를 보며 숫자를 외치는 초고속 서바이벌 게임! 0.45초 이내에 동시에 클릭하면 충돌 피해, 끝까지 못 외친 꼴찌도 하트 1개를 잃습니다.',
-    thumbnail: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800&auto=format&fit=crop&q=80',
+    id: 'drawing-telephone',
+    title: '🎨 막장 그림 전화기',
+    subtitle: '제시어→그림→추리 릴레이! 대환장 변질 앨범 공개',
+    description: '한 사람이 낸 제시어를 그림으로 그리고, 다음 사람이 그림만 보고 맞히고를 반복! 마지막 대환장 상영관에서 원작이 산으로 가는 과정을 한 장면씩 터뜨리며 깔깔 웃는 디스코드 대표 폭소 게임입니다.',
+    thumbnail: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800&auto=format&fit=crop&q=80',
     minPlayers: 3,
-    maxPlayers: 20,
-    estimatedMinutes: 5,
-    category: 'action',
-    tags: ['눈치게임', '타이밍', '스피드', '서바이벌', '음성추천'],
+    maxPlayers: 12,
+    estimatedMinutes: 8,
+    category: 'drawing',
+    tags: ['드로잉', '릴레이', '웃음보장', '음성필수', '가틱폰'],
     isPopular: false,
     isNew: true,
     playCount: 0,
     hasCustomPack: false,
-    accentColor: '#F97316',
+    accentColor: '#EC4899',
     rulesOverview: [
-      '모든 참가자는 하트 3개로 시작하며 매 라운드 1부터 순서대로 숫자를 외칩니다.',
-      '0.45초 이내에 두 명 이상이 동시에 누르면 충돌하여 모두 하트 1개를 잃습니다.',
-      '라운드 제한시간은 15초이며 끝까지 숫자를 외치지 못한 꼴찌(또는 미제출자)도 하트 1개를 잃습니다.',
-      '마지막까지 살아남은 1인이 승리하며, 동시 탈락으로 생존자가 0명이 되면 무승부입니다.'
+      '1단계에서 제시어를 쓰고, 2단계 그림(35초) → 3단계 추리(25초)를 인원수에 따라 최대 5단계까지 동시에 돌립니다.',
+      '항상 바로 이전 단계의 결과물 딱 하나만 보이며, 시간 초과 시 그리던 중간 그림/텍스트 초안이 자동 제출됩니다.',
+      '모든 단계 종료 후 방장이 한 장면씩 순차 공개하는 상영관에서 모두가 동시에 폭소하며 좋아요로 베스트 앨범을 뽑습니다.'
     ],
-    defaultSettings: { rounds: 1, timeLimitSec: 15 }
+    defaultSettings: { rounds: 1, timeLimitSec: 35 }
   }
 ];
 

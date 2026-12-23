@@ -175,68 +175,77 @@ try {
     assert.equal(cq.gameState.currentRound, 2);
     assert.equal(cq.gameState.timerSec, 25);
   });
-  test('Noonchi game double-call guard, clash, grace resolve, host next_round, timeout, and draw/win', () => {
-    const ng = room('noonchi-game', 3);
-    act(ng, 'p0', 'call_number');
-    assert.equal(ng.gameState.currentNumber, 2);
-    act(ng, 'p0', 'call_number');
-    assert.equal(ng.gameState.currentNumber, 2);
+  test('Drawing telephone draft secrecy, timeout preservation, showcase reveal permissions, likes, and leave advance', () => {
+    const dt = room('drawing-telephone', 3);
+    const s = dt.gameState;
+    assert.equal(s.stepKind, 'prompt');
+    assert.equal(s.totalSteps, 3);
 
-    // Simultaneous clash within 450ms
-    now += 200;
-    act(ng, 'p1', 'call_number');
-    assert.equal(ng.gameState.phase, 'clash');
-    assert.equal(ng.gameState.lastEventReason, 'clash');
-    assert.equal(ng.gameState.lives.p0, 2);
-    assert.equal(ng.gameState.lives.p1, 2);
-    assert.equal(ng.gameState.lives.p2, 3);
+    // Step 1: prompt + draft secrecy & timeout preservation
+    act(dt, 'p0', 'submit_entry', { content: '화장실 급한 아이언맨' });
+    act(dt, 'p1', 'update_draft', { content: '치킨 훔치는 펭귄' });
+    assert.equal(publicState(dt, 'p2').drafts, undefined);
+    assert.equal(publicState(dt, 'p1').drafts, undefined);
+    now += 25000;
+    advanceClock(dt, io);
+    assert.equal(s.step, 2);
+    assert.equal(s.stepKind, 'draw');
 
-    // Non-host cannot advance
-    act(ng, 'p1', 'next_round');
-    assert.equal(ng.gameState.phase, 'clash');
-    act(ng, 'p0', 'next_round');
-    assert.equal(ng.gameState.phase, 'playing');
-    assert.equal(ng.gameState.round, 2);
+    // PublicState only exposes assigned album and only last 1 entry
+    const p1View = publicState(dt, 'p1');
+    assert.equal(Object.keys(p1View.albums).length, 1);
+    const assignedId = Object.keys(p1View.albums)[0];
+    assert.equal(p1View.albums[assignedId].entries.length, 1);
+    assert.equal(p1View.drafts, undefined);
 
-    // Clean sequence + grace window slowest penalty
-    act(ng, 'p0', 'call_number');
-    now += 600;
-    act(ng, 'p1', 'call_number');
-    assert.ok(ng.gameState.pendingFinishAt > now);
-    // Client cannot force resolve_round
-    act(ng, 'p0', 'resolve_round');
-    assert.equal(ng.gameState.phase, 'playing');
-    now += 500;
-    advanceClock(ng, io);
-    assert.equal(ng.gameState.phase, 'round_end');
-    assert.equal(ng.gameState.lastEventReason, 'slowest');
-    assert.equal(ng.gameState.lives.p2, 2);
+    // Step 2: drawing submissions (valid image dataUrl; invalid rejected)
+    const sampleImg = 'data:image/jpeg;base64,/9j/4AAQSkZJRg==';
+    act(dt, 'p0', 'submit_entry', { content: 'not-an-image' });
+    assert.equal(s.currentSubmissions.p0, undefined);
+    act(dt, 'p0', 'submit_entry', { content: sampleImg });
+    act(dt, 'p1', 'submit_entry', { content: sampleImg });
+    act(dt, 'p2', 'submit_entry', { content: sampleImg });
+    assert.equal(s.step, 3);
+    assert.equal(s.stepKind, 'guess');
 
-    // Timeout penalizes all uncalled players
-    act(ng, 'p0', 'next_round');
-    act(ng, 'p0', 'call_number');
-    now += 15000;
-    advanceClock(ng, io);
-    assert.equal(ng.gameState.lastEventReason, 'timeout');
-    assert.equal(ng.gameState.lives.p1, 1);
-    assert.equal(ng.gameState.lives.p2, 1);
+    // Only drawing entry is visible during guess (original prompt hidden!)
+    const p2GuessView = publicState(dt, 'p2');
+    const p2Album = Object.values(p2GuessView.albums)[0] as any;
+    assert.equal(p2Album.entries.length, 1);
+    assert.equal(p2Album.entries[0].kind, 'draw');
 
-    // Final clash -> sole survivor wins
-    act(ng, 'p0', 'next_round');
-    act(ng, 'p1', 'call_number');
-    now += 100;
-    act(ng, 'p2', 'call_number');
-    assert.equal(ng.status, 'ended');
-    assert.equal(ng.gameState.winnerId, 'p0');
+    // Mid-game leave advances step once remaining players submitted
+    act(dt, 'p0', 'submit_entry', { content: '아이언맨' });
+    act(dt, 'p1', 'submit_entry', { content: '펭귄' });
+    leave(dt, 'p2');
+    assert.equal(s.phase, 'showcase');
+    assert.equal(s.revealIndex, 0);
 
-    // Simultaneous all-zero -> draw
-    const ngDraw = room('noonchi-game', 2);
-    ngDraw.gameState.lives = { p0: 1, p1: 1 };
-    act(ngDraw, 'p0', 'call_number');
-    now += 100;
-    act(ngDraw, 'p1', 'call_number');
-    assert.equal(ngDraw.status, 'ended');
-    assert.equal(ngDraw.gameState.winnerId, null);
+    // Host-only reveal & next_album
+    act(dt, 'p1', 'reveal_next_entry');
+    assert.equal(s.revealIndex, 0);
+    act(dt, 'p0', 'reveal_next_entry');
+    assert.equal(s.revealIndex, 1);
+    act(dt, 'p0', 'reveal_next_entry');
+    assert.equal(s.revealIndex, 2);
+    act(dt, 'p1', 'next_album');
+    assert.equal(s.revealIndex, 2);
+
+    // Like toggle & score recomputation
+    const currentAlb = s.currentAlbumId;
+    act(dt, 'p1', 'like_album', { albumId: currentAlb });
+    assert.equal(s.albumLikes[currentAlb].length, 1);
+    assert.ok(s.scores[currentAlb] > 0);
+    act(dt, 'p1', 'like_album', { albumId: currentAlb });
+    assert.equal(s.albumLikes[currentAlb].length, 0);
+    act(dt, 'p1', 'like_album', { albumId: currentAlb });
+
+    // Host switches album and finishes
+    act(dt, 'p0', 'next_album');
+    assert.equal(s.revealIndex, 0);
+    act(dt, 'p0', 'finish_game');
+    assert.equal(dt.status, 'ended');
+    assert.ok(s.bestAlbumId);
   });
   console.log(`${passed} rule suites passed.`);
 } finally { Date.now = originalNow; }

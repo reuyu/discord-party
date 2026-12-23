@@ -43,6 +43,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, onSelectGame, onNaviga
           }}
         />
         <div className="card-badges-top">
+          {localized.isNew && <span className="badge-pill badge-new">NEW</span>}
           {localized.isPopular && <span className="badge-pill badge-popular">{stripLeadingEmoji(t('hotBadge')) || t('hotBadge')}</span>}
           {localized.hasCustomPack ? (
             <span className="badge-pill" style={{ background: 'rgba(99, 102, 241, 0.85)', color: '#FFF', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
