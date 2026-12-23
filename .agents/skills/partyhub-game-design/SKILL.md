@@ -25,11 +25,25 @@ Every new game shipped on PartyHub (`discordparty.com`) MUST pass the **Discord 
    - The game must force players to talk, yell, joke, argue, or tease each other over Discord voice chat.
    - Every reveal phase should be synchronized across the room so everyone reacts at the exact same moment.
 
+## 도파민 핵심 동력: 사람 간 상호작용 (Human-to-Human Interaction Pillars)
+
+진짜 도파민은 단순한 버튼 반응이 아니라 **사람과 사람 사이의 살아있는 상호작용**에서 터진다. 모든 신규 게임의 핵심 루프는 아래 4가지 중 **최소 1개 이상(권장: 2개 이상 결합)**을 반드시 중심으로 설계한다:
+
+1. **치열한 경쟁·견제 (Direct Competition & Sabotage)**
+   - 실시간으로 서로 승부를 겨루고, 상대를 방해·견제하거나 마지막 순간 역전해 승부욕이 폭발하는 구조
+2. **긴박한 협력·연쇄 (High-Stakes Cooperation & Relay)**
+   - 서로의 행동·정보·결과물을 이어받거나 협력해 목표를 달성하고, 누군가의 실수에 다 함께 비명·폭소하며 책임을 떠넘길 수 있는 구조
+3. **거짓말과 진실 가려내기 (Bluffing, Deception & Truth-Finding)**
+   - 서로 속이고, 변명하고, 추궁하며 누가 거짓말을 하는지·진짜인지 간파하는 심리전
+4. **특별한 상황·비대칭 역할 부여 (Special Situations & Asymmetric Roles)**
+   - 특정 플레이어에게만 비밀 역할·제약·함정·돌발 미션·주도권을 부여해 매 판 예측 불가능한 드라마와 반전을 만들어내는 구조
+
 ## Auto-Reject Criteria (Never Ship)
 
 - Any game that players can finish **in complete silence** by just clicking a button or reading alone, ending awkwardly with zero reaction or banter.
+- Solitaire-like or parallel-click games that lack real **player-to-player competition/sabotage, cooperation/relay, bluffing/truth-finding, or dramatic situational/asymmetric roles**.
 - Example rejected & removed: the old simple `noonchi-game` number-click button game.
-- Do not revive or reskin an auto-rejected mechanic without completely redesigning it around laughter, shouting, tension, and voice interaction.
+- Do not revive or reskin an auto-rejected mechanic without completely redesigning it around interpersonal interaction, laughter, shouting, tension, and voice chat.
 
 ## Implementation & Launch Checklist
 
