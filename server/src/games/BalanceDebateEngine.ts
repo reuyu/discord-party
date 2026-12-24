@@ -7,7 +7,7 @@ import { REAL_DEFAULT_PACKS } from '../../../shared/defaultPacks';
 export class BalanceDebateEngine extends BaseEngine {
   onStart(room: Room, customPackData?: any): any {
     const defaultData = REAL_DEFAULT_PACKS['balance-debate']?.[0]?.data || [];
-    const items = customPackData?.length ? customPackData : defaultData;
+    const items = Array.isArray(customPackData) && customPackData.length > 0 ? customPackData : defaultData;
 
     // 무작위 셔플 보장!
     const shuffledItems = [...items].sort(() => Math.random() - 0.5);
@@ -50,8 +50,8 @@ export class BalanceDebateEngine extends BaseEngine {
       return;
     }
 
-    // 2. 토론 종료 -> 2차 마음바꾸기
-    if (action.type === 'start_vote2' && state.phase === 'debate') {
+    // 2. 토론 종료 -> 2차 마음바꾸기 (서버 타임아웃 또는 방장 수동 버튼)
+    if ((action.type === 'start_vote2' || action.type === 'host_start_vote2') && state.phase === 'debate') {
       state.phase = 'vote2';
       state.startedAt = Date.now();
       this.broadcastState(room, io);
@@ -68,8 +68,8 @@ export class BalanceDebateEngine extends BaseEngine {
       return;
     }
 
-    // 4. 2차 투표 확정 & 라운드 종료
-    if (action.type === 'finish_round' && state.phase === 'vote2') {
+    // 4. 2차 투표 확정 & 라운드 종료 (서버 타임아웃 또는 방장 수동 버튼)
+    if ((action.type === 'finish_round' || action.type === 'host_finish_round') && state.phase === 'vote2') {
       state.phase = 'roundEnd';
       this.broadcastState(room, io);
       return;

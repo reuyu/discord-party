@@ -4,11 +4,12 @@ import { Room } from '../../../shared/types';
 import { Server } from 'socket.io';
 
 export class ClickerClashEngine extends BaseEngine {
+  private lastClickAt = new WeakMap<Room, Record<string, number>>();
 
   onStart(room: Room): any {
-
     const clicks: Record<string, number> = {};
     room.players.forEach(p => { clicks[p.id] = 0; });
+    this.lastClickAt.set(room, {});
 
     const timeLimitSec = 10; // 10초 스피드 연타
     const countdownSec = 3; // 3, 2, 1 시스템 카운트다운
@@ -39,8 +40,16 @@ export class ClickerClashEngine extends BaseEngine {
       return;
     }
 
-    // 2. 스페이스바 / 마우스 연타 액션
+    // 2. 스페이스바 / 마우스 / 터치 연타 액션 (초당 40회 이상 매크로 방어)
     if (action.type === 'click' && state.phase === 'battle') {
+      const now = Date.now();
+      let map = this.lastClickAt.get(room);
+      if (!map) {
+        map = {};
+        this.lastClickAt.set(room, map);
+      }
+      if (now - (map[playerId] || 0) < 25) return;
+      map[playerId] = now;
       state.clicks[playerId] = (state.clicks[playerId] || 0) + 1;
       this.broadcastState(room, io);
       return;
@@ -56,20 +65,15 @@ export class ClickerClashEngine extends BaseEngine {
     const state = room.gameState;
     if (!state || state.phase === 'gameEnd') return;
 
-
-    let maxClicks = -1;
-    let winnerId = room.players[0]?.id;
-
-    Object.entries(state.clicks || {}).forEach(([pId, count]: [string, any]) => {
-      if (count > maxClicks) {
-        maxClicks = count;
-        winnerId = pId;
-      }
-    });
+    const entries = Object.entries(state.clicks || {}).map(([pId, count]) => [pId, Number(count) || 0] as const);
+    const maxClicks = entries.length > 0 ? Math.max(...entries.map(([, c]) => c)) : 0;
+    const winners = entries.filter(([, c]) => c === maxClicks).map(([pId]) => pId);
+    const winnerId = winners.length === 1 ? winners[0] : null;
 
     state.phase = 'gameEnd';
     state.winnerId = winnerId;
-    this.endGame(room, { winnerId, clicks: state.clicks }, io);
+    state.scores = { ...state.clicks };
+    this.endGame(room, { winnerId, clicks: state.clicks, scores: state.scores }, io);
   }
 
   onPlayerLeave(room: Room, playerId: string, io: Server): void {

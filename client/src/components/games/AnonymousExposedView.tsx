@@ -15,56 +15,60 @@ export const AnonymousExposedView: React.FC<Props> = ({ room, myPlayerId }) => {
   const state = room.gameState;
   const [selectedTarget, setSelectedTarget] = useState<string>('');
   const [anonymousReason, setAnonymousReason] = useState<string>('');
+  const draftTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const hasSubmitted = !!state?.submissions?.[myPlayerId];
 
   // 다음 라운드 진입 시 입력창 및 타겟 자동 초기화!
   useEffect(() => {
     setSelectedTarget('');
     setAnonymousReason('');
+    if (draftTimerRef.current) {
+      clearTimeout(draftTimerRef.current);
+      draftTimerRef.current = null;
+    }
   }, [state?.roundIndex]);
+
+  // 작성 중인 초안 서버 비공개 저장 (타임아웃 시 자동 제출)
+  useEffect(() => {
+    if (state?.phase !== 'submitting' || hasSubmitted) return;
+    if (draftTimerRef.current) clearTimeout(draftTimerRef.current);
+    const trimmed = anonymousReason.trim();
+    if (!trimmed && !selectedTarget) return;
+    draftTimerRef.current = setTimeout(() => {
+      socket.emit('game:action', {
+        type: 'update_draft',
+        payload: { targetId: selectedTarget, reason: trimmed }
+      });
+    }, 350);
+    return () => {
+      if (draftTimerRef.current) {
+        clearTimeout(draftTimerRef.current);
+        draftTimerRef.current = null;
+      }
+    };
+  }, [selectedTarget, anonymousReason, state?.phase, hasSubmitted]);
 
   if (!state) return null;
 
   const isHost = room.hostId === myPlayerId;
-  const hasSubmitted = !!state.submissions?.[myPlayerId];
   const submissionCount = Object.keys(state.submissions || {}).length;
+  const exposesList = (state.shuffledExposes && state.shuffledExposes.length > 0)
+    ? state.shuffledExposes
+    : (state.shuffledReasons || []).map((r: string) => ({ targetName: '지목된 플레이어', targetAvatar: '🎯', reason: r }));
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedTarget || !anonymousReason.trim() || hasSubmitted) return;
+    if (draftTimerRef.current) {
+      clearTimeout(draftTimerRef.current);
+      draftTimerRef.current = null;
+    }
     sounds.playClick();
     socket.emit('game:action', {
       type: 'submit_expose',
       payload: { targetId: selectedTarget, reason: anonymousReason.trim() }
     });
-  };
-
-  const selectedTargetRef = React.useRef(selectedTarget);
-  selectedTargetRef.current = selectedTarget;
-  const anonymousReasonRef = React.useRef(anonymousReason);
-  anonymousReasonRef.current = anonymousReason;
-
-  const handleTimeout = () => {
-    // 시간 만료 시 미제출 상태라도 입력창에 작성 중이던 글이 있다면 자동 제출!
-    const draftReason = anonymousReasonRef.current.trim();
-    if (!hasSubmitted && draftReason) {
-      let target = selectedTargetRef.current;
-      if (!target) {
-        const otherPlayer = room.players.find(p => p.id !== myPlayerId) || room.players[0];
-        target = otherPlayer?.id || '';
-      }
-      if (target) {
-        socket.emit('game:action', {
-          type: 'submit_expose',
-          payload: { targetId: target, reason: draftReason }
-        });
-      }
-    }
-
-    if (isHost && state.phase === 'submitting') {
-      setTimeout(() => {
-        socket.emit('game:action', { type: 'timeout_submitting' });
-      }, 350);
-    }
   };
 
   const handleNextQuestion = () => {
@@ -74,17 +78,17 @@ export const AnonymousExposedView: React.FC<Props> = ({ room, myPlayerId }) => {
   };
 
   return (
-    <div className="game-container" style={{ maxWidth: '850px', margin: '0 auto', padding: '20px', textAlign: 'center' }}>
+    <div className="game-container" style={{ maxWidth: '850px', width: '100%', overflowX: 'hidden', margin: '0 auto', padding: '16px 12px', textAlign: 'center', boxSizing: 'border-box' }}>
       {/* 상단 질문 정보 & 타이머 */}
-      <div className="glass-panel" style={{ padding: '16px 24px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div>
+      <div className="glass-panel" style={{ padding: '16px 20px', marginBottom: '20px', display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ textAlign: 'left' }}>
           <span className="badge-pill" style={{ background: '#6366F1', color: '#FFF' }}>
             질문 {state.roundIndex + 1} / {state.totalRounds}
           </span>
           <h3 style={{ marginTop: '6px', fontSize: '1.2rem', fontWeight: 800 }}>🤫 익명 속마음 폭로 배틀</h3>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px' }}>
           <div className="badge-pill" style={{ background: 'rgba(255,255,255,0.08)', color: '#A5B4FC' }}>
             🔒 100% 무기명 보장
           </div>
@@ -93,16 +97,15 @@ export const AnonymousExposedView: React.FC<Props> = ({ room, myPlayerId }) => {
             <CountdownTimer
               startedAt={state.startedAt}
               durationSec={state.timerSec || 45}
-              onTimeout={handleTimeout}
             />
           )}
         </div>
       </div>
 
       {/* 중앙 질문 전광판 */}
-      <div className="glass-panel" style={{ padding: '36px 24px', marginBottom: '24px', background: 'radial-gradient(circle, rgba(99,102,241,0.2) 0%, rgba(18,16,38,0.95) 80%)' }}>
+      <div className="glass-panel" style={{ padding: '28px 18px', marginBottom: '24px', background: 'radial-gradient(circle, rgba(99,102,241,0.2) 0%, rgba(18,16,38,0.95) 80%)' }}>
         <div style={{ fontSize: '0.95rem', color: '#A5B4FC', marginBottom: '10px' }}>이번 라운드 폭로 질문</div>
-        <h1 style={{ fontSize: '1.8rem', fontWeight: 900, color: '#FFF', lineHeight: 1.4 }}>
+        <h1 style={{ fontSize: 'clamp(1.25rem, 5vw, 1.8rem)', fontWeight: 900, color: '#FFF', lineHeight: 1.4, wordBreak: 'keep-all' }}>
           "{state.currentQuestion}"
         </h1>
       </div>
@@ -147,7 +150,7 @@ export const AnonymousExposedView: React.FC<Props> = ({ room, myPlayerId }) => {
                 required
               />
 
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '10px' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', justifyContent: 'space-between', alignItems: 'center', marginTop: '10px' }}>
                 <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
                   현재 제출 완료: {submissionCount} / {room.players.length}명
                 </span>
@@ -215,10 +218,11 @@ export const AnonymousExposedView: React.FC<Props> = ({ room, myPlayerId }) => {
             </h3>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              {((state.shuffledExposes && state.shuffledExposes.length > 0)
-                ? state.shuffledExposes
-                : (state.shuffledReasons || []).map((r: string) => ({ targetName: '지목된 플레이어', targetAvatar: '🎯', reason: r }))
-              ).map((item: any, idx: number) => (
+              {exposesList.length === 0 ? (
+                <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px dashed rgba(255,255,255,0.15)', padding: '20px', borderRadius: '12px', textAlign: 'center', color: 'var(--text-secondary)' }}>
+                  아무도 익명 메시지를 남기지 않았습니다.
+                </div>
+              ) : exposesList.map((item: any, idx: number) => (
                 <div
                   key={idx}
                   style={{
@@ -244,11 +248,15 @@ export const AnonymousExposedView: React.FC<Props> = ({ room, myPlayerId }) => {
             </div>
           </div>
 
-          {isHost && (
+          {isHost ? (
             <button className="btn btn-primary" onClick={handleNextQuestion} style={{ padding: '14px 36px', fontSize: '1.05rem' }}>
-              <span>다음 폭로 질문으로 이동 ➔</span>
+              <span>{state.roundIndex + 1 >= state.totalRounds ? '최종 결과 보기' : '다음 폭로 질문으로 이동 ➔'}</span>
               <ArrowRight size={18} />
             </button>
+          ) : (
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+              👑 방장이 다음 질문으로 진행할 수 있습니다.
+            </p>
           )}
         </div>
       )}

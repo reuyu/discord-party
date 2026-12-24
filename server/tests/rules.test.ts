@@ -175,5 +175,69 @@ try {
     assert.equal(cq.gameState.currentRound, 2);
     assert.equal(cq.gameState.timerSec, 25);
   });
+  test('Balance debate host skip buttons and vote2 phase transitions', () => {
+    const bd = room('balance-debate', 2, 2, []);
+    assert.ok(bd.gameState.items.length > 0);
+    act(bd, 'p0', 'vote_phase1', { choice: 'A' });
+    act(bd, 'p1', 'vote_phase1', { choice: 'B' });
+    assert.equal(bd.gameState.phase, 'debate');
+    // Non-host blocked
+    act(bd, 'p1', 'host_start_vote2');
+    assert.equal(bd.gameState.phase, 'debate');
+    act(bd, 'p0', 'host_start_vote2');
+    assert.equal(bd.gameState.phase, 'vote2');
+    act(bd, 'p1', 'vote_phase2', { choice: 'A' });
+    assert.equal(bd.gameState.votesPhase2.p1, 'A');
+    act(bd, 'p1', 'host_finish_round');
+    assert.equal(bd.gameState.phase, 'vote2');
+    act(bd, 'p0', 'host_finish_round');
+    assert.equal(bd.gameState.phase, 'roundEnd');
+  });
+  test('Anonymous exposed draft secrecy, timeout commit, and leave auto-reveal', () => {
+    const ae = room('anonymous-exposed', 3, 2, []);
+    act(ae, 'p0', 'update_draft', { targetId: 'p1', reason: '임시 폭로 내용' });
+    assert.equal(publicState(ae, 'p1').drafts, undefined);
+    assert.equal(publicState(ae, 'p0').drafts, undefined);
+    now += 45000;
+    advanceClock(ae, io);
+    assert.equal(ae.gameState.phase, 'revealing');
+    assert.equal(ae.gameState.shuffledExposes.length, 1);
+    assert.equal(ae.gameState.shuffledExposes[0].reason, '임시 폭로 내용');
+
+    act(ae, 'p0', 'next_round');
+    act(ae, 'p0', 'submit_expose', { targetId: 'p1', reason: '하나' });
+    act(ae, 'p1', 'submit_expose', { targetId: 'p0', reason: '둘' });
+    leave(ae, 'p2');
+    assert.equal(ae.gameState.phase, 'revealing');
+  });
+  test('Clicker clash server deadlines, macro cap, scores leaderboard, and tie draw', () => {
+    const cc = room('clicker-clash', 2);
+    now += 3000;
+    advanceClock(cc, io);
+    assert.equal(cc.gameState.phase, 'battle');
+    act(cc, 'p0', 'click');
+    act(cc, 'p0', 'click'); // blocked (<25ms)
+    assert.equal(cc.gameState.clicks.p0, 1);
+    now += 30;
+    act(cc, 'p0', 'click');
+    assert.equal(cc.gameState.clicks.p0, 2);
+    act(cc, 'p1', 'click');
+    now += 10000;
+    advanceClock(cc, io);
+    assert.equal(cc.status, 'ended');
+    assert.equal(cc.gameState.winnerId, 'p0');
+    assert.equal(cc.gameState.scores.p0, 2);
+    assert.equal(cc.gameState.scores.p1, 1);
+
+    const ccTie = room('clicker-clash', 2);
+    now += 3000;
+    advanceClock(ccTie, io);
+    act(ccTie, 'p0', 'click');
+    act(ccTie, 'p1', 'click');
+    now += 10000;
+    advanceClock(ccTie, io);
+    assert.equal(ccTie.status, 'ended');
+    assert.equal(ccTie.gameState.winnerId, null);
+  });
   console.log(`${passed} rule suites passed.`);
 } finally { Date.now = originalNow; }

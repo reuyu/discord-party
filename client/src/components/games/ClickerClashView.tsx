@@ -14,34 +14,31 @@ interface Props {
 export const ClickerClashView: React.FC<Props> = ({ room, myPlayerId }) => {
   const state = room.gameState;
   const [countdown, setCountdown] = useState(3);
+  const lastPlayedRef = React.useRef<number>(4);
 
-  // 시스템 3 2 1 카운트다운
+  // 서버 startedAt 기준 3-2-1 카운트다운 동기화 (start_battle은 서버 Clock 소유)
   useEffect(() => {
-    if (state?.phase === 'countdown') {
-      sounds.playCountdown(false);
-      const timer = setInterval(() => {
-        setCountdown(prev => {
-          if (prev <= 1) {
-            clearInterval(timer);
-            sounds.playCountdown(true);
-            // 방장이 배틀 시작 액션 전송
-            if (room.hostId === myPlayerId) {
-              socket.emit('game:action', { type: 'start_battle' });
-            }
-            return 0;
-          }
-          sounds.playCountdown(false);
-          return prev - 1;
-        });
-      }, 1000);
-      return () => clearInterval(timer);
+    if (state?.phase !== 'countdown') {
+      lastPlayedRef.current = 4;
+      return;
     }
-  }, [state?.phase, room.hostId, myPlayerId]);
+    const update = () => {
+      const remaining = Math.max(0, Math.ceil(((state.startedAt || Date.now()) - Date.now()) / 1000));
+      setCountdown(remaining);
+      if (remaining < lastPlayedRef.current) {
+        lastPlayedRef.current = remaining;
+        sounds.playCountdown(remaining === 0);
+      }
+    };
+    update();
+    const timer = setInterval(update, 100);
+    return () => clearInterval(timer);
+  }, [state?.phase, state?.startedAt]);
 
-  // 스페이스바 전용 키보드 리스너 바인딩
+  // 스페이스바 전용 키보드 리스너 바인딩 (키 꾹 누르기 auto-repeat 치트 차단)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.code === 'Space' && state?.phase === 'battle') {
+      if (e.code === 'Space' && !e.repeat && state?.phase === 'battle') {
         e.preventDefault();
         sounds.playClick();
         socket.emit('game:action', { type: 'click' });
@@ -54,31 +51,23 @@ export const ClickerClashView: React.FC<Props> = ({ room, myPlayerId }) => {
 
   if (!state) return null;
 
-  const isHost = room.hostId === myPlayerId;
   const myClicks = state.clicks?.[myPlayerId] || 0;
 
-  const handleTimeout = () => {
-    if (isHost && state.phase === 'battle') {
-      sounds.playVictory();
-      socket.emit('game:action', { type: 'timeout_battle' });
-    }
-  };
-
-  const handleManualClick = () => {
-    if (state.phase === 'battle') {
-      sounds.playClick();
-      socket.emit('game:action', { type: 'click' });
-    }
+  const handleManualPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (state.phase !== 'battle') return;
+    e.preventDefault();
+    sounds.playClick();
+    socket.emit('game:action', { type: 'click' });
   };
 
   // 최대 클릭 수 기준 프로그레스 계산
   const maxClicks = Math.max(1, ...Object.values(state.clicks || {}).map((v: any) => Number(v) || 0));
 
   return (
-    <div className="game-container" style={{ maxWidth: '850px', margin: '0 auto', padding: '20px', textAlign: 'center' }}>
+    <div className="game-container" style={{ maxWidth: '850px', width: '100%', overflowX: 'hidden', margin: '0 auto', padding: '16px 12px', textAlign: 'center', boxSizing: 'border-box' }}>
       {/* 상단 라운드 정보 & 타이머 */}
-      <div className="glass-panel" style={{ padding: '16px 24px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div>
+      <div className="glass-panel" style={{ padding: '16px 20px', marginBottom: '20px', display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ textAlign: 'left' }}>
           <span className="badge-pill" style={{ background: '#EF4444', color: '#FFF' }}>
             10초 광속 스피드전
           </span>
@@ -89,18 +78,17 @@ export const ClickerClashView: React.FC<Props> = ({ room, myPlayerId }) => {
           <CountdownTimer
             startedAt={state.startedAt}
             durationSec={state.timeLimitSec || 10}
-            onTimeout={handleTimeout}
           />
         )}
       </div>
 
       {/* 1. 카운트다운 페이즈 */}
       {state.phase === 'countdown' && (
-        <div className="glass-panel" style={{ padding: '60px 20px', marginBottom: '20px' }}>
-          <div style={{ fontSize: '1.2rem', color: 'var(--text-secondary)', marginBottom: '16px' }}>
-            키보드 <strong style={{ color: '#FBBF24' }}>[스페이스바 (Spacebar)]</strong> 혹은 화면 클릭 준비!
+        <div className="glass-panel" style={{ padding: '48px 20px', marginBottom: '20px' }}>
+          <div style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', marginBottom: '16px', wordBreak: 'keep-all' }}>
+            키보드 <strong style={{ color: '#FBBF24' }}>[스페이스바]</strong> 또는 화면 터치 준비!
           </div>
-          <div style={{ fontSize: '7rem', fontWeight: 900, color: '#EF4444', animation: 'pulse 1s infinite' }}>
+          <div style={{ fontSize: 'clamp(4rem, 16vw, 7rem)', fontWeight: 900, color: '#EF4444', animation: 'pulse 1s infinite' }}>
             {countdown > 0 ? countdown : 'GO!'}
           </div>
         </div>
@@ -109,14 +97,15 @@ export const ClickerClashView: React.FC<Props> = ({ room, myPlayerId }) => {
       {/* 2. 배틀 페이즈 */}
       {state.phase === 'battle' && (
         <div>
-          {/* 내 연타 점수 & 스페이스바/화면 클릭 버튼 */}
+          {/* 내 연타 점수 & 스페이스바/화면 터치 버튼 */}
           <div
             className="glass-panel"
-            onClick={handleManualClick}
+            onPointerDown={handleManualPointerDown}
             style={{
-              padding: '40px 20px',
+              padding: '36px 16px',
               marginBottom: '24px',
               cursor: 'pointer',
+              touchAction: 'manipulation',
               background: 'radial-gradient(circle, rgba(239,68,68,0.25) 0%, rgba(18,16,38,0.95) 80%)',
               border: '2px solid #EF4444',
               userSelect: 'none'
@@ -127,29 +116,29 @@ export const ClickerClashView: React.FC<Props> = ({ room, myPlayerId }) => {
               <span>내 실시간 연타 횟수</span>
             </div>
 
-            <div style={{ fontSize: '5.5rem', fontWeight: 900, color: '#FFF', margin: '10px 0' }}>
+            <div style={{ fontSize: 'clamp(3.6rem, 14vw, 5.5rem)', fontWeight: 900, color: '#FFF', margin: '10px 0' }}>
               {myClicks}
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', color: '#A5B4FC', fontSize: '1rem', fontWeight: 700 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px', color: '#A5B4FC', fontSize: '0.95rem', fontWeight: 700 }}>
               <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                 <Keyboard size={18} /> [SPACEBAR 연타]
               </span>
               <span>또는</span>
               <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                <MousePointerClick size={18} /> [이 영역 마구 클릭!]
+                <MousePointerClick size={18} /> [이 영역 마구 터치/클릭!]
               </span>
             </div>
           </div>
 
           {/* 실시간 전체 랭킹 게이지 바 */}
-          <div className="glass-panel" style={{ padding: '24px', textAlign: 'left' }}>
+          <div className="glass-panel" style={{ padding: '20px', textAlign: 'left' }}>
             <h4 style={{ fontSize: '1rem', fontWeight: 800, color: '#A5B4FC', marginBottom: '16px' }}>
               📊 실시간 연타 순위
             </h4>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-              {room.players
+              {[...room.players]
                 .sort((a, b) => (state.clicks?.[b.id] || 0) - (state.clicks?.[a.id] || 0))
                 .map((p, idx) => {
                   const clicks = state.clicks?.[p.id] || 0;

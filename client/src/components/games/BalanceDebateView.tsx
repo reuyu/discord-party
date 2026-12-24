@@ -43,13 +43,13 @@ export const BalanceDebateView: React.FC<Props> = ({ room, myPlayerId }) => {
   const handleStartVote2 = () => {
     if (!isHost) return;
     sounds.playClick();
-    socket.emit('game:action', { type: 'start_vote2' });
+    socket.emit('game:action', { type: 'host_start_vote2' });
   };
 
   const handleFinishRound = () => {
     if (!isHost) return;
     sounds.playClick();
-    socket.emit('game:action', { type: 'finish_round' });
+    socket.emit('game:action', { type: 'host_finish_round' });
   };
 
   const handleNextRound = () => {
@@ -71,9 +71,9 @@ export const BalanceDebateView: React.FC<Props> = ({ room, myPlayerId }) => {
   const winnerOption = countA > countB ? 'A' : countB > countA ? 'B' : 'TIE';
 
   return (
-    <div className="game-container" style={{ maxWidth: '950px', margin: '0 auto', padding: '20px' }}>
+    <div className="game-container" style={{ maxWidth: '950px', width: '100%', overflowX: 'hidden', margin: '0 auto', padding: '16px 12px', boxSizing: 'border-box' }}>
       {/* 상단 라운드 정보 & 타이머 */}
-      <div className="glass-panel" style={{ padding: '16px 24px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div className="glass-panel" style={{ padding: '16px 20px', marginBottom: '20px', display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
           <span className="badge-pill" style={{ background: '#8B5CF6', color: '#FFF' }}>
             {t('inGameRound', { current: state.roundIndex + 1, total: state.totalRounds })}
@@ -81,11 +81,10 @@ export const BalanceDebateView: React.FC<Props> = ({ room, myPlayerId }) => {
           <h3 style={{ marginTop: '6px', fontSize: '1.2rem', fontWeight: 800 }}>⚖️ {t('balanceDebate') || 'Balance Debate'}</h3>
         </div>
 
-        {state.phase === 'debate' && (
+        {(state.phase === 'debate' || state.phase === 'vote2') && (
           <CountdownTimer
             startedAt={state.startedAt}
-            durationSec={state.debateTimerSec || 45}
-            onTimeout={handleStartVote2}
+            durationSec={state.phase === 'debate' ? (state.debateTimerSec || 45) : 5}
           />
         )}
       </div>
@@ -131,7 +130,7 @@ export const BalanceDebateView: React.FC<Props> = ({ room, myPlayerId }) => {
       )}
 
       {/* A vs B 밸런스 카드 매치업 */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '24px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px', marginBottom: '24px' }}>
         {/* A 카드 */}
         <div
           className="glass-panel"
@@ -265,9 +264,9 @@ export const BalanceDebateView: React.FC<Props> = ({ room, myPlayerId }) => {
         </div>
       </div>
 
-      {/* 방장 컨트롤 바 */}
-      {isHost && (
-        <div className="glass-panel" style={{ padding: '16px 20px', display: 'flex', justifyContent: 'flex-end', gap: '12px' }}>
+      {/* 방장 컨트롤 바 & 대기 안내 */}
+      {isHost && ['debate', 'vote2', 'roundEnd'].includes(state.phase) && (
+        <div className="glass-panel" style={{ padding: '16px 20px', display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: '12px' }}>
           {state.phase === 'debate' && (
             <button className="btn btn-primary" onClick={handleStartVote2}>
               <span>{t('startVote2Btn')}</span>
@@ -282,11 +281,16 @@ export const BalanceDebateView: React.FC<Props> = ({ room, myPlayerId }) => {
           )}
           {state.phase === 'roundEnd' && (
             <button className="btn btn-primary" onClick={handleNextRound}>
-              <span>{t('inGameNext')}</span>
+              <span>{state.roundIndex + 1 >= state.totalRounds ? '최종 결과 보기' : t('inGameNext')}</span>
               <ArrowRight size={16} />
             </button>
           )}
         </div>
+      )}
+      {!isHost && state.phase === 'roundEnd' && (
+        <p style={{ textAlign: 'center', color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: '8px' }}>
+          👑 방장이 다음 라운드로 진행할 수 있습니다.
+        </p>
       )}
     </div>
   );

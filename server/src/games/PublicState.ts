@@ -37,6 +37,7 @@ export function publicState(room: Room, playerId: string): any {
       if (!ended) { delete s.userTaboos[playerId]; s.currentRoundSubmissions = submitted(s.currentRoundSubmissions); }
       break;
     case 'anonymous-exposed':
+      delete s.drafts;
       s.submissions = submitted(s.submissions);
       break;
     case 'chosung-quiz':

@@ -20,7 +20,7 @@ export class AnonymousExposedEngine extends BaseEngine {
 
   onStart(room: Room, customPackData?: any): any {
     const defaultData = REAL_DEFAULT_PACKS['anonymous-exposed']?.[0]?.data || this.DEFAULT_QUESTIONS;
-    const questions = customPackData?.length ? customPackData : defaultData;
+    const questions = Array.isArray(customPackData) && customPackData.length > 0 ? customPackData : defaultData;
     const shuffledQuestions = [...questions].sort(() => Math.random() - 0.5);
     const totalRounds = Math.min(room.settings.rounds || 5, shuffledQuestions.length);
 
@@ -31,6 +31,7 @@ export class AnonymousExposedEngine extends BaseEngine {
       questions: shuffledQuestions,
       currentQuestion: shuffledQuestions[0],
       submissions: {} as Record<string, { targetId: string; reason: string }>,
+      drafts: {} as Record<string, { targetId: string; reason: string }>,
       voteCounts: {} as Record<string, number>,
       shuffledReasons: [] as string[],
       shuffledExposes: [] as { targetId: string; targetName: string; targetAvatar: string; reason: string }[],
@@ -45,16 +46,33 @@ export class AnonymousExposedEngine extends BaseEngine {
     const state = room.gameState;
     if (!state) return;
 
+    // 0. 작성 중인 초안 저장 (타임아웃 시 입력창 내용 보존)
+    if (action.type === 'update_draft' && state.phase === 'submitting') {
+      if (!state.drafts) state.drafts = {};
+      const reason = typeof action.payload?.reason === 'string' ? action.payload.reason.trim().slice(0, 300) : '';
+      const rawTarget = typeof action.payload?.targetId === 'string' ? action.payload.targetId : '';
+      const targetId = room.players.some(p => p.id === rawTarget) ? rawTarget : '';
+      if (reason || targetId) {
+        state.drafts[playerId] = { targetId, reason };
+      } else {
+        delete state.drafts[playerId];
+      }
+      return;
+    }
+
     // 1. 무기명 지목 및 이유 제출
     if ((action.type === 'submit_expose' || action.type === 'submit_exposed') && state.phase === 'submitting') {
       const targetId = action.payload?.targetId;
-      const reason = action.payload?.reason || action.payload?.comment || '이유 없음';
-      if (!targetId) return;
+      const reason = typeof (action.payload?.reason ?? action.payload?.comment) === 'string'
+        ? (action.payload?.reason ?? action.payload?.comment).trim().slice(0, 300)
+        : '';
+      if (!targetId || !room.players.some(p => p.id === targetId)) return;
 
       state.submissions[playerId] = {
         targetId,
-        reason: reason.trim()
+        reason: reason || '이유 없음'
       };
+      if (state.drafts) delete state.drafts[playerId];
 
       if (Object.keys(state.submissions).length >= room.players.length) {
         this.revealExposed(room, io);
@@ -65,8 +83,22 @@ export class AnonymousExposedEngine extends BaseEngine {
       return;
     }
 
-    // 2. 타임아웃
+    // 2. 타임아웃 (미제출자의 초안 자동 반영)
     if (action.type === 'timeout_submitting' && state.phase === 'submitting') {
+      room.players.forEach(p => {
+        if (state.submissions[p.id]) return;
+        const draft = state.drafts?.[p.id];
+        if (!draft?.reason?.trim()) return;
+        const validTarget = room.players.some(pl => pl.id === draft.targetId)
+          ? draft.targetId
+          : (room.players.find(pl => pl.id !== p.id)?.id || room.players[0]?.id);
+        if (validTarget) {
+          state.submissions[p.id] = {
+            targetId: validTarget,
+            reason: draft.reason.trim().slice(0, 300)
+          };
+        }
+      });
       this.revealExposed(room, io);
       return;
     }
@@ -80,6 +112,7 @@ export class AnonymousExposedEngine extends BaseEngine {
         state.roundIndex++;
         state.currentQuestion = state.questions[state.roundIndex];
         state.submissions = {};
+        state.drafts = {};
         state.voteCounts = {};
         state.shuffledReasons = [];
         state.shuffledExposes = [];
@@ -93,6 +126,7 @@ export class AnonymousExposedEngine extends BaseEngine {
   private revealExposed(room: Room, io: Server) {
     const state = room.gameState;
     state.phase = 'revealing';
+    state.drafts = {};
 
     const voteCounts: Record<string, number> = {};
     const exposes: { targetId: string; targetName: string; targetAvatar: string; reason: string }[] = [];
@@ -118,6 +152,17 @@ export class AnonymousExposedEngine extends BaseEngine {
   }
 
   onPlayerLeave(room: Room, playerId: string, io: Server): void {
+    const state = room.gameState;
+    if (!state) return;
+    if (state.drafts) delete state.drafts[playerId];
+    if (
+      state.phase === 'submitting' &&
+      room.players.length > 0 &&
+      Object.keys(state.submissions || {}).length >= room.players.length
+    ) {
+      this.revealExposed(room, io);
+      return;
+    }
     this.broadcastState(room, io);
   }
 }

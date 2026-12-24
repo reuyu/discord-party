@@ -55,7 +55,7 @@ export const GameResultScreen: React.FC<GameResultScreenProps> = ({
 
     if (gameId === 'voice-battle') {
       awards.push({ title: isKo ? '🎙️ 성대모사 토너먼트 우승' : '🎙️ Voice Tournament Champion', player: room.players.find(p => p.id === state.winnerId), desc: isKo ? '결승전 승자' : 'Winner of the final', reason: isKo ? '대진표를 따라 결승까지 진출하여 우승했습니다.' : 'Advanced through the bracket and won the final.', icon: '🏆', isPrimary: true });
-    } else if ((gameId === 'snake-royale' || gameId === 'black-and-white') && !state.winnerId) {
+    } else if ((gameId === 'snake-royale' || gameId === 'black-and-white' || gameId === 'clicker-clash') && !state.winnerId) {
       awards.push({ title: isKo ? '무승부' : 'Draw', player: null, desc: isKo ? '단독 승자가 없습니다.' : 'There is no sole winner.', reason: '', icon: '🤝', isPrimary: true });
     } else if (gameId === 'liar-game') {
       const liar = room.players.find(p => p.id === state.liarId);
