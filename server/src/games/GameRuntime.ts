@@ -22,6 +22,8 @@ export function deadline(room: Room): { at: number; action: string } | null {
     case 'anonymous-exposed:submitting': return make('timeout_submitting', s.timerSec);
     case 'relay-novel:writing': return make('timeout_step', s.timerSec);
     case 'taboo-talk:talking': return make('timeout_talk', s.timeLimitSec);
+    case 'memory-forgers:writing': return make('timeout_writing', s.writingTimerSec || 35);
+    case 'memory-forgers:interrogation': return make('timeout_interrogation', s.interrogationTimerSec || 45);
     case 'clicker-clash:countdown': return { action: 'start_battle', at: s.startedAt };
     case 'clicker-clash:battle': return make('timeout_battle', s.timeLimitSec);
     case 'balance-debate:debate': return make('start_vote2', s.debateTimerSec);
@@ -36,7 +38,7 @@ export function advanceClock(room: Room, io: Server) {
   if (d && Date.now() >= d.at) getGameEngine(room.gameId).handleAction(room, room.hostId, { type: d.action }, io);
 }
 
-const hostActions = new Set(['next_round', 'next_match', 'next_item', 'next_question', 'finish_game', 'start_day_debate', 'start_vote_trial', 'start_next_night', 'start_tournament', 'confirm_match_winner', 'sudden_death_retry', 'select_showcase_author', 'next_showcase', 'change_topic', 'next_topic', 'host_start_vote2', 'host_finish_round']);
+const hostActions = new Set(['next_round', 'next_match', 'next_item', 'next_question', 'finish_game', 'start_day_debate', 'start_vote_trial', 'start_next_night', 'start_tournament', 'confirm_match_winner', 'sudden_death_retry', 'select_showcase_author', 'next_showcase', 'change_topic', 'next_topic', 'host_start_vote2', 'host_finish_round', 'host_reveal_truth']);
 
 export function dispatchAction(room: Room, playerId: string, action: any, io: Server) {
   if (!action || typeof action.type !== 'string' || !room.players.some(p => p.id === playerId) || room.status !== 'playing') return;
@@ -111,7 +113,7 @@ export function handleDeparture(room: Room, playerId: string, io: Server) {
     case 'taboo-talk':
       s.tabooAssignments = {};
       s.alivePlayers.forEach((id: string, i: number) => { s.tabooAssignments[s.alivePlayers[(i+1) % s.alivePlayers.length]] = id; });
-      if (s.phase === 'setting') { s.currentRoundSubmissions = {}; s.userTaboos = s.roundStartTaboos || s.userTaboos; }
+      if (s.phase === 'setting') { s.currentRoundSubmissions = {}; s.userTaboos = s.roundStartTaboos ? JSON.parse(JSON.stringify(s.roundStartTaboos)) : s.userTaboos; }
       break;
     case 'voice-battle': break;
     case 'story-roulette':

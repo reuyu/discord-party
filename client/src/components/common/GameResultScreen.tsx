@@ -55,7 +55,7 @@ export const GameResultScreen: React.FC<GameResultScreenProps> = ({
 
     if (gameId === 'voice-battle') {
       awards.push({ title: isKo ? '🎙️ 성대모사 토너먼트 우승' : '🎙️ Voice Tournament Champion', player: room.players.find(p => p.id === state.winnerId), desc: isKo ? '결승전 승자' : 'Winner of the final', reason: isKo ? '대진표를 따라 결승까지 진출하여 우승했습니다.' : 'Advanced through the bracket and won the final.', icon: '🏆', isPrimary: true });
-    } else if ((gameId === 'snake-royale' || gameId === 'black-and-white' || gameId === 'clicker-clash') && !state.winnerId) {
+    } else if ((gameId === 'snake-royale' || gameId === 'black-and-white' || gameId === 'clicker-clash' || gameId === 'memory-forgers') && !state.winnerId) {
       awards.push({ title: isKo ? '무승부' : 'Draw', player: null, desc: isKo ? '단독 승자가 없습니다.' : 'There is no sole winner.', reason: '', icon: '🤝', isPrimary: true });
     } else if (gameId === 'liar-game') {
       const liar = room.players.find(p => p.id === state.liarId);
@@ -166,6 +166,16 @@ export const GameResultScreen: React.FC<GameResultScreenProps> = ({
         desc: isKo ? '3초의 극한 긴장감 속에서도 번개 같은 속도로 3단어를 외쳤습니다!' : 'Named 3 valid items at breakneck speed under immense pressure!',
         reason: isKo ? '주제 제시 직후 지체 없이 3단어를 막힘없이 성공시켜 최다 득점 기록' : 'Delivered 3 prompt items instantly without freezing to lead the scoreboard',
         icon: '⚡',
+        isPrimary: true
+      });
+    } else if (gameId === 'memory-forgers') {
+      const winner = room.players.find(p => p.id === state.winnerId) || room.players[0];
+      awards.push({
+        title: isKo ? '🧠 전설의 기억 조작 마스터 1위' : '🧠 Master Memory Forger #1',
+        player: winner,
+        desc: isKo ? '친구들의 진짜 기억을 간파하고 완벽한 가짜 추억으로 모두를 속였습니다!' : 'Saw through forged memories and tricked everyone with believable fake stories!',
+        reason: isKo ? '진짜 기억 추리와 가짜 추억 조작 점수 합산에서 최종 1위를 차지했습니다.' : 'Scored highest overall across truth-finding and bluff-forging rounds.',
+        icon: '🧠',
         isPrimary: true
       });
     } else if (gameId === 'story-roulette') {

@@ -9,6 +9,7 @@ export interface EditorialSection {
 
 export interface EditorialGuide {
   slug: string;
+  lang?: 'ko' | 'en' | 'ja';
   title: string;
   subtitle: string;
   category: string;
@@ -292,6 +293,92 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
       }
     ],
     relatedGameIds: ['high-noon-duel', 'clicker-clash', 'snake-royale', 'five-sec-rule', 'black-and-white']
+  },
+  {
+    slug: 'best-free-discord-browser-party-games',
+    lang: 'en',
+    title: '21 Best Free Browser Party Games to Play on Discord Voice Chat (No Download)',
+    subtitle: 'Instant multiplayer web games for 2 to 100 friends — just share one room link and start laughing',
+    category: 'English Guide',
+    readMinutes: 5,
+    updatedAt: '2026-12-25',
+    summary: 'Looking for what to play on Discord with friends without installing anything? PartyHub offers 21 free browser-based party games built specifically for voice chat — from social deduction and memory-forging bluffs to frantic reaction duels and drawing games.',
+    sections: [
+      {
+        heading: 'Why Browser Party Games Shine on Discord',
+        paragraphs: [
+          'When your group hops onto a Discord voice call, spending 20 minutes downloading patches or making accounts kills the mood. Browser party games let one host create a room and drop a single 6-character code or link into chat so PC and mobile friends join in seconds.',
+          'Every game on PartyHub is synchronized in real time around Discord voice banter, simultaneous reveals, and snappy countdowns so nobody sits silently waiting for a turn.'
+        ],
+        bullets: [
+          'Zero downloads, zero sign-ups, works on desktop & mobile browsers',
+          'Supports small duos (2 players), core squads (3–8), and large servers (up to 100)',
+          'Available in 8 languages: English, Korean, Japanese, Traditional Chinese, German, Portuguese, Spanish, and French'
+        ]
+      },
+      {
+        heading: 'Top Picks by Group Size & Mood',
+        paragraphs: [
+          'Choose based on your headcount and energy level — mix fast reflex warm-ups with bluffing and storytelling games for an unforgettable voice-call night.'
+        ],
+        bullets: [
+          'Best for Bluffing & Laughter (3–12): Memory Forgers (real vs forged memories), Fake Artist (one-stroke drawing deduction), The Liar Game, and Taboo Talk',
+          'Best for Fast Reflexes (2–30): High Noon Duel (exact 12:00 showdown), Snake Royale, Clicker Clash, and Bomb Party',
+          'Best for Deep Icebreakers (3–50): Balance Debate, Anonymous Exposed, Story Roulette, and Relay Novel',
+          'Best for Big Servers (up to 100): Real-Time Ideal World Cup, Trivia Quiz Show, and Initial Consonant Speed Quiz'
+        ]
+      },
+      {
+        heading: 'How to Start Playing in 10 Seconds',
+        paragraphs: [
+          'Open discordparty.com/?lang=en, pick any game card, enter a nickname, and click Create Room. Paste the invite link into your Discord text channel and press Start as soon as everyone clicks Ready.'
+        ]
+      }
+    ],
+    relatedGameIds: ['memory-forgers', 'high-noon-duel', 'anonymous-exposed', 'fake-artist', 'smart-mafia']
+  },
+  {
+    slug: 'discord-browser-party-games-japanese',
+    lang: 'ja',
+    title: 'Discord通話しながら無料で遊べるブラウザパーティーゲーム21選（インストール不要）',
+    subtitle: '2人から最大100人まで！リンク1つでPC・スマホからすぐ集まれる厳選マルチミニゲーム集',
+    category: '日本語ガイド',
+    readMinutes: 5,
+    updatedAt: '2026-12-25',
+    summary: 'Discordの通話で「今日なにやる？」と迷ったときにおすすめの無料ブラウザパーティーゲームを21種厳選してまとめました。心理戦・お絵描き・早押しクイズ・反射神経バトルまで、登録不要＆リンク共有だけで即スタートできます。',
+    sections: [
+      {
+        heading: 'Discord通話とブラウザゲームが相性抜群な理由',
+        paragraphs: [
+          'ソフトのダウンロードやアカウント登録は一切不要。ホストが部屋を作ってリンクを通話チャンネルに貼るだけで、PC・スマホのどちらからでも数秒で合流できます。',
+          '同時公開や短いカウントダウンが組み込まれているため、無言になりにくく自然とツッコミや笑いが飛び交います。'
+        ],
+        bullets: [
+          '完全無料・インストール不要・会員登録なし',
+          '2人タイマンから大人数サーバー（最大100人）まで対応',
+          '日本語・英語・韓国語など全8言語に対応'
+        ]
+      },
+      {
+        heading: '人数・ジャンル別おすすめピックアップ',
+        paragraphs: [
+          'メンバーの人数とテンションに合わせて、アイスブレイクから爆笑心理戦まで自由に組み合わせて遊べます。'
+        ],
+        bullets: [
+          '心理戦・爆笑ブラフ（3〜12人）：記憶操作団（本物と偽物の黒歴史当て）、偽物画家探し、ライアーゲーム、NGワードバトル',
+          '反射神経・スピード対決（2〜30人）：正午の決闘（12:00早撃ち）、スネークバトルロイヤル、超高速連打バトル、爆弾回し',
+          'トーク・アイスブレイク（3〜50人）：究極のバランス討論、匿名ぶっちゃけ投票、トークルーレット、リレー小説',
+          '大人数サーバー向け（最大100人）：リアルタイム理想のワールドカップ、サバイバル一般常識クイズ'
+        ]
+      },
+      {
+        heading: '遊び方（10秒で開始）',
+        paragraphs: [
+          'discordparty.com/?lang=ja を開き、遊びたいゲームのカードを選んでニックネームを入力し「ルーム作成」を押すだけ。招待リンクをDiscordに共有して全員が準備完了したらスタートです。'
+        ]
+      }
+    ],
+    relatedGameIds: ['memory-forgers', 'high-noon-duel', 'anonymous-exposed', 'fake-artist', 'smart-mafia']
   }
 ];
 

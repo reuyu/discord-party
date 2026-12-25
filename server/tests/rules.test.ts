@@ -239,5 +239,78 @@ try {
     assert.equal(ccTie.status, 'ended');
     assert.equal(ccTie.gameState.winnerId, null);
   });
+  test('Memory forgers draft secrecy, timeout commit, self-vote block, scoring, and leave recovery', () => {
+    const mf = room('memory-forgers', 3, 2);
+    const s = mf.gameState;
+    const prot = s.protagonistId;
+    const others = mf.players.filter((p: any) => p.id !== prot).map((p: any) => p.id);
+    act(mf, prot, 'update_draft', { text: '진짜 임시 초안' });
+    assert.equal(publicState(mf, others[0]).drafts, undefined);
+    assert.equal(publicState(mf, prot).drafts, undefined);
+    act(mf, others[0], 'submit_memory', { text: '가짜 추억 A' });
+    act(mf, others[1], 'submit_memory', { text: '가짜 추억 B' });
+    assert.equal(s.phase, 'writing');
+    now += 35000;
+    advanceClock(mf, io);
+    assert.equal(s.phase, 'interrogation');
+    const hidden = publicState(mf, others[0]);
+    assert.equal(hidden.shuffledEntries[0].authorId, undefined);
+    assert.equal(hidden.shuffledEntries[0].isReal, undefined);
+    const realEntry = s.shuffledEntries.find((e: any) => e.isReal);
+    const fake0 = s.shuffledEntries.find((e: any) => e.authorId === others[0]);
+    // Protagonist cannot vote; forger cannot vote for own fake
+    act(mf, prot, 'vote_memory', { entryId: realEntry.entryId });
+    assert.equal(Object.keys(s.votes).length, 0);
+    act(mf, others[0], 'vote_memory', { entryId: fake0.entryId });
+    assert.equal(Object.keys(s.votes).length, 0);
+    // others[0] guesses real (+100), others[1] gets fooled by fake0 (others[0] +120)
+    act(mf, others[0], 'vote_memory', { entryId: realEntry.entryId });
+    act(mf, others[1], 'vote_memory', { entryId: fake0.entryId });
+    assert.equal(s.phase, 'round_result');
+    assert.equal(s.scores[others[0]], 220);
+    assert.equal(s.scores[prot], 80);
+    act(mf, 'p0', 'next_round');
+    assert.equal(s.phase, 'writing');
+    assert.equal(s.roundIndex, 1);
+    act(mf, 'p0', 'submit_memory', { text: 'r2 p0' });
+    act(mf, 'p1', 'submit_memory', { text: 'r2 p1' });
+    leave(mf, 'p2');
+    assert.equal(s.phase, 'interrogation');
+  });
+  test('Day 4 fixes: taboo dead reporter blocked, worldcup fallback, mafia tie skips execution & night secrecy', () => {
+    const tt = room('taboo-talk', 3);
+    tt.players.forEach((p: any) => {
+      const target = Object.entries(tt.gameState.tabooAssignments).find(([_, c]) => c === p.id)![0];
+      act(tt, p.id, 'submit_custom_taboo', { targetPlayerId: target, word: `word_${p.id}` });
+    });
+    assert.equal(tt.gameState.phase, 'talking');
+    tt.gameState.alivePlayers = ['p0', 'p1']; // p2 eliminated
+    act(tt, 'p2', 'report_taboo', { victimPlayerId: 'p0', word: tt.gameState.userTaboos.p0[0] });
+    assert.equal(tt.gameState.alivePlayers.length, 2);
+
+    const wc = room('worldcup', 2, 4, [{ name: 'only-one' }]);
+    assert.ok(wc.gameState.currentCandidates.length >= 2);
+
+    const sm = room('smart-mafia', 4);
+    const roles = sm.gameState.roles;
+    const mafiaId = Object.keys(roles).find(id => roles[id] === 'mafia')!;
+    const doctorId = Object.keys(roles).find(id => roles[id] === 'doctor')!;
+    act(sm, mafiaId, 'mafia_kill', { targetId: 'p0' });
+    act(sm, doctorId, 'doctor_heal', { targetId: 'p1' });
+    assert.equal(publicState(sm, doctorId).nightActions.mafiaTarget, undefined);
+    assert.equal(publicState(sm, mafiaId).nightActions.doctorTarget, undefined);
+    assert.equal(publicState(sm, mafiaId).nightActions.mafiaTarget, 'p0');
+    now += 30000; advanceClock(sm, io);
+    act(sm, 'p0', 'start_vote_trial');
+    // Force a 2-2 tie in trial voting
+    sm.gameState.alivePlayers = ['p0', 'p1', 'p2', 'p3'];
+    act(sm, 'p0', 'submit_trial_vote', { targetId: 'p1' });
+    act(sm, 'p1', 'submit_trial_vote', { targetId: 'p0' });
+    act(sm, 'p2', 'submit_trial_vote', { targetId: 'p1' });
+    act(sm, 'p3', 'submit_trial_vote', { targetId: 'p0' });
+    assert.equal(sm.gameState.phase, 'day_result');
+    assert.equal(sm.gameState.trialTie, true);
+    assert.equal(sm.gameState.trialTarget, null);
+  });
   console.log(`${passed} rule suites passed.`);
 } finally { Date.now = originalNow; }

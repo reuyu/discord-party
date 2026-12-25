@@ -34,6 +34,7 @@ export class SmartMafiaEngine extends BaseEngine {
       },
       lastNightVictim: null as string | null,
       trialTarget: null as string | null,
+      trialTie: false,
       trialVotes: {} as Record<string, string>, // 1차 지목
       executionVotes: {} as Record<string, 'execute' | 'spare'>, // 단두대 찬반
       lastExecuted: null as string | null,
@@ -130,16 +131,28 @@ export class SmartMafiaEngine extends BaseEngine {
 
         let maxV = 0;
         let candidate = '';
+        let tied = false;
         Object.entries(counts).forEach(([tId, count]) => {
           if (count > maxV) {
             maxV = count;
             candidate = tId;
+            tied = false;
+          } else if (count === maxV && maxV > 0) {
+            tied = true;
           }
         });
 
-        state.trialTarget = candidate;
-        state.phase = 'execution_vote';
-        state.executionVotes = {};
+        if (tied || !candidate) {
+          state.trialTarget = null;
+          state.lastExecuted = null;
+          state.trialTie = true;
+          state.phase = 'day_result';
+        } else {
+          state.trialTarget = candidate;
+          state.trialTie = false;
+          state.phase = 'execution_vote';
+          state.executionVotes = {};
+        }
       }
 
       this.broadcastState(room, io);
@@ -174,6 +187,7 @@ export class SmartMafiaEngine extends BaseEngine {
       state.dayNumber++;
       state.phase = 'night';
       state.trialTarget = null;
+      state.trialTie = false;
       state.trialVotes = {};
       state.executionVotes = {};
       state.timerSec = 30;
@@ -203,7 +217,8 @@ export class SmartMafiaEngine extends BaseEngine {
     const state = room.gameState;
     if (!state) return;
     state.alivePlayers = state.alivePlayers.filter((id: string) => id !== playerId);
-    this.checkWinConditions(room, io);
-    this.broadcastState(room, io);
+    if (!this.checkWinConditions(room, io)) {
+      this.broadcastState(room, io);
+    }
   }
 }

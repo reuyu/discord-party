@@ -52,17 +52,10 @@ export const TabooTalkView: React.FC<Props> = ({ room, myPlayerId }) => {
     socket.emit('game:action', { type: 'change_topic' });
   };
 
-  // 4. 시간 만료 시
-  const handleTimeout = () => {
-    if (isHost && state.phase === 'talking') {
-      socket.emit('game:action', { type: 'timeout_talk' });
-    }
-  };
-
   return (
-    <div className="game-container" style={{ maxWidth: '900px', margin: '0 auto', padding: '20px' }}>
+    <div className="game-container" style={{ maxWidth: '900px', width: '100%', overflowX: 'hidden', margin: '0 auto', padding: '16px 12px', boxSizing: 'border-box' }}>
       {/* 상단 라운드 정보 & 타이머 */}
-      <div className="glass-panel" style={{ padding: '16px 24px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div className="glass-panel" style={{ padding: '16px 20px', marginBottom: '20px', display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
           <span className="badge-pill" style={{ background: '#EC4899', color: '#FFF' }}>
             생존: {state.alivePlayers?.length} / {room.players.length}명 (1회 적발 시 즉사)
@@ -74,34 +67,41 @@ export const TabooTalkView: React.FC<Props> = ({ room, myPlayerId }) => {
           <CountdownTimer
             startedAt={state.startedAt}
             durationSec={state.timeLimitSec || 90}
-            onTimeout={handleTimeout}
           />
         )}
       </div>
 
       {/* 1. 상호 금기어 부여 페이즈 */}
       {state.phase === 'setting' && (
-        <div className="glass-panel" style={{ padding: '36px 24px', textAlign: 'center' }}>
-          <div style={{ fontSize: '3rem', marginBottom: '12px' }}>✍️</div>
-          <h2 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: '8px' }}>
-            {state.round > 1 ? `[라운드 ${state.round}] 추가 금기어를 직접 정해주세요!` : '친구에게 쥐어줄 치명적인 금기어를 직접 정해주세요!'}
+        <div className="glass-panel" style={{ padding: '32px 20px', textAlign: 'center' }}>
+          <div style={{ fontSize: '3rem', marginBottom: '12px' }}>{isAlive ? '✍️' : '👻'}</div>
+          <h2 style={{ fontSize: 'clamp(1.15rem, 3.2vw, 1.4rem)', fontWeight: 800, marginBottom: '8px' }}>
+            {!isAlive
+              ? '관전 중입니다 — 생존자들이 추가 금기어를 설정하고 있습니다!'
+              : state.round > 1
+              ? `[라운드 ${state.round}] 추가 금기어를 직접 정해주세요!`
+              : '친구에게 쥐어줄 치명적인 금기어를 직접 정해주세요!'}
           </h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', marginBottom: '24px' }}>
-            당신이 금기어를 지정할 대상: <strong style={{ color: '#F472B6', fontSize: '1.1rem' }}>{myTargetPlayer?.name || '동료'}</strong>
-          </p>
+          {isAlive && (
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', marginBottom: '20px' }}>
+              당신이 금기어를 지정할 대상: <strong style={{ color: '#F472B6', fontSize: '1.1rem' }}>{myTargetPlayer?.name || '동료'}</strong>
+            </p>
+          )}
 
-          {!hasSubmittedMyTaboo ? (
-            <form onSubmit={handleSubmitTaboo} style={{ maxWidth: '480px', margin: '0 auto', display: 'flex', gap: '8px' }}>
+          {isAlive && (!hasSubmittedMyTaboo ? (
+            <form onSubmit={handleSubmitTaboo} style={{ maxWidth: '480px', margin: '0 auto', display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
               <input
                 type="text"
                 className="input-field"
                 placeholder={`'${myTargetPlayer?.name || '상대방'}' 님이 자주 쓰는 말버릇/단어 입력...`}
                 value={createdTaboo}
-                onChange={(e) => setCreatedTaboo(e.target.value)}
+                onChange={(e) => setCreatedTaboo(e.target.value.slice(0, 30))}
+                maxLength={30}
+                style={{ flex: '1 1 220px' }}
                 autoFocus
                 required
               />
-              <button type="submit" className="btn btn-primary" style={{ padding: '0 24px', background: '#EC4899', borderColor: '#EC4899' }}>
+              <button type="submit" className="btn btn-primary" style={{ padding: '10px 24px', background: '#EC4899', borderColor: '#EC4899' }}>
                 <Send size={18} />
                 <span>지정 완료</span>
               </button>
@@ -111,7 +111,10 @@ export const TabooTalkView: React.FC<Props> = ({ room, myPlayerId }) => {
               <Check size={20} />
               <span>금기어 지정을 완료했습니다! 다른 참가자들이 지정을 마칠 때까지 대기하세요...</span>
             </div>
-          )}
+          ))}
+          <div style={{ marginTop: '18px', fontSize: '0.9rem', color: '#FBCFE8', fontWeight: 700 }}>
+            지정 완료: {Object.keys(state.currentRoundSubmissions || {}).length} / {state.alivePlayers?.length || 0}명
+          </div>
         </div>
       )}
 

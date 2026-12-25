@@ -5,6 +5,7 @@ import { socket } from '../../socket';
 import { sounds } from '../../utils/audio';
 import { RefreshCw, Crown } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { getLocalizedGame } from '../../../../shared/gamesData';
 
 interface Props {
   room: Room;
@@ -12,7 +13,7 @@ interface Props {
 }
 
 export const WorldcupView: React.FC<Props> = ({ room, myPlayerId }) => {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const state = room.gameState;
   if (!state) return null;
 
@@ -47,14 +48,14 @@ export const WorldcupView: React.FC<Props> = ({ room, myPlayerId }) => {
   const allVoted = Object.keys(state.votes || {}).length === room.players.length;
 
   return (
-    <div className="game-container" style={{ maxWidth: '950px', margin: '0 auto', padding: '20px', textAlign: 'center' }}>
+    <div className="game-container" style={{ maxWidth: '950px', width: '100%', overflowX: 'hidden', margin: '0 auto', padding: '16px 12px', textAlign: 'center', boxSizing: 'border-box' }}>
       {/* 상단 라운드 정보 */}
-      <div className="glass-panel" style={{ padding: '16px 24px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div>
+      <div className="glass-panel" style={{ padding: '16px 20px', marginBottom: '20px', display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ textAlign: 'left' }}>
           <span className="badge-pill" style={{ background: '#EC4899', color: '#FFF' }}>
             {state.totalRoundName} ({state.matchIndex + 1} / {state.totalMatchesInRound})
           </span>
-          <h3 style={{ marginTop: '6px', fontSize: '1.2rem', fontWeight: 800 }}>🏆 {t('worldcup') || 'World Cup'}</h3>
+          <h3 style={{ marginTop: '6px', fontSize: '1.2rem', fontWeight: 800 }}>{getLocalizedGame(room.gameInfo, language).title}</h3>
         </div>
 
         <div style={{ color: '#FBBF24', fontWeight: 800, fontSize: '0.95rem' }}>
@@ -63,8 +64,13 @@ export const WorldcupView: React.FC<Props> = ({ room, myPlayerId }) => {
       </div>
 
       <p style={{ marginBottom: 16 }}>전원 투표 후 다수 득표자를 확정합니다. 동점일 때만 방장이 선택합니다.</p>
+      {!isHost && allVoted && (
+        <p style={{ marginBottom: 14, color: '#C4B5FD', fontWeight: 700, fontSize: '0.92rem' }}>
+          👑 전원 투표 완료! 방장이 결과를 확정하기를 기다리는 중...
+        </p>
+      )}
       {/* 1:1 후보 매치업 카드 */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '24px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px', marginBottom: '24px' }}>
         {/* 후보 A */}
         <div
           className="glass-panel"
@@ -76,7 +82,7 @@ export const WorldcupView: React.FC<Props> = ({ room, myPlayerId }) => {
           }}
         >
           <div style={{ width: '100%', height: '240px', borderRadius: '14px', overflow: 'hidden', marginBottom: '14px', background: '#000' }}>
-            <img src={candA?.image} alt={candA?.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            <img src={candA?.image} alt={candA?.name} onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/images/worldcup_thumb.jpg'; }} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           </div>
 
           <h2 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '12px' }}>{candA?.name}</h2>
@@ -121,7 +127,7 @@ export const WorldcupView: React.FC<Props> = ({ room, myPlayerId }) => {
           }}
         >
           <div style={{ width: '100%', height: '240px', borderRadius: '14px', overflow: 'hidden', marginBottom: '14px', background: '#000' }}>
-            <img src={candB?.image} alt={candB?.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            <img src={candB?.image} alt={candB?.name} onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/images/worldcup_thumb.jpg'; }} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           </div>
 
           <h2 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '12px' }}>{candB?.name}</h2>

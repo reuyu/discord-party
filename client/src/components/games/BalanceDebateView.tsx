@@ -6,6 +6,7 @@ import { CountdownTimer } from '../common/CountdownTimer';
 import { sounds } from '../../utils/audio';
 import { RefreshCw, Trophy, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { getLocalizedGame } from '../../../../shared/gamesData';
 
 interface Props {
   room: Room;
@@ -13,7 +14,7 @@ interface Props {
 }
 
 export const BalanceDebateView: React.FC<Props> = ({ room, myPlayerId }) => {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const state = room.gameState;
   if (!state) return null;
 
@@ -78,7 +79,7 @@ export const BalanceDebateView: React.FC<Props> = ({ room, myPlayerId }) => {
           <span className="badge-pill" style={{ background: '#8B5CF6', color: '#FFF' }}>
             {t('inGameRound', { current: state.roundIndex + 1, total: state.totalRounds })}
           </span>
-          <h3 style={{ marginTop: '6px', fontSize: '1.2rem', fontWeight: 800 }}>⚖️ {t('balanceDebate') || 'Balance Debate'}</h3>
+          <h3 style={{ marginTop: '6px', fontSize: '1.2rem', fontWeight: 800 }}>{getLocalizedGame(room.gameInfo, language).title}</h3>
         </div>
 
         {(state.phase === 'debate' || state.phase === 'vote2') && (

@@ -17,8 +17,14 @@ export function publicState(room: Room, playerId: string): any {
       break;
     case 'smart-mafia':
       if (!ended) {
-        s.roles = Object.fromEntries(Object.entries(s.roles).filter(([id, role]) => id === playerId || (s.roles[playerId] === 'mafia' && role === 'mafia')));
-        s.nightActions = { policeResults: own(s.nightActions.policeResults), policeTarget: s.roles[playerId] === 'police' ? s.nightActions.policeTarget : undefined };
+        const myRole = s.roles[playerId];
+        s.roles = Object.fromEntries(Object.entries(s.roles).filter(([id, role]) => id === playerId || (myRole === 'mafia' && role === 'mafia')));
+        s.nightActions = {
+          policeResults: own(s.nightActions.policeResults),
+          policeTarget: myRole === 'police' ? s.nightActions.policeTarget : undefined,
+          mafiaTarget: myRole === 'mafia' ? s.nightActions.mafiaTarget : undefined,
+          doctorTarget: myRole === 'doctor' ? s.nightActions.doctorTarget : undefined
+        };
       }
       break;
     case 'fake-artist':
@@ -39,6 +45,22 @@ export function publicState(room: Room, playerId: string): any {
     case 'anonymous-exposed':
       delete s.drafts;
       s.submissions = submitted(s.submissions);
+      break;
+    case 'memory-forgers':
+      delete s.drafts;
+      delete s.prompts;
+      if (!ended) {
+        if (s.phase === 'writing') {
+          s.submissions = submitted(s.submissions);
+        } else if (s.phase === 'interrogation') {
+          s.votes = submitted(s.votes);
+          s.shuffledEntries = (s.shuffledEntries || []).map((e: any) => ({
+            entryId: e.entryId,
+            text: e.text,
+            isMine: e.authorId === playerId
+          }));
+        }
+      }
       break;
     case 'chosung-quiz':
       if (s.phase === 'guessing' && s.presenterId !== playerId) delete s.answer;

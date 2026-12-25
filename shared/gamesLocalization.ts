@@ -1561,6 +1561,86 @@ export const GAME_TRANSLATIONS: Record<string, Partial<Record<SupportedLanguage,
       ],
       tags: []
     }
+  },
+
+  'memory-forgers': {
+    en: {
+      title: '🧠 Memory Forgers: Fake Memories Battle',
+      subtitle: '1 real wild memory vs forged lies! Can your friends spot the truth?',
+      description: 'Each round, one protagonist writes a real bizarre memory while everyone else forges convincing fake memories in 35 seconds. All stories reveal simultaneously for voice interrogation and voting!',
+      rulesOverview: [
+        'One player becomes the protagonist each round and submits a real memory matching the prompt.',
+        'Everyone else has 35 seconds to forge a believable fake memory pretending to be the protagonist.',
+        'All memories reveal together: interrogate the protagonist over voice, vote for the truth, and score points for fooling friends.'
+      ],
+      tags: ['Bluffing', 'Storytelling', 'Hidden Facets', 'Voice Chat']
+    },
+    ja: {
+      title: '🧠 記憶操作団：ない思い出バトル',
+      subtitle: '本物の黒歴史1つと偽造された思い出！どれが本物か見抜けるか？',
+      description: '毎ラウンド1人の主人公が本当の不思議な思い出を書き、他のメンバーは35秒で主人公になりきって偽の思い出を捏造します。同時公開後のボイス尋問と投票で真実を暴こう！',
+      rulesOverview: [
+        '毎ラウンド1人が主人公になり、お題に合う本当の思い出を1つ入力します。',
+        '他の全員は35秒以内に主人公になりきって本物らしい偽の思い出を作ります。',
+        '全員の記憶が同時公開されたら、通話で追及して本物に投票し、騙した分だけ得点獲得！'
+      ],
+      tags: ['心理戦', 'ブラフ', '黒歴史', 'ボイス必須']
+    },
+    'zh-TW': {
+      title: '🧠 記憶篡改團：假回憶對決',
+      subtitle: '1 個真實糗事 vs 偽造的假回憶！誰能看穿真相？',
+      description: '每輪 1 名主角寫下真實的離奇回憶，其他人要在 35 秒內假裝成主角編造超像真的假回憶。同步公開後開麥詰問並投票找出真相！',
+      rulesOverview: [
+        '每輪 1 名玩家擔任主角，依題目寫下 1 段真實經歷。',
+        '其他玩家在 35 秒內假裝主角編造足以亂真的假回憶。',
+        '所有回憶匿名同步公開後進行語音追問與投票，成功騙人或猜中真相皆可得分。'
+      ],
+      tags: ['心理戰', '吹牛', '黑歷史', '語音推薦']
+    },
+    de: {
+      title: '🧠 Erinnerungsfälscher',
+      subtitle: '1 echte Geschichte gegen erfundene Lügen! Wer erkennt die Wahrheit?',
+      description: 'Jede Runde schreibt ein Protagonist eine echte verrückte Erinnerung, während alle anderen in 35 Sekunden glaubwürdige Fälschungen erfinden. Danach folgt gemeinsames Verhör und Voting!',
+      rulesOverview: [
+        'Ein Spieler ist Protagonist und reicht eine echte Erinnerung zum Thema ein.',
+        'Alle anderen fälschen in 35 Sekunden eine glaubwürdige Erinnerung aus Sicht des Protagonisten.',
+        'Nach der gleichzeitigen Enthüllung wird im Voice-Chat nachgehakt und abgestimmt.'
+      ],
+      tags: ['Bluffen', 'Storytelling', 'Party', 'Voice-Chat']
+    },
+    pt: {
+      title: '🧠 Falsificadores de Memórias',
+      subtitle: '1 história real contra memórias falsas! Quem descobre a verdade?',
+      description: 'A cada rodada, um protagonista escreve uma memória real bizarra enquanto os amigos inventam lembranças falsas em 35 segundos. Depois todos interrogam por voz e votam!',
+      rulesOverview: [
+        'Um jogador é o protagonista e envia uma memória real para o tema.',
+        'Os demais têm 35 segundos para forjar uma memória falsa fingindo ser o protagonista.',
+        'Todas as histórias aparecem juntas: interrogue no chat de voz e vote na verdadeira.'
+      ],
+      tags: ['Blefe', 'Histórias', 'Festa', 'Chat de Voz']
+    },
+    es: {
+      title: '🧠 Falsificadores de Recuerdos',
+      subtitle: '¡1 recuerdo real contra mentiras inventadas! ¿Quién acierta?',
+      description: 'En cada ronda un protagonista escribe un recuerdo real y los demás inventan recuerdos falsos creíbles en 35 segundos. ¡Se revelan juntos para interrogar por voz y votar!',
+      rulesOverview: [
+        'Un jugador es protagonista y escribe un recuerdo real según el tema.',
+        'Los demás tienen 35 segundos para inventar un recuerdo falso haciéndose pasar por él.',
+        'Todos los relatos se revelan a la vez: interroga en voz y vota el verdadero.'
+      ],
+      tags: ['Engaño', 'Historias', 'Fiesta', 'Voz Recomendada']
+    },
+    fr: {
+      title: '🧠 Faussaires de Souvenirs',
+      subtitle: '1 vrai souvenir contre des mensonges crédibles ! Qui verra clair ?',
+      description: 'À chaque manche, un protagoniste écrit un vrai souvenir insolite tandis que les autres inventent de faux souvenirs en 35 secondes. Révélation simultanée, interrogatoire vocal et vote !',
+      rulesOverview: [
+        'Un joueur est le protagoniste et partage un vrai souvenir lié au thème.',
+        'Les autres ont 35 secondes pour forger un faux souvenir en se faisant passer pour lui.',
+        'Tous les textes s’affichent ensemble : interrogez en vocal et votez pour le vrai.'
+      ],
+      tags: ['Bluff', 'Anecdotes', 'Soirée', 'Vocal']
+    }
   }
   
 };

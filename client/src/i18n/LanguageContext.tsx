@@ -16,6 +16,13 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 function detectInitialLanguage(): SupportedLanguage {
   try {
+    const urlLang = new URLSearchParams(window.location.search).get('lang') as SupportedLanguage | null;
+    if (urlLang && translations[urlLang]) {
+      return urlLang;
+    }
+  } catch {}
+
+  try {
     const saved = localStorage.getItem('partyhub_lang') as SupportedLanguage;
     if (saved && translations[saved]) {
       return saved;

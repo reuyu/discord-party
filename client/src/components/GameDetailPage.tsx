@@ -21,21 +21,24 @@ export const GameDetailPage: React.FC<GameDetailPageProps> = ({
   onPlayGame
 }) => {
   const { language, t } = useLanguage();
+  const isKo = language === 'ko';
+  const isJa = language === 'ja';
   const baseGame = INITIAL_GAMES.find(g => g.id === gameId);
-  const guide = getGameGuide(gameId);
+  const guide = isKo ? getGameGuide(gameId) : null;
 
   useEffect(() => {
     window.scrollTo(0, 0);
     if (baseGame) {
       const loc = getLocalizedGame(baseGame, language);
-      const pageTitle = `${loc.title} 규칙·공략·플레이 가이드 - PartyHub`;
+      const suffix = isKo ? '규칙·공략·플레이 가이드' : isJa ? 'ルール＆遊び方ガイド' : 'Rules & Play Guide';
+      const pageTitle = `${loc.title} ${suffix} - PartyHub`;
       document.title = pageTitle;
       trackPageView(`/games/${gameId}`, pageTitle);
       trackEvent('game_guide_view', { game_id: gameId, language });
     } else {
-      document.title = '게임을 찾을 수 없습니다 - PartyHub';
+      document.title = isKo ? '게임을 찾을 수 없습니다 - PartyHub' : 'Game Not Found - PartyHub';
     }
-  }, [gameId, baseGame, language]);
+  }, [gameId, baseGame, language, isKo, isJa]);
 
   if (!baseGame) {
     return (
@@ -148,7 +151,7 @@ export const GameDetailPage: React.FC<GameDetailPageProps> = ({
           <section style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-glass)', borderRadius: '14px', padding: '20px' }}>
             <h2 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#E2E8F0', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Target size={18} color="#818CF8" />
-              <span>게임 소개 및 핵심 목표</span>
+              <span>{isKo ? '게임 소개 및 핵심 목표' : isJa ? 'ゲーム紹介＆目的' : 'Overview & Goal'}</span>
             </h2>
             <p style={{ color: 'var(--text-secondary)', lineHeight: 1.75, marginBottom: guide ? '12px' : 0 }}>
               {localized.description}
@@ -164,7 +167,7 @@ export const GameDetailPage: React.FC<GameDetailPageProps> = ({
           <section>
             <h2 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#E2E8F0', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
               <BookOpen size={18} color="#38BDF8" />
-              <span>단계별 진행 규칙</span>
+              <span>{isKo ? '단계별 진행 규칙' : isJa ? '基本ルール' : 'How to Play'}</span>
             </h2>
             <ol style={{ paddingLeft: '22px', display: 'flex', flexDirection: 'column', gap: '10px', color: 'var(--text-secondary)', lineHeight: 1.7 }}>
               {(guide ? guide.steps : (localized.rulesOverview || [])).map((step, idx) => (
@@ -220,7 +223,7 @@ export const GameDetailPage: React.FC<GameDetailPageProps> = ({
           {relatedGames.length > 0 && (
             <section style={{ borderTop: '1px solid var(--border-glass)', paddingTop: '20px' }}>
               <h2 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#E2E8F0', marginBottom: '12px' }}>
-                함께 즐기기 좋은 추천 게임
+                {isKo ? '함께 즐기기 좋은 추천 게임' : isJa ? 'あわせておすすめ' : 'More Recommended Games'}
               </h2>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px' }}>
                 {relatedGames.map(rg => {

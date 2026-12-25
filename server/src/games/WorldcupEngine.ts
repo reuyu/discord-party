@@ -7,7 +7,7 @@ import { REAL_DEFAULT_PACKS } from '../../../shared/defaultPacks';
 export class WorldcupEngine extends BaseEngine {
   onStart(room: Room, customPackData?: any): any {
     const defaultData = REAL_DEFAULT_PACKS['worldcup']?.[0]?.data || [];
-    const items = customPackData?.length ? customPackData : defaultData;
+    const items = customPackData?.length >= 2 ? customPackData : defaultData;
 
     // 토너먼트 크기 설정 (8강, 16강, 32강 등)
     let tournamentSize = Number(room.settings.extraOptions?.tournamentSize || room.settings.rounds || 8);

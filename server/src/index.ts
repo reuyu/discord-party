@@ -12,7 +12,7 @@ import { publicRoom, publicState } from './games/PublicState';
 import { advanceClock, dispatchAction, handleDeparture } from './games/GameRuntime';
 
 import { DataStore } from './DataStore';
-import { buildSitemapXml, renderSeoPage } from './seoRenderer';
+import { buildLlmsTxt, buildSitemapXml, renderSeoPage } from './seoRenderer';
 
 const app = express();
 const server = http.createServer(app);
@@ -386,6 +386,14 @@ app.get('/robots.txt', (req, res) => {
   res.send('User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /socket.io/\n\nSitemap: https://www.discordparty.com/sitemap.xml\n');
 });
 
+app.get('/llms.txt', (req, res) => {
+  res.set({
+    'Content-Type': 'text/plain; charset=utf-8',
+    'Cache-Control': 'public, max-age=3600'
+  });
+  res.send(buildLlmsTxt());
+});
+
 app.get('/sitemap.xml', (req, res) => {
   res.type('application/xml');
   res.send(buildSitemapXml());
@@ -403,7 +411,8 @@ app.get('*', (req, res, next) => {
   }
 
   const rawHtml = require('fs').readFileSync(indexPath, 'utf-8');
-  const rendered = renderSeoPage(rawHtml, req.path);
+  const langParam = typeof req.query.lang === 'string' ? req.query.lang : '';
+  const rendered = renderSeoPage(rawHtml, req.path, langParam);
   if (rendered) {
     return res.status(rendered.status).type('text/html; charset=utf-8').send(rendered.html);
   }

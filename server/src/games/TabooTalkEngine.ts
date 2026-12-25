@@ -43,13 +43,14 @@ export class TabooTalkEngine extends BaseEngine {
 
     // 1. 유저가 지정 상대방의 금기어 작성 제출
     if (action.type === 'submit_custom_taboo' && state.phase === 'setting') {
-      const word = (action.payload.word || '').trim();
+      const word = (action.payload.word || '').trim().slice(0, 30);
       const targetId = action.payload.targetPlayerId;
       if (!word || !targetId || !state.alivePlayers.includes(playerId) || state.tabooAssignments[targetId] !== playerId || state.currentRoundSubmissions[playerId]) return;
 
       if (!state.userTaboos[targetId]) {
         state.userTaboos[targetId] = [];
       }
+      if (state.userTaboos[targetId].some((t: string) => t.toLowerCase() === word.toLowerCase())) return;
       state.userTaboos[targetId].push(word);
       state.currentRoundSubmissions[playerId] = word;
 
@@ -69,7 +70,7 @@ export class TabooTalkEngine extends BaseEngine {
     if (action.type === 'report_taboo' && state.phase === 'talking') {
       const victimId = action.payload.victimPlayerId;
       const reportedWord = (action.payload.word || '').trim();
-      if (!victimId || victimId === playerId || !state.alivePlayers.includes(victimId)) return;
+      if (!state.alivePlayers.includes(playerId) || !victimId || victimId === playerId || !state.alivePlayers.includes(victimId)) return;
 
       const victimTaboos = state.userTaboos[victimId] || [];
       const matched = victimTaboos.find((t: string) => t.toLowerCase() === reportedWord.toLowerCase());

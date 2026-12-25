@@ -15,23 +15,29 @@ interface GuidesPageProps {
 
 export const GuidesPage: React.FC<GuidesPageProps> = ({ slug, onGoHome, onNavigate }) => {
   const { language } = useLanguage();
+  const isKo = language === 'ko';
+  const isJa = language === 'ja';
   const article = slug ? getEditorialGuide(slug) : null;
 
   useEffect(() => {
     window.scrollTo(0, 0);
     if (article) {
-      const title = `${article.title} - PartyHub 가이드`;
+      const title = `${article.title} - PartyHub`;
       document.title = title;
       trackPageView(`/guides/${article.slug}`, title);
       trackEvent('guide_article_view', { slug: article.slug, language });
     } else if (slug) {
-      document.title = '가이드를 찾을 수 없습니다 - PartyHub';
+      document.title = isKo ? '가이드를 찾을 수 없습니다 - PartyHub' : 'Guide Not Found - PartyHub';
     } else {
-      const title = '디스코드 파티게임 가이드 & 공략 모음 - PartyHub';
+      const title = isJa
+        ? 'Discord パーティーゲーム ガイド＆攻略 - PartyHub'
+        : isKo
+        ? '디스코드 파티게임 가이드 & 공략 모음 - PartyHub'
+        : 'Discord Party Game Guides & Tips - PartyHub';
       document.title = title;
       trackPageView('/guides', title);
     }
-  }, [slug, article, language]);
+  }, [slug, article, language, isKo, isJa]);
 
   const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     e.preventDefault();
@@ -60,12 +66,12 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({ slug, onGoHome, onNaviga
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             <button className="btn btn-secondary" onClick={onGoHome}>
               <ArrowLeft size={16} />
-              <span>메인 로비</span>
+              <span>{isJa ? 'ロビーへ' : isKo ? '메인 로비' : 'Lobby'}</span>
             </button>
             {article && (
               <a href="/guides" className="btn btn-secondary" onClick={(e) => handleLink(e, '/guides')}>
                 <BookOpen size={16} />
-                <span>가이드 목록</span>
+                <span>{isJa ? 'ガイド一覧' : isKo ? '가이드 목록' : 'All Guides'}</span>
               </a>
             )}
           </div>
@@ -156,11 +162,15 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({ slug, onGoHome, onNaviga
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px', color: '#818CF8' }}>
                 <BookOpen size={26} />
                 <h1 style={{ fontSize: 'clamp(1.45rem, 3vw, 1.9rem)', fontWeight: 900, color: '#FFF' }}>
-                  디스코드 파티게임 가이드 & 공략
+                  {isJa ? 'Discord パーティーゲーム ガイド＆攻略' : isKo ? '디스코드 파티게임 가이드 & 공략' : 'Discord Party Game Guides & Tips'}
                 </h1>
               </div>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7 }}>
-                인원수별 추천 게임부터 추리 게임 필승 전략, 커스텀 팩 제작 매뉴얼, 음성방 활용 팁까지 PartyHub가 직접 정리한 실전 가이드를 모아뒀습니다.
+                {isJa
+                  ? '人数別のおすすめゲームやボイス通話で盛り上がるコツをまとめたPartyHub公式ガイドです。'
+                  : isKo
+                  ? '인원수별 추천 게임부터 추리 게임 필승 전략, 커스텀 팩 제작 매뉴얼, 음성방 활용 팁까지 PartyHub가 직접 정리한 실전 가이드를 모아뒀습니다.'
+                  : 'Group-size recommendations, bluffing tips, and quick-start guides for all PartyHub Discord browser games.'}
               </p>
             </section>
 
@@ -202,7 +212,7 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({ slug, onGoHome, onNaviga
 
             <section className="glass-panel" style={{ padding: '26px' }}>
               <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#FFF', marginBottom: '14px' }}>
-                🎮 전체 {INITIAL_GAMES.length}종 게임별 규칙·공략 사전
+                {isJa ? `🎮 全${INITIAL_GAMES.length}ゲーム ルール＆攻略一覧` : isKo ? `🎮 전체 ${INITIAL_GAMES.length}종 게임별 규칙·공략 사전` : `🎮 All ${INITIAL_GAMES.length} Game Guides`}
               </h2>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '12px' }}>
                 {INITIAL_GAMES.map(g => {
