@@ -103,11 +103,121 @@ const HOME_COPY: Record<SupportedLanguage, { title: string; description: string;
   }
 };
 
-const GAME_PAGE_LABELS: Record<'ko' | 'en' | 'ja', { titleSuffix: string; overview: string; steps: string; players: string; duration: string; related: string; playCta: string }> = {
-  ko: { titleSuffix: '규칙·공략·플레이 가이드', overview: '게임 소개 및 핵심 목표', steps: '단계별 진행 규칙', players: '권장 인원', duration: '예상 플레이 시간', related: '함께 즐기기 좋은 추천 게임', playCta: '방 만들고 바로 플레이' },
-  en: { titleSuffix: 'Rules & Play Guide', overview: 'Overview & Goal', steps: 'How to Play', players: 'Players', duration: 'Estimated Time', related: 'More Recommended Games', playCta: 'Create Room & Play' },
-  ja: { titleSuffix: 'ルール＆遊び方ガイド', overview: 'ゲーム紹介＆目的', steps: '基本ルール', players: '推奨人数', duration: 'プレイ目安', related: 'あわせておすすめ', playCta: 'ルームを作って遊ぶ' }
+const GAME_PAGE_LABELS: Record<SupportedLanguage, { titleSuffix: string; overview: string; steps: string; players: string; duration: string; related: string; playCta: string; notFoundTitle: string; notFoundDesc: string; backLobby: string }> = {
+  ko: { titleSuffix: '규칙·공략·플레이 가이드', overview: '게임 소개 및 핵심 목표', steps: '단계별 진행 규칙', players: '권장 인원', duration: '예상 플레이 시간', related: '함께 즐기기 좋은 추천 게임', playCta: '방 만들고 바로 플레이', notFoundTitle: '게임을 찾을 수 없습니다', notFoundDesc: '요청하신 게임 페이지가 존재하지 않습니다.', backLobby: 'PartyHub 메인 로비로 돌아가기' },
+  en: { titleSuffix: 'Rules & Play Guide', overview: 'Overview & Goal', steps: 'How to Play', players: 'Players', duration: 'Estimated Time', related: 'More Recommended Games', playCta: 'Create Room & Play', notFoundTitle: 'Game Not Found', notFoundDesc: 'The requested game page does not exist.', backLobby: 'Back to PartyHub Lobby' },
+  ja: { titleSuffix: 'ルール＆遊び方ガイド', overview: 'ゲーム紹介＆目的', steps: '基本ルール', players: '推奨人数', duration: 'プレイ目安', related: 'あわせておすすめ', playCta: 'ルームを作って遊ぶ', notFoundTitle: 'ゲームが見つかりません', notFoundDesc: 'リクエストされたゲームページは存在しません。', backLobby: 'PartyHubロビーへ戻る' },
+  'zh-TW': { titleSuffix: '規則與玩法指南', overview: '遊戲介紹與目標', steps: '基本規則', players: '建議人數', duration: '預估時間', related: '更多推薦遊戲', playCta: '建立房間立即遊玩', notFoundTitle: '找不到遊戲', notFoundDesc: '找不到您請求的遊戲頁面。', backLobby: '返回 PartyHub 大廳' },
+  de: { titleSuffix: 'Regeln & Spielanleitung', overview: 'Überblick & Ziel', steps: 'So wird gespielt', players: 'Spieler', duration: 'Geschätzte Dauer', related: 'Weitere empfohlene Spiele', playCta: 'Raum erstellen & spielen', notFoundTitle: 'Spiel nicht gefunden', notFoundDesc: 'Die angeforderte Spielseite existiert nicht.', backLobby: 'Zurück zur PartyHub-Lobby' },
+  pt: { titleSuffix: 'Regras e Guia de Jogo', overview: 'Visão Geral e Objetivo', steps: 'Como Jogar', players: 'Jogadores', duration: 'Tempo Estimado', related: 'Mais Jogos Recomendados', playCta: 'Criar Sala e Jogar', notFoundTitle: 'Jogo não encontrado', notFoundDesc: 'A página do jogo solicitada não existe.', backLobby: 'Voltar ao Lobby PartyHub' },
+  es: { titleSuffix: 'Reglas y Guía de Juego', overview: 'Resumen y Objetivo', steps: 'Cómo Jugar', players: 'Jugadores', duration: 'Tiempo Estimado', related: 'Más Juegos Recomendados', playCta: 'Crear Sala y Jugar', notFoundTitle: 'Juego no encontrado', notFoundDesc: 'La página del juego solicitada no existe.', backLobby: 'Volver al Lobby PartyHub' },
+  fr: { titleSuffix: 'Règles et Guide de Jeu', overview: 'Présentation & Objectif', steps: 'Comment Jouer', players: 'Joueurs', duration: 'Durée Estimée', related: 'Autres Jeux Recommandés', playCta: 'Créer un salon et jouer', notFoundTitle: 'Jeu introuvable', notFoundDesc: 'La page de jeu demandée n’existe pas.', backLobby: 'Retour au Lobby PartyHub' }
 };
+
+const GUIDES_HUB_COPY: Record<SupportedLanguage, { title: string; description: string; h1: string; allGamesHeading: string; relatedHeading: string; notFoundTitle: string; notFoundDesc: string; backGuides: string }> = {
+  ko: {
+    title: '디스코드 파티게임 가이드 & 공략 모음 - PartyHub',
+    description: '인원수별 디스코드 파티게임 추천, 아이스브레이킹 진행 팁, 라이어 게임·마피아·가짜 화가 심리전 공략, 커스텀 팩 제작 매뉴얼까지 한곳에서 확인하세요.',
+    h1: '디스코드 파티게임 가이드 &amp; 공략 모음',
+    allGamesHeading: `전체 ${INITIAL_GAMES.length}종 게임별 상세 규칙 사전`,
+    relatedHeading: '관련 게임',
+    notFoundTitle: '가이드를 찾을 수 없습니다',
+    notFoundDesc: '요청하신 가이드 페이지가 존재하지 않습니다.',
+    backGuides: '전체 가이드 목록으로 돌아가기'
+  },
+  en: {
+    title: 'Discord Party Game Guides & Tips - PartyHub',
+    description: `Strategy guides, rules, and group-size recommendations for all ${INITIAL_GAMES.length} free browser party games on Discord.`,
+    h1: 'Discord Party Game Guides &amp; Tips',
+    allGamesHeading: `All ${INITIAL_GAMES.length} Game Guides`,
+    relatedHeading: 'Related Games',
+    notFoundTitle: 'Guide Not Found',
+    notFoundDesc: 'The requested guide does not exist.',
+    backGuides: 'Back to All Guides'
+  },
+  ja: {
+    title: 'Discord パーティーゲーム ガイド＆攻略 - PartyHub',
+    description: `Discord通話で遊べる${INITIAL_GAMES.length}種のブラウザパーティーゲームのルール・攻略・おすすめガイド。`,
+    h1: 'Discord パーティーゲーム ガイド',
+    allGamesHeading: `全${INITIAL_GAMES.length}ゲーム一覧`,
+    relatedHeading: '関連ゲーム',
+    notFoundTitle: 'ガイドが見つかりません',
+    notFoundDesc: 'リクエストされたガイドは存在しません。',
+    backGuides: 'ガイド一覧へ戻る'
+  },
+  'zh-TW': {
+    title: 'Discord 派對遊戲指南與攻略 - PartyHub',
+    description: `收錄 ${INITIAL_GAMES.length} 款 Discord 語音網頁派對遊戲的規則說明、人數推薦與進階攻略。`,
+    h1: 'Discord 派對遊戲指南與攻略',
+    allGamesHeading: `全部 ${INITIAL_GAMES.length} 款遊戲規則`,
+    relatedHeading: '相關遊戲',
+    notFoundTitle: '找不到指南',
+    notFoundDesc: '找不到您請求的指南頁面。',
+    backGuides: '返回全部指南'
+  },
+  de: {
+    title: 'Discord Partyspiele Guides & Tipps - PartyHub',
+    description: `Regeln, Strategien und Gruppen-Empfehlungen für alle ${INITIAL_GAMES.length} kostenlosen Discord-Browser-Partyspiele.`,
+    h1: 'Discord Partyspiele Guides &amp; Tipps',
+    allGamesHeading: `Alle ${INITIAL_GAMES.length} Spielanleitungen`,
+    relatedHeading: 'Verwandte Spiele',
+    notFoundTitle: 'Guide nicht gefunden',
+    notFoundDesc: 'Der angeforderte Guide existiert nicht.',
+    backGuides: 'Zurück zu allen Guides'
+  },
+  pt: {
+    title: 'Guias e Dicas de Jogos de Festa para Discord - PartyHub',
+    description: `Regras, estratégias e recomendações por número de jogadores para todos os ${INITIAL_GAMES.length} jogos de navegador no Discord.`,
+    h1: 'Guias e Dicas de Jogos para Discord',
+    allGamesHeading: `Todos os ${INITIAL_GAMES.length} Guias de Jogos`,
+    relatedHeading: 'Jogos Relacionados',
+    notFoundTitle: 'Guia não encontrado',
+    notFoundDesc: 'O guia solicitado não existe.',
+    backGuides: 'Voltar para todos os guias'
+  },
+  es: {
+    title: 'Guías y Consejos de Juegos de Fiesta para Discord - PartyHub',
+    description: `Reglas, estrategias y recomendaciones por grupo para los ${INITIAL_GAMES.length} juegos gratis de navegador en Discord.`,
+    h1: 'Guías y Consejos de Juegos para Discord',
+    allGamesHeading: `Las ${INITIAL_GAMES.length} Guías de Juegos`,
+    relatedHeading: 'Juegos Relacionados',
+    notFoundTitle: 'Guía no encontrada',
+    notFoundDesc: 'La guía solicitada no existe.',
+    backGuides: 'Volver a todas las guías'
+  },
+  fr: {
+    title: 'Guides et Astuces Jeux de Soirée Discord - PartyHub',
+    description: `Règles, stratégies et conseils par taille de groupe pour les ${INITIAL_GAMES.length} jeux gratuits sur navigateur pour Discord.`,
+    h1: 'Guides et Astuces Jeux Discord',
+    allGamesHeading: `Les ${INITIAL_GAMES.length} Guides de Jeux`,
+    relatedHeading: 'Jeux Associés',
+    notFoundTitle: 'Guide introuvable',
+    notFoundDesc: 'Le guide demandé n’existe pas.',
+    backGuides: 'Retour à tous les guides'
+  }
+};
+
+const NAV_LABELS: Record<SupportedLanguage, { aria: string; lobby: string; guides: string; about: string; privacy: string; terms: string }> = {
+  ko: { aria: '사이트 안내', lobby: '메인 로비', guides: '게임 가이드 & 공략', about: 'PartyHub 소개', privacy: '개인정보처리방침', terms: '이용약관' },
+  en: { aria: 'Site navigation', lobby: 'Lobby', guides: 'Guides', about: 'About', privacy: 'Privacy Policy', terms: 'Terms' },
+  ja: { aria: 'サイト案内', lobby: 'ロビー', guides: 'ガイド', about: 'PartyHubについて', privacy: 'プライバシー', terms: '利用規約' },
+  'zh-TW': { aria: '網站導覽', lobby: '大廳', guides: '指南', about: '關於我們', privacy: '隱私權政策', terms: '使用條款' },
+  de: { aria: 'Seitennavigation', lobby: 'Lobby', guides: 'Guides', about: 'Über uns', privacy: 'Datenschutz', terms: 'AGB' },
+  pt: { aria: 'Navegação do site', lobby: 'Lobby', guides: 'Guias', about: 'Sobre', privacy: 'Privacidade', terms: 'Termos' },
+  es: { aria: 'Navegación del sitio', lobby: 'Lobby', guides: 'Guías', about: 'Acerca de', privacy: 'Privacidad', terms: 'Términos' },
+  fr: { aria: 'Navigation du site', lobby: 'Lobby', guides: 'Guides', about: 'À propos', privacy: 'Confidentialité', terms: 'Conditions' }
+};
+
+const LANG_SWITCH_LINKS: Array<{ code: SupportedLanguage; label: string }> = [
+  { code: 'ko', label: '한국어' },
+  { code: 'en', label: 'English' },
+  { code: 'ja', label: '日本語' },
+  { code: 'zh-TW', label: '繁體中文' },
+  { code: 'de', label: 'Deutsch' },
+  { code: 'pt', label: 'Português' },
+  { code: 'es', label: 'Español' },
+  { code: 'fr', label: 'Français' }
+];
 
 function normalizeLang(raw?: string): SupportedLanguage {
   if (!raw) return 'ko';
@@ -188,13 +298,11 @@ function replaceMeta(html: string, opts: {
 
 function buildNavFooterHtml(lang: SupportedLanguage = 'ko'): string {
   const qs = lang === 'ko' ? '' : `?lang=${encodeURIComponent(lang)}`;
-  if (lang === 'en') {
-    return `<nav aria-label="Site navigation"><p><a href="/${qs}">Lobby</a> | <a href="/guides${qs}">Guides</a> | <a href="/about">About</a> | <a href="/privacy">Privacy Policy</a> | <a href="/terms">Terms</a> | <a href="/">한국어</a> | <a href="/?lang=ja">日本語</a></p></nav>`;
-  }
-  if (lang === 'ja') {
-    return `<nav aria-label="サイト案内"><p><a href="/${qs}">ロビー</a> | <a href="/guides${qs}">ガイド</a> | <a href="/about">PartyHubについて</a> | <a href="/privacy">プライバシー</a> | <a href="/terms">利用規約</a> | <a href="/">한국어</a> | <a href="/?lang=en">English</a></p></nav>`;
-  }
-  return `<nav aria-label="사이트 안내"><p><a href="/">메인 로비</a> | <a href="/guides">게임 가이드 &amp; 공략</a> | <a href="/about">PartyHub 소개</a> | <a href="/privacy">개인정보처리방침</a> | <a href="/terms">이용약관</a> | <a href="/?lang=en">English</a> | <a href="/?lang=ja">日本語</a></p></nav>`;
+  const n = NAV_LABELS[lang];
+  const langLinks = LANG_SWITCH_LINKS
+    .map(item => `<a href="${item.code === 'ko' ? '/' : `/?lang=${encodeURIComponent(item.code)}`}">${esc(item.label)}</a>`)
+    .join(' | ');
+  return `<nav aria-label="${esc(n.aria)}"><p><a href="/${qs}">${esc(n.lobby)}</a> | <a href="/guides${qs}">${esc(n.guides)}</a> | <a href="/about">${esc(n.about)}</a> | <a href="/privacy">${esc(n.privacy)}</a> | <a href="/terms">${esc(n.terms)}</a></p><p>${langLinks}</p></nav>`;
 }
 
 function sitemapAlternates(basePath: string): string {
@@ -275,25 +383,45 @@ export function buildLlmsTxt(): string {
 
 > Free, zero-install, real-time browser party game platform built specifically for Discord voice chat. Create a room in one click, share a 6-character code or link, and play ${INITIAL_GAMES.length} multiplayer games on PC or mobile.
 
-## Key Facts
-- URL (English): ${SITE_ORIGIN}/?lang=en
-- URL (Korean): ${SITE_ORIGIN}/
-- URL (Japanese): ${SITE_ORIGIN}/?lang=ja
-- Supported Languages (8): en, ko, ja, zh-TW, de, pt, es, fr (append ?lang=<code> to / or /games/<id>)
+## Key Facts (All 8 Language Homepages)
+- English: ${SITE_ORIGIN}/?lang=en
+- 한국어 (Korean): ${SITE_ORIGIN}/
+- 日本語 (Japanese): ${SITE_ORIGIN}/?lang=ja
+- 繁體中文 (Traditional Chinese): ${SITE_ORIGIN}/?lang=zh-TW
+- Deutsch (German): ${SITE_ORIGIN}/?lang=de
+- Português (Portuguese): ${SITE_ORIGIN}/?lang=pt
+- Español (Spanish): ${SITE_ORIGIN}/?lang=es
+- Français (French): ${SITE_ORIGIN}/?lang=fr
+- Supported Languages (8): ko, en, ja, zh-TW, de, pt, es, fr (append ?lang=<code> to /, /guides, or /games/<id>)
 - No download, no registration, free to play
 - Player counts: 2 to 100 depending on game
 
 ## All ${INITIAL_GAMES.length} Games
 ${gameLines}
 
-## Guides & Articles
+## Guides & Articles (${EDITORIAL_GUIDES.length} total across 8 languages)
 ${guideLines}
+
+## 한국어 요약
+PartyHub는 디스코드 음성 통화방에서 링크 하나로 바로 즐기는 ${INITIAL_GAMES.length}종 무료 실시간 웹 파티게임 플랫폼입니다. 설치·회원가입 없이 PC·모바일에서 즉시 플레이할 수 있습니다.
 
 ## 日本語概要
 PartyHubはDiscord通話でリンク1つですぐ遊べる無料ブラウザパーティーゲーム集（全${INITIAL_GAMES.length}種・インストール不要・登録不要）です。PC・スマホ対応。
 
-## 한국어 요약
-PartyHub는 디스코드 음성 통화방에서 링크 하나로 바로 즐기는 ${INITIAL_GAMES.length}종 무료 실시간 웹 파티게임 플랫폼입니다. 설치·회원가입 없이 PC·모바일에서 즉시 플레이할 수 있습니다.
+## 繁體中文簡介
+PartyHub 是專為 Discord 語音頻道打造的 ${INITIAL_GAMES.length} 款免費即時網頁派對遊戲平台。免下載、免註冊，電腦與手機分享一個連結就能立刻開玩。
+
+## Deutsche Zusammenfassung
+PartyHub bietet ${INITIAL_GAMES.length} kostenlose Echtzeit-Browser-Partyspiele für Discord-Sprachchats. Kein Download, keine Registrierung – einen Link teilen und direkt auf PC oder Smartphone spielen.
+
+## Resumo em Português
+O PartyHub reúne ${INITIAL_GAMES.length} jogos de festa gratuitos em tempo real no navegador para chamadas de voz do Discord. Sem download nem cadastro — basta compartilhar um link no PC ou celular.
+
+## Resumen en Español
+PartyHub ofrece ${INITIAL_GAMES.length} juegos de fiesta gratis en tiempo real desde el navegador para llamadas de Discord. Sin descargas ni registro: comparte un enlace en PC o móvil y juega al instante.
+
+## Résumé en Français
+PartyHub propose ${INITIAL_GAMES.length} jeux de soirée gratuits en temps réel dans le navigateur pour les vocaux Discord. Sans téléchargement ni inscription : partagez un lien sur PC ou mobile pour jouer immédiatement.
 `;
 }
 
@@ -309,8 +437,9 @@ export function renderSeoPage(indexHtml: string, reqPath: string, rawLang?: stri
       const loc = getLocalizedGame(g, lang);
       return `<li><a href="/games/${esc(g.id)}${qs}"><strong>${esc(loc.title)}</strong></a> (${esc(copy.playersSuffix(g.minPlayers, g.maxPlayers))} · ${esc(copy.minLabel(g.estimatedMinutes))}) — ${esc(loc.subtitle)}</li>`;
     }).join('\n');
-    const guideListHtml = EDITORIAL_GUIDES
-      .filter(a => !a.lang || a.lang === lang || (lang !== 'ko' && a.lang === 'en'))
+    const matchedGuides = EDITORIAL_GUIDES.filter(a => (a.lang || 'ko') === lang);
+    const homeGuides = matchedGuides.length > 0 ? matchedGuides : EDITORIAL_GUIDES.filter(a => a.lang === 'en');
+    const guideListHtml = homeGuides
       .map(a => `<li><a href="/guides/${esc(a.slug)}">${esc(a.title)}</a> — ${esc(a.subtitle)}</li>`)
       .join('\n');
 
@@ -335,9 +464,13 @@ ${buildNavFooterHtml(lang)}
 
   // 2. Guides Hub (/guides)
   if (cleanPath === '/guides') {
-    const isEn = lang !== 'ko' && lang !== 'ja';
-    const isJa = lang === 'ja';
-    const articlesHtml = EDITORIAL_GUIDES.map(a => `
+    const hub = GUIDES_HUB_COPY[lang];
+    const sortedGuides = [...EDITORIAL_GUIDES].sort((a, b) => {
+      const aMatch = (a.lang || 'ko') === lang ? 0 : 1;
+      const bMatch = (b.lang || 'ko') === lang ? 0 : 1;
+      return aMatch - bMatch;
+    });
+    const articlesHtml = sortedGuides.map(a => `
 <article>
   <h2><a href="/guides/${esc(a.slug)}">${esc(a.title)}</a></h2>
   <p>${esc(a.summary)}</p>
@@ -350,23 +483,15 @@ ${buildNavFooterHtml(lang)}
     return {
       status: 200,
       html: replaceMeta(indexHtml, {
-        title: isJa
-          ? 'Discord パーティーゲーム ガイド＆攻略 - PartyHub'
-          : isEn
-          ? 'Discord Party Game Guides & Tips - PartyHub'
-          : '디스코드 파티게임 가이드 & 공략 모음 - PartyHub',
-        description: isJa
-          ? `Discord通話で遊べる${INITIAL_GAMES.length}種のブラウザパーティーゲームのルール・攻略・おすすめガイド。`
-          : isEn
-          ? `Strategy guides, rules, and group-size recommendations for all ${INITIAL_GAMES.length} free browser party games on Discord.`
-          : '인원수별 디스코드 파티게임 추천, 아이스브레이킹 진행 팁, 라이어 게임·마피아·가짜 화가 심리전 공략, 커스텀 팩 제작 매뉴얼까지 한곳에서 확인하세요.',
+        title: hub.title,
+        description: hub.description,
         canonicalUrl: langHref('/guides', lang),
         lang,
         hreflangBasePath: '/guides',
         bodyHtml: `<main style="max-width:960px;margin:0 auto;padding:24px;color:#E2E8F0;line-height:1.7;">
-<h1>${isJa ? 'Discord パーティーゲーム ガイド' : isEn ? 'Discord Party Game Guides &amp; Tips' : '디스코드 파티게임 가이드 &amp; 공략 모음'}</h1>
+<h1>${hub.h1}</h1>
 ${articlesHtml}
-<section><h2>${isJa ? `全${INITIAL_GAMES.length}ゲーム一覧` : isEn ? `All ${INITIAL_GAMES.length} Game Guides` : `전체 ${INITIAL_GAMES.length}종 게임별 상세 규칙 사전`}</h2><ul>${gamesHtml}</ul></section>
+<section><h2>${esc(hub.allGamesHeading)}</h2><ul>${gamesHtml}</ul></section>
 ${buildNavFooterHtml(lang)}
 </main>`
       })
@@ -378,14 +503,15 @@ ${buildNavFooterHtml(lang)}
   if (guideMatch) {
     const article = getEditorialGuide(guideMatch[1]);
     if (!article) {
+      const hub = GUIDES_HUB_COPY[lang];
       return {
         status: 404,
         html: replaceMeta(indexHtml, {
-          title: '가이드를 찾을 수 없습니다 - PartyHub',
-          description: '요청하신 가이드 페이지가 존재하지 않습니다.',
-          canonicalUrl: `${SITE_ORIGIN}/guides`,
-          lang: 'ko',
-          bodyHtml: `<main style="max-width:820px;margin:0 auto;padding:40px;color:#E2E8F0;"><h1>가이드를 찾을 수 없습니다</h1><p><a href="/guides">전체 가이드 목록으로 돌아가기</a></p></main>`
+          title: `${hub.notFoundTitle} - PartyHub`,
+          description: hub.notFoundDesc,
+          canonicalUrl: langHref('/guides', lang),
+          lang,
+          bodyHtml: `<main style="max-width:820px;margin:0 auto;padding:40px;color:#E2E8F0;"><h1>${esc(hub.notFoundTitle)}</h1><p><a href="/guides${qs}">${esc(hub.backGuides)}</a></p></main>`
         })
       };
     }
@@ -433,7 +559,7 @@ ${buildNavFooterHtml(lang)}
 <p><strong>${esc(article.subtitle)}</strong></p>
 <p>${esc(article.summary)}</p>
 ${sectionsHtml}
-<section><h2>${articleLang === 'en' ? 'Related Games' : articleLang === 'ja' ? '関連ゲーム' : '관련 게임'}</h2><ul>${relatedHtml}</ul></section>
+<section><h2>${esc(GUIDES_HUB_COPY[articleLang].relatedHeading)}</h2><ul>${relatedHtml}</ul></section>
 ${buildNavFooterHtml(articleLang)}
 </article>`
       })
@@ -445,22 +571,22 @@ ${buildNavFooterHtml(articleLang)}
   if (gameMatch) {
     const baseGame = INITIAL_GAMES.find(g => g.id === gameMatch[1]);
     if (!baseGame) {
+      const notFoundLabels = GAME_PAGE_LABELS[lang];
       return {
         status: 404,
         html: replaceMeta(indexHtml, {
-          title: 'Game Not Found - PartyHub',
-          description: 'The requested game page does not exist.',
-          canonicalUrl: `${SITE_ORIGIN}/`,
+          title: `${notFoundLabels.notFoundTitle} - PartyHub`,
+          description: notFoundLabels.notFoundDesc,
+          canonicalUrl: langHref('/', lang),
           lang,
-          bodyHtml: `<main style="max-width:820px;margin:0 auto;padding:40px;color:#E2E8F0;"><h1>게임을 찾을 수 없습니다</h1><p><a href="/">PartyHub 메인 로비로 돌아가기</a></p></main>`
+          bodyHtml: `<main style="max-width:820px;margin:0 auto;padding:40px;color:#E2E8F0;"><h1>${esc(notFoundLabels.notFoundTitle)}</h1><p><a href="/${qs}">${esc(notFoundLabels.backLobby)}</a></p></main>`
         })
       };
     }
 
     const game = getLocalizedGame(baseGame, lang);
     const guide = lang === 'ko' ? GAME_GUIDES[baseGame.id] : null;
-    const labelKey = lang === 'ko' ? 'ko' : lang === 'ja' ? 'ja' : 'en';
-    const labels = GAME_PAGE_LABELS[labelKey];
+    const labels = GAME_PAGE_LABELS[lang];
     const copy = HOME_COPY[lang];
     const playersText = copy.playersSuffix(game.minPlayers, game.maxPlayers);
     const relatedHtml = getRelatedGameIds(baseGame.id, INITIAL_GAMES.map(g => g.id), 4)

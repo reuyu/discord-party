@@ -1,5 +1,6 @@
 // shared/editorialGuides.ts
 // PartyHub 오리지널 에디토리얼 가이드 (SEO 및 애드센스 게시자 콘텐츠)
+import { SupportedLanguage } from './types';
 
 export interface EditorialSection {
   heading: string;
@@ -9,7 +10,7 @@ export interface EditorialSection {
 
 export interface EditorialGuide {
   slug: string;
-  lang?: 'ko' | 'en' | 'ja';
+  lang?: SupportedLanguage;
   title: string;
   subtitle: string;
   category: string;
@@ -375,6 +376,221 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
         heading: '遊び方（10秒で開始）',
         paragraphs: [
           'discordparty.com/?lang=ja を開き、遊びたいゲームのカードを選んでニックネームを入力し「ルーム作成」を押すだけ。招待リンクをDiscordに共有して全員が準備完了したらスタートです。'
+        ]
+      }
+    ],
+    relatedGameIds: ['memory-forgers', 'high-noon-duel', 'anonymous-exposed', 'fake-artist', 'smart-mafia']
+  },
+  {
+    slug: 'discord-browser-party-games-zh-tw',
+    lang: 'zh-TW',
+    title: '21 款免費 Discord 語音網頁派對遊戲推薦（免下載免註冊）',
+    subtitle: '2 人單挑到 100 人大群聚會！分享一個連結，電腦與手機即刻一起爆笑開玩',
+    category: '繁體中文指南',
+    readMinutes: 5,
+    updatedAt: '2026-12-25',
+    summary: '在 Discord 語音頻道不知道要玩什麼嗎？PartyHub 提供 21 款專為語音聊天打造的免費即時網頁派對遊戲，涵蓋心理推理、記憶吹牛、反應對決與繪畫猜謎，免下載免註冊，一個連結就能開始。',
+    sections: [
+      {
+        heading: '為什麼網頁派對遊戲最適合 Discord 語音？',
+        paragraphs: [
+          '開語音最怕花時間下載更新或註冊帳號。只要房主建立房間，把 6 碼房號或邀請連結貼到文字頻道，電腦與手機朋友幾秒鐘就能同時加入。',
+          '每款遊戲都為即時互動設計，同步揭曉與緊湊倒數讓全場沒有冷場，自然引爆笑聲與吐槽。'
+        ],
+        bullets: [
+          '完全免費、免下載、免註冊，支援電腦與手機瀏覽器',
+          '涵蓋 2 人對決、3～8 人核心小隊與最高 100 人大型伺服器',
+          '支援繁體中文、英文、韓文、日文、德文、葡萄牙文、西班牙文、法文共 8 種語言'
+        ]
+      },
+      {
+        heading: '依人數與氣氛精選必玩遊戲',
+        paragraphs: [
+          '無論是破冰聊天、瘋狂嘴砲還是快節奏勝負，都能自由搭配打造完美語音之夜。'
+        ],
+        bullets: [
+          '心機吹牛與爆笑推理（3～12 人）：記憶篡改團：假回憶對決、偽藝術家遊紐約、誰是臥底 (Liar Game)、絕對禁忌詞生還戰',
+          '極速反應與緊張對決（2～30 人）：正午西部快槍手對決、貪食蛇大逃殺、極速連點拔河對決、單字炸彈接力',
+          '深度破冰與聊天互動（3～50 人）：極限二選一 辯論修羅場、匿名真心話告白室、故事大輪盤與大冒險、接龍故事創作社',
+          '大型伺服器同樂（最高 100 人）：即時二選一 理想盃大賽、終極生存百科問答秀、開頭字母極速猜詞'
+        ]
+      },
+      {
+        heading: '10 秒快速開房教學',
+        paragraphs: [
+          '開啟 discordparty.com/?lang=zh-TW，點選想玩的遊戲卡片，輸入暱稱後按下建立房間，將邀請連結貼進 Discord 頻道，等大家按下準備就緒即可開始。'
+        ]
+      }
+    ],
+    relatedGameIds: ['memory-forgers', 'high-noon-duel', 'anonymous-exposed', 'fake-artist', 'smart-mafia']
+  },
+  {
+    slug: 'discord-browser-partyspiele-deutsch',
+    lang: 'de',
+    title: 'Die 21 besten kostenlosen Browser-Partyspiele für Discord (Ohne Download)',
+    subtitle: 'Sofort-Multiplayer für 2 bis 100 Freunde — einen Raumlink teilen und direkt loslachen',
+    category: 'Deutscher Guide',
+    readMinutes: 5,
+    updatedAt: '2026-12-25',
+    summary: 'Ihr hängt im Discord-Sprachchat ab und wisst nicht, was ihr spielen sollt? PartyHub bietet 21 kostenlose Echtzeit-Browser-Partyspiele speziell für Voice-Chats — von Bluff- und Deduktionsspielen bis zu rasanten Reaktionsduellen, komplett ohne Download oder Konto.',
+    sections: [
+      {
+        heading: 'Warum Browser-Partyspiele auf Discord perfekt funktionieren',
+        paragraphs: [
+          'Lange Downloads oder Account-Registrierungen killen jede Partystimmung. Auf PartyHub erstellt eine Person einen Raum und postet einfach den 6-stelligen Code oder Einladungslink in den Discord-Chat — Freunde auf PC und Smartphone sind in Sekunden dabei.',
+          'Alle Spiele setzen auf gleichzeitige Enthüllungen, knackige Countdown-Timer und direkte Sprach-Interaktion, damit niemand schweigend auf seinen Zug warten muss.'
+        ],
+        bullets: [
+          '100 % kostenlos, ohne Download und ohne Registrierung auf PC & Mobilgeräten',
+          'Für 2-Spieler-Duelle, 3–8er-Gruppen und große Server bis 100 Teilnehmer',
+          'In 8 Sprachen verfügbar: Deutsch, Englisch, Koreanisch, Japanisch, Chinesisch (Trad.), Portugiesisch, Spanisch und Französisch'
+        ]
+      },
+      {
+        heading: 'Top-Empfehlungen nach Gruppengröße und Stimmung',
+        paragraphs: [
+          'Kombiniert schnelle Aufwärmspiele mit hitzigen Bluff- und Diskussionsrunden für den idealen Discord-Abend.'
+        ],
+        bullets: [
+          'Bluff & Lachen (3–12 Spieler): Erinnerungsfälscher, Ein falscher Künstler geht nach New York, Das Lügner-Spiel, Verbotenes Tabu-Wort-Überleben',
+          'Reaktion & Action (2–30 Spieler): High Noon Schnellzieh-Duell, Schlangen-Battle-Royale, Klicker-Tauziehen-Schlacht, Wort-Bomben-Party',
+          'Eisbrecher & Diskussion (3–50 Spieler): Extremes Entscheidungs-Duell, Anonyme Beichtkabine, Beichten-Roulette & Strafen, Staffel-Geschichten-Werkstatt',
+          'Große Server (bis 100 Spieler): Ultimativer Matchup-Worldcup, Überlebens-Wissens-Quizshow'
+        ]
+      },
+      {
+        heading: 'In 10 Sekunden startklar',
+        paragraphs: [
+          'Öffnet discordparty.com/?lang=de, wählt ein Spiel aus, gebt einen Spitznamen ein und klickt auf Raum erstellen. Teilt den Einladungslink in eurem Discord-Kanal und startet, sobald alle bereit sind.'
+        ]
+      }
+    ],
+    relatedGameIds: ['memory-forgers', 'high-noon-duel', 'anonymous-exposed', 'fake-artist', 'smart-mafia']
+  },
+  {
+    slug: 'melhores-jogos-de-festa-discord-portugues',
+    lang: 'pt',
+    title: '21 Melhores Jogos de Festa Grátis no Navegador para Discord (Sem Download)',
+    subtitle: 'Multiplayer instantâneo de 2 a 100 amigos — basta compartilhar um link e começar a rir',
+    category: 'Guia em Português',
+    readMinutes: 5,
+    updatedAt: '2026-12-25',
+    summary: 'Procurando o que jogar com os amigos na call do Discord sem baixar nada? O PartyHub reúne 21 jogos de festa gratuitos em tempo real no navegador, feitos para chamadas de voz — de blefe e dedução social a duelos de reflexo e desenho.',
+    sections: [
+      {
+        heading: 'Por que jogos de navegador brilham no Discord',
+        paragraphs: [
+          'Nada estraga mais a noite do que esperar downloads enormes ou criar contas novas. Um jogador cria a sala, cola o código de 6 caracteres ou o link no chat do Discord e todos entram em segundos pelo PC ou celular.',
+          'Cada partida foi desenhada para revelar respostas ao mesmo tempo, manter o ritmo rápido e incentivar muita conversa e zoeira na chamada de voz.'
+        ],
+        bullets: [
+          'Totalmente grátis, sem download e sem cadastro no PC e no celular',
+          'Do mano a mano (2 jogadores) a servidores grandes (até 100 pessoas)',
+          'Disponível em 8 idiomas: Português, Inglês, Coreano, Japonês, Chinês Tradicional, Alemão, Espanhol e Francês'
+        ]
+      },
+      {
+        heading: 'Melhores escolhas por tamanho do grupo',
+        paragraphs: [
+          'Misture jogos rápidos de reflexo com rodadas caóticas de blefe e histórias para animar qualquer call.'
+        ],
+        bullets: [
+          'Blefe e Risadas (3–12): Falsificadores de Memórias, O Falso Artista Vai a Nova York, O Jogo do Mentiroso e Sobrevivência à Palavra Tabu',
+          'Reflexo Rápido (2–30): Duelo de Saque Rápido High Noon, Arena Snake Battle Royale, Cabo de Guerra de Cliques Rápidos e Festa da Bomba de Palavras',
+          'Quebra-gelo e Debate (3–50): Debate de Escolhas Extremas, Cabine de Confissão Anônima, Roleta de Histórias & Desafios e Construtor de Histórias em Revezamento',
+          'Servidores Grandes (até 100): Copa do Mundo de Confrontos e Show de Quiz de Conhecimentos Gerais'
+        ]
+      },
+      {
+        heading: 'Como começar em 10 segundos',
+        paragraphs: [
+          'Acesse discordparty.com/?lang=pt, escolha qualquer jogo, digite seu apelido e clique em Criar Sala. Cole o link de convite no Discord e clique em Iniciar assim que todos estiverem prontos.'
+        ]
+      }
+    ],
+    relatedGameIds: ['memory-forgers', 'high-noon-duel', 'anonymous-exposed', 'fake-artist', 'smart-mafia']
+  },
+  {
+    slug: 'mejores-juegos-de-fiesta-discord-espanol',
+    lang: 'es',
+    title: 'Los 21 Mejores Juegos de Fiesta Gratis en Navegador para Discord (Sin Descargas)',
+    subtitle: 'Multijugador instantáneo para grupos de 2 a 100 amigos: comparte un enlace y empieza a reír',
+    category: 'Guía en Español',
+    readMinutes: 5,
+    updatedAt: '2026-12-25',
+    summary: '¿No sabéis a qué jugar en la llamada de Discord sin instalar nada? PartyHub ofrece 21 juegos de fiesta gratis en tiempo real desde el navegador, creados para chat de voz: desde engaño y deducción social hasta duelos de reflejos y dibujo.',
+    sections: [
+      {
+        heading: 'Por qué los juegos de navegador son ideales para Discord',
+        paragraphs: [
+          'Esperar descargas o crear cuentas apaga el ambiente al instante. Con PartyHub el anfitrión crea una sala, pega el código de 6 caracteres o enlace en Discord y todos entran en segundos desde PC o móvil.',
+          'Las rondas están pensadas para revelaciones simultáneas, cuentas atrás ágiles y conversación constante por voz, evitando silencios incómodos.'
+        ],
+        bullets: [
+          'Gratis, sin descargas ni registro en ordenador y móvil',
+          'Compatible con duelos (2 jugadores), grupos (3–8) y servidores grandes (hasta 100)',
+          'Disponible en 8 idiomas: Español, Inglés, Coreano, Japonés, Chino Tradicional, Alemán, Portugués y Francés'
+        ]
+      },
+      {
+        heading: 'Mejores juegos según el tamaño del grupo',
+        paragraphs: [
+          'Combina minijuegos de reflejos rápidos con partidas de faroleo y debate para una noche inolvidable en Discord.'
+        ],
+        bullets: [
+          'Engaño y Risas (3–12): Falsificadores de Recuerdos, Un Falso Artista va a Nueva York, El Juego del Mentiroso y Supervivencia a la Palabra Tabú',
+          'Reflejos Rápidos (2–30): Duelo al Mediodía (High Noon), Arena Snake Battle Royale, Duelo de Clics y Cuerda Rápida y Bomba de Palabras Contrarreloj',
+          'Rompehielos y Debate (3–50): Debate de Dilemas Extremos, Confesionario Anónimo, Ruleta de Anécdotas y Retos y Novela Encadenada Colectiva',
+          'Grandes Servidores (hasta 100): Mundial de Elecciones Definitivo y Show de Preguntas y Trivia de Supervivencia'
+        ]
+      },
+      {
+        heading: 'Cómo empezar en 10 segundos',
+        paragraphs: [
+          'Abre discordparty.com/?lang=es, elige un juego, escribe tu apodo y pulsa Crear Sala. Pega el enlace de invitación en tu canal de Discord y empieza en cuanto todos estén listos.'
+        ]
+      }
+    ],
+    relatedGameIds: ['memory-forgers', 'high-noon-duel', 'anonymous-exposed', 'fake-artist', 'smart-mafia']
+  },
+  {
+    slug: 'meilleurs-jeux-de-soiree-discord-francais',
+    lang: 'fr',
+    title: 'Les 21 Meilleurs Jeux de Soirée Gratuits sur Navigateur pour Discord (Sans Téléchargement)',
+    subtitle: 'Multijoueur instantané de 2 à 100 amis : partagez un lien et commencez à rire immédiatement',
+    category: 'Guide en Français',
+    readMinutes: 5,
+    updatedAt: '2026-12-25',
+    summary: 'Vous cherchez un jeu à lancer en vocal sur Discord sans rien installer ? PartyHub propose 21 jeux de soirée gratuits en temps réel dans le navigateur, pensés pour la discussion vocale : bluff, déduction sociale, duels de réflexes et dessin.',
+    sections: [
+      {
+        heading: 'Pourquoi les jeux sur navigateur brillent sur Discord',
+        paragraphs: [
+          'Plus besoin d’attendre des téléchargements ou de créer un compte. L’hôte ouvre un salon, partage le code à 6 caractères ou le lien dans Discord, et PC comme smartphones rejoignent la partie en quelques secondes.',
+          'Chaque jeu mise sur des révélations simultanées, des chronos dynamiques et une vraie interaction vocale pour que personne ne reste silencieux.'
+        ],
+        bullets: [
+          'Entièrement gratuit, sans téléchargement ni inscription sur PC et mobile',
+          'Adapté aux duels (2 joueurs), petits groupes (3–8) et grands serveurs (jusqu’à 100)',
+          'Disponible en 8 langues : Français, Anglais, Coréen, Japonais, Chinois Traditionnel, Allemand, Portugais et Espagnol'
+        ]
+      },
+      {
+        heading: 'Sélection par taille de groupe et ambiance',
+        paragraphs: [
+          'Alternez entre défis de réflexes express et jeux de bluff hilarants pour rythmer vos soirées Discord.'
+        ],
+        bullets: [
+          'Bluff et Fous Rires (3–12) : Faussaires de Souvenirs, Un Faux Artiste à New York, Le Jeu du Menteur et Survie au Mot Tabou',
+          'Réflexes Express (2–30) : Duel de Tir Express (High Noon), Snake Battle Royale Arena, Tir à la Corde de Clics Express et Passe la Bombe de Mots',
+          'Brise-glace et Débat (3–50) : Débat des Choix Impossibles, Confessions Anonymes Entre Amis, Roulette des Anecdotes & Défis et Créateur de Roman Relais',
+          'Grands Serveurs (jusqu’à 100) : Coupe du Monde des Duels et Quiz Show de Culture Générale'
+        ]
+      },
+      {
+        heading: 'Comment jouer en 10 secondes',
+        paragraphs: [
+          'Ouvrez discordparty.com/?lang=fr, choisissez un jeu, entrez votre pseudo et cliquez sur Créer un salon. Partagez le lien d’invitation sur Discord et lancez la partie dès que tout le monde est prêt.'
         ]
       }
     ],
