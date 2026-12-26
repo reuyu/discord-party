@@ -1,15 +1,39 @@
 ---
 name: partyhub-game-design
 description: >-
-  Design, evaluate, and implement new PartyHub Discord party games that
-  guarantee loud laughter, high tension, and lively voice-chat interaction.
-  Use this skill whenever proposing, building, or reviewing a new game for
-  discordparty.com.
+  Design, evaluate, and implement new PartyHub Discord party games using a
+  domain-first ideation flow that guarantees loud laughter, high tension, and
+  lively voice-chat interaction. Use this skill whenever proposing, building,
+  or reviewing a new game for discordparty.com.
 ---
 
-# PartyHub Game Design Skill (Discord Voice-First Fun Gate)
+# PartyHub Game Design Skill (Domain-First & Discord Voice-First Fun Gate)
 
-Every new game shipped on PartyHub (`discordparty.com`) MUST pass the **Discord Voice-First Fun Gate** before writing production code.
+Every new game shipped on PartyHub (`discordparty.com`) MUST start from a vivid, memorable **domain/premise** and then pass the **Discord Voice-First Fun Gate** before writing production code.
+
+## 0. 도메인 퍼스트 기획 프로세스 (Domain-First Ideation — 필수 1단계)
+
+추상적인 메커닉(예: "투표 게임", "타이밍 게임", "추리 게임")부터 떠올려 껍데기만 씌우지 않는다. **반드시 아래 2단계 순서로 기획한다.**
+
+### Step 1 — 기상천외하고 생생한 도메인(세계관·상황) 먼저 선정
+- 친구들에게 한 줄만 말해 줘도 머릿속에 웃긴 그림이 바로 그려지고, 당장 역할극·과몰입·비명이 터질 법한 **재미있고 기상천외한 상황/도메인**을 먼저 브레인스토밍해 선정한다.
+- **예시 도메인**:
+  - 바닷갈매기를 피해 바다까지 기어가야 하는 **아기 거북이의 해변 탈출**
+  - 쏟아지는 총탄과 포격 사이를 뚫고 엄폐물을 옮겨 다니며 약진하는 **전장 돌격 상황**
+  - 마감 3분 전 팀장 눈을 피해 엉뚱한 보고서를 몰래 수습해야 하는 **폭주하는 야근 사무실**
+  - 불시착한 달 기지에서 산소가 새는 파이프를 손으로 막으며 버티는 **패닉 우주정거장**
+- **좋은 도메인의 3가지 기준**:
+  1. **즉각적인 시각·코미디 훅**: 규칙 설명 없이도 "이 상황에서 뭘 하면 웃기겠구나"가 1초 만에 보인다.
+  2. **자연스러운 음성 과몰입**: `"야 갈매기 온다 엎드려!"`, `"왼쪽 엄폐! 뛴다!"` 같은 살아있는 콜과 놀림이 절로 나온다.
+  3. **독보적인 화면·썸네일 개성**: 흔한 추상 UI나 기존 파티게임과 확실히 구분되는 강렬한 정체성이 생긴다.
+
+### Step 2 — 선정된 도메인 위에 PartyHub 원칙을 얹어 메커닉 설계
+도메인이 정해지면, **그 세계관 안에서 자연스럽게 성립하는 규칙**으로 아래 **Fun Gate (3대 기준)**, **8대 인간 상호작용 축**, **오리지널리티 원칙**을 결합해 게임을 설계한다.
+- **매핑 예시 A (`바닷갈매기 vs 아기 거북이 해변 탈출`)**:
+  - *비대칭 역할 + 경쟁/견제 + 협력*: 1명은 상공에서 급강하하는 **갈매기(술래)**가 되고, 나머지는 파도까지 기어가야 하는 **아기 거북이들**이 된다. 거북이끼리 모래엄폐 타이밍을 맞춰 협력하거나 친구를 미끼로 팔아넘길 수 있고, 갈매기 유저의 급강하 페이크에 음성방에서 비명과 폭소가 터진다.
+- **매핑 예시 B (`총탄을 피해 약진하는 전장 상황`)**:
+  - *긴박한 협력/연쇄 + 거짓말/정보전 + 실수 코미디*: 전방 관측병(또는 분대원)이 탄막 타이밍·안전 엄폐물을 음성으로 브리핑하고 전원이 동시에 약진/엎드림을 선택한다. 또는 분대 안에 가짜 정보를 흘리는 **첩자**를 섞어 오판·오폭의 대참사와 해명(스포트라이트)을 유발한다.
+- **금지 패턴**: 도메인은 그럴듯한데 정작 플레이는 무언의 버튼 클릭으로 끝나거나, 기존 유명 게임 규칙에 테마만 갈아끼운 리스킨은 금지한다.
 
 ## Mandatory Fun Gate (3 Criteria — All Required)
 
