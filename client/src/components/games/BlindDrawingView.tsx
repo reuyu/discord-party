@@ -18,6 +18,12 @@ export const BlindDrawingView: React.FC<Props> = ({ room, myPlayerId }) => {
   const [lastPos, setLastPos] = useState<{ x: number; y: number } | null>(null);
   const [guessInput, setGuessInput] = useState('');
 
+  useEffect(() => {
+    setGuessInput('');
+    setIsDrawing(false);
+    setLastPos(null);
+  }, [state?.roundIndex]);
+
   // 캔버스 렌더링 (모든 참가자 화면에 drawPaths 실시간 동기화)
   useEffect(() => {
     if (!canvasRef.current || !state) return;
@@ -53,33 +59,44 @@ export const BlindDrawingView: React.FC<Props> = ({ room, myPlayerId }) => {
   const drawerPlayer = room.players.find(p => p.id === state.drawerId);
   const correctPlayer = room.players.find(p => p.id === state.correctPlayerId);
 
-  // 드로잉 이벤트 리스너
-  const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
-    if (!isDrawer || state.phase !== 'drawing') return;
-    const rect = canvasRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    setIsDrawing(true);
-    setLastPos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+  // 통합 포인터 좌표 변환 (PC 마우스 + 모바일 터치 + CSS 반응형 스케일 대응)
+  const getCanvasPoint = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return null;
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
+    return {
+      x: Math.max(0, Math.min(canvas.width, (e.clientX - rect.left) * (canvas.width / rect.width))),
+      y: Math.max(0, Math.min(canvas.height, (e.clientY - rect.top) * (canvas.height / rect.height)))
+    };
   };
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
+  const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (!isDrawer || state.phase !== 'drawing') return;
+    const pt = getCanvasPoint(e);
+    if (!pt) return;
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    setIsDrawing(true);
+    setLastPos(pt);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (!isDrawing || !isDrawer || !lastPos || state.phase !== 'drawing') return;
-    const rect = canvasRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const curX = e.clientX - rect.left;
-    const curY = e.clientY - rect.top;
+    const pt = getCanvasPoint(e);
+    if (!pt) return;
+    if (Math.hypot(pt.x - lastPos.x, pt.y - lastPos.y) < 3) return;
 
     socket.emit('game:action', {
       type: 'draw_line',
       payload: {
-        line: { fromX: lastPos.x, fromY: lastPos.y, toX: curX, toY: curY }
+        line: { fromX: Math.round(lastPos.x), fromY: Math.round(lastPos.y), toX: Math.round(pt.x), toY: Math.round(pt.y) }
       }
     });
 
-    setLastPos({ x: curX, y: curY });
+    setLastPos(pt);
   };
 
-  const handleMouseUp = () => {
+  const handlePointerUp = () => {
     if (!isDrawer) return;
     setIsDrawing(false);
     setLastPos(null);
@@ -102,9 +119,7 @@ export const BlindDrawingView: React.FC<Props> = ({ room, myPlayerId }) => {
   };
 
   const handleTimeout = () => {
-    if (isHost || isDrawer) {
-      socket.emit('game:action', { type: 'timeout_round' });
-    }
+    // Server owns drawing expiry via GameRuntime deadline.
   };
 
   const handleNextRound = () => {
@@ -116,16 +131,16 @@ export const BlindDrawingView: React.FC<Props> = ({ room, myPlayerId }) => {
   return (
     <div className="game-container" style={{ maxWidth: '850px', margin: '0 auto', padding: '20px', textAlign: 'center' }}>
       {/* 상단 라운드 정보 & 타이머 */}
-      <div className="glass-panel" style={{ padding: '16px 24px', marginBottom: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div>
-          <span className="badge-pill" style={{ background: '#0284C7', color: '#FFF' }}>
+      <div className="glass-panel" style={{ padding: '16px 20px', marginBottom: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+        <div style={{ textAlign: 'left' }}>
+          <span className="badge-pill" style={{ background: '#0284C7', color: '#FFF', whiteSpace: 'nowrap' }}>
             라운드 {(state.roundIndex || 0) + 1} / {state.totalRounds || 3}
           </span>
-          <h3 style={{ marginTop: '6px', fontSize: '1.2rem', fontWeight: 800 }}>🙈 블라인드 눈감고 드로잉</h3>
+          <h3 style={{ marginTop: '6px', fontSize: 'clamp(1rem, 3.5vw, 1.2rem)', fontWeight: 800 }}>🙈 블라인드 눈감고 드로잉</h3>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-          <div style={{ color: '#FBBF24', fontWeight: 800 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
+          <div style={{ color: '#FBBF24', fontWeight: 800, whiteSpace: 'nowrap' }}>
             내 점수: {state.scores?.[myPlayerId] || 0}점
           </div>
 
@@ -158,16 +173,21 @@ export const BlindDrawingView: React.FC<Props> = ({ room, myPlayerId }) => {
       )}
 
       {/* 드로잉 캔버스 영역 */}
-      <div className="glass-panel" style={{ padding: '16px', marginBottom: '20px', display: 'inline-block', position: 'relative', borderRadius: '20px' }}>
+      <div className="glass-panel" style={{ padding: '14px', margin: '0 auto 20px', width: '100%', maxWidth: '592px', boxSizing: 'border-box', position: 'relative', borderRadius: '20px' }}>
         <canvas
           ref={canvasRef}
           width={560}
           height={380}
-          onMouseDown={handleMouseDown}
-          onMouseMove={handleMouseMove}
-          onMouseUp={handleMouseUp}
-          onMouseLeave={handleMouseUp}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+          onPointerLeave={handlePointerUp}
           style={{
+            width: '100%',
+            height: 'auto',
+            aspectRatio: '560 / 380',
+            touchAction: 'none',
             borderRadius: '14px',
             border: '2px solid rgba(139, 92, 246, 0.4)',
             cursor: isDrawer ? 'crosshair' : 'default',
@@ -180,26 +200,24 @@ export const BlindDrawingView: React.FC<Props> = ({ room, myPlayerId }) => {
           <div
             style={{
               position: 'absolute',
-              top: '16px',
-              left: '16px',
-              right: '16px',
-              bottom: '16px',
+              inset: '14px',
               borderRadius: '14px',
               background: '#000000', // 100% 완전 암전! 선 비침 0%
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
+              padding: '16px',
               color: '#FFF',
               pointerEvents: 'none',
               zIndex: 5
             }}
           >
-            <EyeOff size={52} color="#EF4444" style={{ marginBottom: '14px', animation: 'pulse 1.5s infinite' }} />
-            <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#FFF' }}>
-              🕶️ 완전 안대 착용 중! 마우스 감각만으로 그리세요!
+            <EyeOff size={48} color="#EF4444" style={{ marginBottom: '12px', animation: 'pulse 1.5s infinite' }} />
+            <div style={{ fontSize: 'clamp(1rem, 3.8vw, 1.4rem)', fontWeight: 900, color: '#FFF' }}>
+              🕶️ 완전 안대 착용 중! 감각만으로 그리세요!
             </div>
-            <div style={{ fontSize: '0.9rem', color: '#94A3B8', marginTop: '8px' }}>
+            <div style={{ fontSize: '0.85rem', color: '#94A3B8', marginTop: '8px' }}>
               (본인 캔버스는 완벽히 차단되며, 다른 참가자들에게만 실시간으로 보입니다!)
             </div>
           </div>
@@ -222,10 +240,11 @@ export const BlindDrawingView: React.FC<Props> = ({ room, myPlayerId }) => {
                 placeholder="이 그림은 무엇일까요? 정답 입력..."
                 value={guessInput}
                 onChange={(e) => setGuessInput(e.target.value)}
+                style={{ flex: 1, minWidth: 0 }}
                 autoFocus
                 required
               />
-              <button type="submit" className="btn btn-primary" style={{ padding: '0 28px', background: '#8B5CF6', borderColor: '#8B5CF6' }}>
+              <button type="submit" className="btn btn-primary" style={{ padding: '0 22px', flexShrink: 0, whiteSpace: 'nowrap', background: '#8B5CF6', borderColor: '#8B5CF6' }}>
                 <Send size={18} />
                 <span>정답 제출</span>
               </button>
@@ -244,11 +263,15 @@ export const BlindDrawingView: React.FC<Props> = ({ room, myPlayerId }) => {
             🔑 정답: [{state.targetWord}]
           </div>
 
-          {isHost && (
+          {isHost ? (
             <button className="btn btn-primary" onClick={handleNextRound} style={{ padding: '12px 32px', background: '#8B5CF6' }}>
-              <span>다음 라운드로 이동 ➔</span>
+              <span>{(state.roundIndex || 0) + 1 >= (state.totalRounds || 3) ? '최종 결과 보기' : '다음 라운드로 이동'}</span>
               <ArrowRight size={18} />
             </button>
+          ) : (
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
+              👑 방장이 다음 라운드를 시작할 때까지 기다려주세요...
+            </p>
           )}
         </div>
       )}

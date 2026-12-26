@@ -18,9 +18,13 @@ export const ZoomQuizView: React.FC<Props> = ({ room, myPlayerId }) => {
   const [guess, setGuess] = useState('');
   const [zoomScale, setZoomScale] = useState(15); // 1500% -> 100%
   const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageError, setImageError] = useState(false);
 
   useEffect(() => {
     setImageLoaded(false);
+    setImageError(false);
+    setZoomScale(15.0);
+    setGuess('');
   }, [state?.roundIndex]);
 
   useEffect(() => {
@@ -58,9 +62,7 @@ export const ZoomQuizView: React.FC<Props> = ({ room, myPlayerId }) => {
   };
 
   const handleTimeout = () => {
-    if (isHost && state.phase === 'zooming') {
-      socket.emit('game:action', { type: 'timeout_zoom' });
-    }
+    // Server owns zoom expiry via GameRuntime deadline.
   };
 
   const handleNextItem = () => {
@@ -72,16 +74,16 @@ export const ZoomQuizView: React.FC<Props> = ({ room, myPlayerId }) => {
   return (
     <div className="game-container" style={{ maxWidth: '850px', margin: '0 auto', padding: '20px', textAlign: 'center' }}>
       {/* 상단 라운드 정보 & 타이머 */}
-      <div className="glass-panel" style={{ padding: '16px 24px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div>
-          <span className="badge-pill" style={{ background: '#06B6D4', color: '#FFF' }}>
+      <div className="glass-panel" style={{ padding: '16px 20px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+        <div style={{ textAlign: 'left' }}>
+          <span className="badge-pill" style={{ background: '#06B6D4', color: '#FFF', whiteSpace: 'nowrap' }}>
             {t('inGameQuestion', { current: state.roundIndex + 1, total: state.totalRounds })}
           </span>
-          <h3 style={{ marginTop: '6px', fontSize: '1.15rem', fontWeight: 800 }}>🔍 {t('zoomQuiz') || 'Zoom Quiz'}</h3>
+          <h3 style={{ marginTop: '6px', fontSize: 'clamp(1rem, 3.5vw, 1.15rem)', fontWeight: 800 }}>🔍 {t('zoomQuiz') || 'Zoom Quiz'}</h3>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-          <div style={{ color: '#FBBF24', fontWeight: 700 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
+          <div style={{ color: '#FBBF24', fontWeight: 700, whiteSpace: 'nowrap' }}>
             {t('inGameScore', { score: state.scores?.[myPlayerId] || 0 })}
           </div>
 
@@ -96,11 +98,11 @@ export const ZoomQuizView: React.FC<Props> = ({ room, myPlayerId }) => {
       </div>
 
       {/* 줌아웃 캔버스 영역 (초근접 1500% 줌 및 로드 전 차단막) */}
-      <div className="glass-panel" style={{ padding: '20px', marginBottom: '20px', overflow: 'hidden', position: 'relative' }}>
+      <div className="glass-panel" style={{ padding: '16px', marginBottom: '20px', overflow: 'hidden', position: 'relative' }}>
         <div
           style={{
             width: '100%',
-            height: '420px',
+            height: 'clamp(220px, 45vh, 420px)',
             borderRadius: '16px',
             overflow: 'hidden',
             position: 'relative',
@@ -108,27 +110,34 @@ export const ZoomQuizView: React.FC<Props> = ({ room, myPlayerId }) => {
           }}
         >
           {/* 이미지 로딩 중 검은 가림막 오버레이 (전체 사진 깜빡임 100% 차단) */}
-          {!imageLoaded && (
+          {!imageLoaded && !imageError && (
             <div style={{ position: 'absolute', inset: 0, background: '#0B0E14', zIndex: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#64748B', fontWeight: 700 }}>
               <span>{t('zoomLoadingImage')}</span>
             </div>
           )}
 
-          <img
-            src={currentItem?.image}
-            alt="Quiz item"
-            onLoad={() => setImageLoaded(true)}
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              transform: `scale(${zoomScale})`,
-              transformOrigin: `${currentItem?.focusX || 50}% ${currentItem?.focusY || 50}%`,
-              transition: state.phase === 'reveal' ? 'transform 0.5s ease' : 'none',
-              filter: state.phase === 'reveal' ? 'none' : 'contrast(1.15)',
-              opacity: imageLoaded ? 1 : 0
-            }}
-          />
+          {imageError ? (
+            <div style={{ position: 'absolute', inset: 0, background: '#0B0E14', zIndex: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FCA5A5', fontWeight: 700, padding: '16px' }}>
+              <span>⚠️ 이미지를 불러오지 못했습니다. 다음 문제로 넘어가 주세요.</span>
+            </div>
+          ) : (
+            <img
+              src={currentItem?.image}
+              alt="Quiz item"
+              onLoad={() => setImageLoaded(true)}
+              onError={() => { setImageError(true); setImageLoaded(true); }}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                transform: `scale(${zoomScale})`,
+                transformOrigin: `${currentItem?.focusX ?? 50}% ${currentItem?.focusY ?? 50}%`,
+                transition: state.phase === 'reveal' ? 'transform 0.5s ease' : 'none',
+                filter: state.phase === 'reveal' ? 'none' : 'contrast(1.15)',
+                opacity: imageLoaded ? 1 : 0
+              }}
+            />
+          )}
 
           {/* 줌 배율 HUD */}
           <div
@@ -160,7 +169,7 @@ export const ZoomQuizView: React.FC<Props> = ({ room, myPlayerId }) => {
               <span>{t('inGameCorrect')} {t('inGameWaiting')}</span>
             </div>
           ) : (
-            <form onSubmit={handleGuessSubmit} style={{ maxWidth: '640px', margin: '0 auto', display: 'flex', gap: '10px' }}>
+            <form onSubmit={handleGuessSubmit} style={{ maxWidth: '640px', margin: '0 auto', display: 'flex', gap: '8px' }}>
               <input
                 type="text"
                 className="input-field"
@@ -169,9 +178,9 @@ export const ZoomQuizView: React.FC<Props> = ({ room, myPlayerId }) => {
                 onChange={(e) => setGuess(e.target.value)}
                 autoFocus
                 required
-                style={{ flex: 1, padding: '14px 18px', fontSize: '1.05rem' }}
+                style={{ flex: 1, minWidth: 0, padding: '14px 16px', fontSize: '1.05rem' }}
               />
-              <button type="submit" className="btn btn-primary" style={{ padding: '0 28px', background: '#06B6D4', borderColor: '#06B6D4', fontSize: '1rem', fontWeight: 700 }}>
+              <button type="submit" className="btn btn-primary" style={{ padding: '0 22px', flexShrink: 0, whiteSpace: 'nowrap', background: '#06B6D4', borderColor: '#06B6D4', fontSize: '1rem', fontWeight: 700 }}>
                 <Send size={18} />
                 <span>{t('inGameSubmit')}</span>
               </button>
@@ -196,11 +205,15 @@ export const ZoomQuizView: React.FC<Props> = ({ room, myPlayerId }) => {
             🎉 <span style={{ color: '#FDE047' }}>[{currentItem?.answer}]</span>
           </h2>
 
-          {isHost && (
+          {isHost ? (
             <button className="btn btn-primary" onClick={handleNextItem} style={{ padding: '12px 32px', background: '#06B6D4', borderColor: '#06B6D4' }}>
-              <span>{t('inGameNext')}</span>
+              <span>{state.roundIndex + 1 >= state.totalRounds ? '최종 결과 보기' : t('inGameNext')}</span>
               <ArrowRight size={18} />
             </button>
+          ) : (
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
+              👑 방장이 다음 문제로 이동하기를 기다리는 중...
+            </p>
           )}
         </div>
       )}

@@ -7,7 +7,8 @@ import { REAL_DEFAULT_PACKS } from '../../../shared/defaultPacks';
 export class ZoomQuizEngine extends BaseEngine {
   onStart(room: Room, customPackData?: any): any {
     const defaultData = REAL_DEFAULT_PACKS['zoom-quiz']?.[0]?.data || [];
-    const items = customPackData?.length ? customPackData : defaultData;
+    const rawItems = Array.isArray(customPackData) && customPackData.length > 0 ? customPackData : defaultData;
+    const items = rawItems.length > 0 ? rawItems : [{ id: 1, answer: '사과', aliases: ['apple'], image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=800&auto=format&fit=crop&q=80', focusX: 50, focusY: 50 }];
 
     // 문제 순서 무작위 셔플
     const shuffledItems = [...items].sort(() => Math.random() - 0.5);
@@ -99,6 +100,10 @@ export class ZoomQuizEngine extends BaseEngine {
   }
 
   onPlayerLeave(room: Room, playerId: string, io: Server): void {
+    const state = room.gameState;
+    if (state && state.phase === 'zooming' && state.correctPlayers.length >= room.players.length) {
+      state.phase = 'reveal';
+    }
     this.broadcastState(room, io);
   }
 }

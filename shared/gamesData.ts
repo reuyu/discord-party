@@ -337,7 +337,7 @@ export const INITIAL_GAMES: GameInfo[] = [
   {
     id: 'zoom-quiz',
     title: '🔍 줌아웃 이미지 퀴즈',
-    subtitle: '500% 초근접 확대에서 서서히 축소되는 사진',
+    subtitle: '1500% 초근접 확대에서 서서히 축소되는 사진',
     description: '극도로 확대된 이미지의 일부분이 서서히 줌아웃됩니다. 형태를 가장 먼저 알아채고 스피드 정답을 맞히세요!',
     thumbnail: '/images/games/zoom-quiz.webp',
     minPlayers: 2,
@@ -351,9 +351,9 @@ export const INITIAL_GAMES: GameInfo[] = [
     hasCustomPack: true,
     accentColor: '#06B6D4',
     rulesOverview: [
-      '500% 초근접 확대한 이미지의 일부분에서 시작합니다.',
+      '1500% 초근접 확대한 이미지의 일부분에서 시작합니다.',
       '15초 동안 서서히 줌아웃되며 일찍 맞힐수록 높은 점수를 얻습니다.',
-      '무작위 도배 방지를 위해 오답 입력 시 2초 쿨타임이 적용됩니다.'
+      '먼저 맞힐수록 순위 및 남은 시간 보너스 점수를 획득합니다.'
     ],
     defaultSettings: { rounds: 10, timeLimitSec: 15 }
   },

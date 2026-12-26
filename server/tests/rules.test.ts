@@ -295,11 +295,12 @@ try {
     const roles = sm.gameState.roles;
     const mafiaId = Object.keys(roles).find(id => roles[id] === 'mafia')!;
     const doctorId = Object.keys(roles).find(id => roles[id] === 'doctor')!;
-    act(sm, mafiaId, 'mafia_kill', { targetId: 'p0' });
-    act(sm, doctorId, 'doctor_heal', { targetId: 'p1' });
+    const victimId = Object.keys(roles).find(id => id !== mafiaId && id !== doctorId)!;
+    act(sm, mafiaId, 'mafia_kill', { targetId: victimId });
+    act(sm, doctorId, 'doctor_heal', { targetId: doctorId });
     assert.equal(publicState(sm, doctorId).nightActions.mafiaTarget, undefined);
     assert.equal(publicState(sm, mafiaId).nightActions.doctorTarget, undefined);
-    assert.equal(publicState(sm, mafiaId).nightActions.mafiaTarget, 'p0');
+    assert.equal(publicState(sm, mafiaId).nightActions.mafiaTarget, victimId);
     now += 30000; advanceClock(sm, io);
     act(sm, 'p0', 'start_vote_trial');
     // Force a 2-2 tie in trial voting
@@ -311,6 +312,30 @@ try {
     assert.equal(sm.gameState.phase, 'day_result');
     assert.equal(sm.gameState.trialTie, true);
     assert.equal(sm.gameState.trialTarget, null);
+  });
+  test('Day 5 fixes: zoom-quiz empty fallback & leave reveal, blind-drawing empty guess & draw cap & timeout', () => {
+    const zq = room('zoom-quiz', 3, 2, []);
+    assert.ok(zq.gameState.items.length >= 24);
+    assert.ok(zq.gameState.currentItem && typeof zq.gameState.currentItem.answer === 'string');
+    const ans = zq.gameState.currentItem.answer;
+    act(zq, 'p0', 'submit_answer', { answer: ans });
+    act(zq, 'p1', 'submit_answer', { answer: ans });
+    assert.equal(zq.gameState.phase, 'zooming');
+    leave(zq, 'p2');
+    assert.equal(zq.gameState.phase, 'reveal');
+
+    const bd = room('blind-drawing', 3, 2, ['사과']);
+    act(bd, 'p1', 'submit_guess', { guess: '   ' });
+    assert.equal(bd.gameState.phase, 'drawing');
+    act(bd, bd.gameState.drawerId, 'draw_line', { line: { fromX: NaN, fromY: 0, toX: 10, toY: 10 } });
+    assert.equal(bd.gameState.drawPaths.length, 0);
+    for (let i = 0; i < 2005; i++) bd.gameState.drawPaths.push({ fromX: 0, fromY: 0, toX: 1, toY: 1 });
+    act(bd, bd.gameState.drawerId, 'draw_line', { line: { fromX: 0, fromY: 0, toX: 5, toY: 5 } });
+    assert.equal(bd.gameState.drawPaths.length, 2005); // blocked once >= 2000
+    now += 45000;
+    advanceClock(bd, io);
+    assert.equal(bd.gameState.phase, 'round_result');
+    assert.equal(bd.gameState.correctPlayerId, null);
   });
   console.log(`${passed} rule suites passed.`);
 } finally { Date.now = originalNow; }

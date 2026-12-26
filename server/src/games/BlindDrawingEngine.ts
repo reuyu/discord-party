@@ -42,11 +42,16 @@ export class BlindDrawingEngine extends BaseEngine {
     const state = room.gameState;
     if (!state) return;
 
-    // 1. 드로잉 선분 추가 (출제자 -> 전체 브로드캐스트)
+    // 1. 드로잉 선분 추가 (출제자 -> 전체 브로드캐스트, 최대 2000 선분 제한)
     if (action.type === 'draw_line' && playerId === state.drawerId && state.phase === 'drawing') {
       const line = action.payload.line;
-      if (line) {
-        state.drawPaths.push(line);
+      if (
+        line &&
+        Number.isFinite(line.fromX) && Number.isFinite(line.fromY) &&
+        Number.isFinite(line.toX) && Number.isFinite(line.toY) &&
+        state.drawPaths.length < 2000
+      ) {
+        state.drawPaths.push({ fromX: line.fromX, fromY: line.fromY, toX: line.toX, toY: line.toY });
         this.broadcastState(room, io);
       }
       return;
@@ -63,6 +68,7 @@ export class BlindDrawingEngine extends BaseEngine {
     if (action.type === 'submit_guess' && playerId !== state.drawerId && state.phase === 'drawing') {
       const guess = (action.payload.guess || '').trim().toLowerCase().replace(/\s+/g, '');
       const target = (state.targetWord || '').trim().toLowerCase().replace(/\s+/g, '');
+      if (!guess) return;
 
       if (guess === target) {
         state.correctPlayerId = playerId;

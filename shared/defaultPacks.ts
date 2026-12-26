@@ -647,7 +647,7 @@ export const REAL_DEFAULT_PACKS: Record<string, CustomPack[]> = {
       description: '극단적으로 줌인된 일부분을 보고 무엇인지 빠르게 맞혀보세요!',
       author: 'PartyHub 공식',
       tags: ['사물', '랜드마크', '초근접', '고화질'],
-      itemCount: 25,
+      itemCount: 24,
       isPublic: true,
       likes: 0,
       createdAt: 1700000000000,
@@ -675,8 +675,7 @@ export const REAL_DEFAULT_PACKS: Record<string, CustomPack[]> = {
         { id: 21, answer: '수박', aliases: ['워터멜론'], image: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=800&auto=format&fit=crop&q=80', focusX: 50, focusY: 50 },
         { id: 22, answer: '시계', aliases: ['손목시계', '워치'], image: 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=800&auto=format&fit=crop&q=80', focusX: 50, focusY: 50 },
         { id: 23, answer: '스마트폰', aliases: ['핸드폰', '아이폰', '갤럭시'], image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800&auto=format&fit=crop&q=80', focusX: 50, focusY: 50 },
-        { id: 24, answer: '헤드폰', aliases: ['헤드셋', '이어폰'], image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80', focusX: 50, focusY: 50 },
-        { id: 25, answer: '피아노', aliases: ['건반'], image: 'https://images.unsplash.com/photo-1520523839898-507125cd53c1?w=800&auto=format&fit=crop&q=80', focusX: 50, focusY: 50 }
+        { id: 24, answer: '헤드폰', aliases: ['헤드셋', '이어폰'], image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80', focusX: 50, focusY: 50 }
       ]
     }
   ],

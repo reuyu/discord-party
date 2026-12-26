@@ -1,5 +1,5 @@
 // client/src/components/games/BombPartyView.tsx
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Room } from '../../../../shared/types';
 import { socket } from '../../socket';
 import { CountdownTimer } from '../common/CountdownTimer';
@@ -15,11 +15,23 @@ export const BombPartyView: React.FC<Props> = ({ room, myPlayerId }) => {
   const state = room.gameState;
   const [wordInput, setWordInput] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const prevEliminatedCount = useRef<number>(0);
+
+  useEffect(() => {
+    setWordInput('');
+  }, [state?.currentHolderId]);
+
+  useEffect(() => {
+    const elimCount = state?.eliminatedPlayers?.length || 0;
+    if (elimCount > prevEliminatedCount.current) {
+      sounds.playExplosion();
+    }
+    prevEliminatedCount.current = elimCount;
+  }, [state?.eliminatedPlayers?.length]);
 
   if (!state) return null;
 
   const isHolder = state.currentHolderId === myPlayerId;
-  const isHost = room.hostId === myPlayerId;
   const currentHolder = room.players.find(p => p.id === state.currentHolderId);
   const myLives = state.lives?.[myPlayerId] || 0;
   const isAlive = myLives > 0;
@@ -60,10 +72,7 @@ export const BombPartyView: React.FC<Props> = ({ room, myPlayerId }) => {
   };
 
   const handleTimeout = () => {
-    if (isHost) {
-      sounds.playExplosion();
-      socket.emit('game:action', { type: 'explode_bomb' });
-    }
+    // Server owns bomb expiry via GameRuntime deadline.
   };
 
   const handleChallengeWord = () => {
@@ -74,23 +83,23 @@ export const BombPartyView: React.FC<Props> = ({ room, myPlayerId }) => {
   return (
     <div className="game-container" style={{ maxWidth: '850px', margin: '0 auto', padding: '20px', textAlign: 'center' }}>
       {/* 상단 생존자 현황 및 타이머 */}
-      <div className="glass-panel" style={{ padding: '16px 24px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div>
-          <span className="badge-pill" style={{ background: '#EF4444', color: '#FFF' }}>
+      <div className="glass-panel" style={{ padding: '16px 20px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+        <div style={{ textAlign: 'left' }}>
+          <span className="badge-pill" style={{ background: '#EF4444', color: '#FFF', whiteSpace: 'nowrap' }}>
             생존: {state.alivePlayers?.length}명 / 탈락: {state.eliminatedPlayers?.length || 0}명
           </span>
-          <h3 style={{ marginTop: '6px', fontSize: '1.15rem', fontWeight: 800 }}>💣 폭탄 돌리기 단어 폭파 배틀</h3>
+          <h3 style={{ marginTop: '6px', fontSize: 'clamp(1rem, 3.5vw, 1.15rem)', fontWeight: 800 }}>💣 폭탄 돌리기 단어 폭파 배틀</h3>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <span style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>내 상태:</span>
+            <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', whiteSpace: 'nowrap' }}>내 상태:</span>
             {isAlive ? (
-              <span className="badge-pill" style={{ background: '#10B981', color: '#FFF' }}>
+              <span className="badge-pill" style={{ background: '#10B981', color: '#FFF', whiteSpace: 'nowrap' }}>
                 <Heart size={14} fill="#FFF" /> 목숨 1개 생존
               </span>
             ) : (
-              <span className="badge-pill" style={{ background: '#475569', color: '#FFF' }}>
+              <span className="badge-pill" style={{ background: '#475569', color: '#FFF', whiteSpace: 'nowrap' }}>
                 <Skull size={14} /> 탈락 (관전중)
               </span>
             )}
@@ -140,10 +149,11 @@ export const BombPartyView: React.FC<Props> = ({ room, myPlayerId }) => {
               placeholder={`'${state.currentSyllable}' 글자가 들어간 단어 입력...`}
               value={wordInput}
               onChange={(e) => setWordInput(e.target.value)}
+              style={{ flex: 1, minWidth: 0 }}
               autoFocus
               required
             />
-            <button type="submit" className="btn btn-primary" style={{ padding: '0 24px', background: '#EF4444', borderColor: '#EF4444' }}>
+            <button type="submit" className="btn btn-primary" style={{ padding: '0 20px', flexShrink: 0, whiteSpace: 'nowrap', background: '#EF4444', borderColor: '#EF4444' }}>
               <Send size={18} />
               <span>패스!</span>
             </button>
@@ -161,7 +171,7 @@ export const BombPartyView: React.FC<Props> = ({ room, myPlayerId }) => {
 
       {/* 억지 단어 이의제기 (신고) 배너 */}
       {state.lastWord && (
-        <div className="glass-panel" style={{ padding: '16px 20px', marginBottom: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(245, 158, 11, 0.1)', borderColor: 'rgba(245, 158, 11, 0.3)' }}>
+        <div className="glass-panel" style={{ padding: '16px 20px', marginBottom: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', background: 'rgba(245, 158, 11, 0.1)', borderColor: 'rgba(245, 158, 11, 0.3)' }}>
           <div style={{ textAlign: 'left' }}>
             <span style={{ fontSize: '0.8rem', color: '#FDE68A' }}>방금 통과된 단어:</span>
             <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#FFF' }}>
