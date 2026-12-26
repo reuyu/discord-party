@@ -129,7 +129,7 @@ export const BlindDrawingView: React.FC<Props> = ({ room, myPlayerId }) => {
   };
 
   return (
-    <div className="game-container" style={{ maxWidth: '850px', margin: '0 auto', padding: '20px', textAlign: 'center' }}>
+    <div className="game-container" style={{ maxWidth: '850px', width: '100%', boxSizing: 'border-box', margin: '0 auto', padding: '12px', textAlign: 'center' }}>
       {/* 상단 라운드 정보 & 타이머 */}
       <div className="glass-panel" style={{ padding: '16px 20px', marginBottom: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
         <div style={{ textAlign: 'left' }}>
@@ -166,8 +166,10 @@ export const BlindDrawingView: React.FC<Props> = ({ room, myPlayerId }) => {
         </div>
       ) : (
         <div className="glass-panel" style={{ padding: '14px', marginBottom: '16px', background: 'rgba(99,102,241,0.2)', borderColor: '#6366F1' }}>
-          <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#A5B4FC' }}>
-            🎨 [{drawerPlayer?.name}] 님이 눈을 감고 그림을 그리고 있습니다! 무엇인지 맞혀보세요!
+          <div style={{ fontSize: 'clamp(0.92rem, 3.2vw, 1.05rem)', fontWeight: 800, color: '#A5B4FC' }}>
+            {state.phase === 'drawing'
+              ? `🎨 [${drawerPlayer?.name}] 님이 눈을 감고 그림을 그리고 있습니다! 무엇인지 맞혀보세요!`
+              : `🎨 [${drawerPlayer?.name}] 님이 그린 블라인드 작품`}
           </div>
         </div>
       )}
@@ -233,19 +235,19 @@ export const BlindDrawingView: React.FC<Props> = ({ room, myPlayerId }) => {
               <span>캔버스 전체 지우기</span>
             </button>
           ) : (
-            <form onSubmit={handleGuessSubmit} style={{ maxWidth: '480px', margin: '0 auto', display: 'flex', gap: '8px' }}>
+            <form onSubmit={handleGuessSubmit} style={{ maxWidth: '480px', width: '100%', boxSizing: 'border-box', margin: '0 auto', display: 'flex', gap: '8px' }}>
               <input
                 type="text"
                 className="input-field"
-                placeholder="이 그림은 무엇일까요? 정답 입력..."
+                placeholder="정답 입력..."
                 value={guessInput}
                 onChange={(e) => setGuessInput(e.target.value)}
-                style={{ flex: 1, minWidth: 0 }}
+                style={{ flex: 1, minWidth: 0, width: '100%', boxSizing: 'border-box' }}
                 autoFocus
                 required
               />
-              <button type="submit" className="btn btn-primary" style={{ padding: '0 22px', flexShrink: 0, whiteSpace: 'nowrap', background: '#8B5CF6', borderColor: '#8B5CF6' }}>
-                <Send size={18} />
+              <button type="submit" className="btn btn-primary" style={{ padding: '0 16px', flexShrink: 0, whiteSpace: 'nowrap', background: '#8B5CF6', borderColor: '#8B5CF6' }}>
+                <Send size={16} />
                 <span>정답 제출</span>
               </button>
             </form>

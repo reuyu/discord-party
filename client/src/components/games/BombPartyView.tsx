@@ -15,11 +15,26 @@ export const BombPartyView: React.FC<Props> = ({ room, myPlayerId }) => {
   const state = room.gameState;
   const [wordInput, setWordInput] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const errorTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const prevEliminatedCount = useRef<number>(0);
+
+  const showError = (msg: string) => {
+    if (errorTimerRef.current) clearTimeout(errorTimerRef.current);
+    setErrorMsg(msg);
+    errorTimerRef.current = setTimeout(() => setErrorMsg(null), 2000);
+  };
 
   useEffect(() => {
     setWordInput('');
+    if (errorTimerRef.current) clearTimeout(errorTimerRef.current);
+    setErrorMsg(null);
   }, [state?.currentHolderId]);
+
+  useEffect(() => {
+    return () => {
+      if (errorTimerRef.current) clearTimeout(errorTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     const elimCount = state?.eliminatedPlayers?.length || 0;
@@ -44,25 +59,24 @@ export const BombPartyView: React.FC<Props> = ({ room, myPlayerId }) => {
     const trimmed = wordInput.trim();
     if (trimmed.length < 2) {
       sounds.playWrong();
-      setErrorMsg('⚠️ 2글자 이상의 단어를 입력해주세요!');
-      setTimeout(() => setErrorMsg(null), 2000);
+      showError('⚠️ 2글자 이상의 단어를 입력해주세요!');
       return;
     }
 
     if (!trimmed.includes(state.currentSyllable)) {
       sounds.playWrong();
-      setErrorMsg(`⚠️ 반드시 제시된 글자 [${state.currentSyllable}]를 포함해야 합니다!`);
-      setTimeout(() => setErrorMsg(null), 2000);
+      showError(`⚠️ 반드시 제시된 글자 [${state.currentSyllable}]를 포함해야 합니다!`);
       return;
     }
 
     if (state.usedWords?.includes(trimmed)) {
       sounds.playWrong();
-      setErrorMsg('⚠️ 이미 이번 판에 사용된 단어입니다!');
-      setTimeout(() => setErrorMsg(null), 2000);
+      showError('⚠️ 이미 이번 판에 사용된 단어입니다!');
       return;
     }
 
+    if (errorTimerRef.current) clearTimeout(errorTimerRef.current);
+    setErrorMsg(null);
     sounds.playCorrect();
     socket.emit('game:action', {
       type: 'submit_word',
@@ -81,7 +95,7 @@ export const BombPartyView: React.FC<Props> = ({ room, myPlayerId }) => {
   };
 
   return (
-    <div className="game-container" style={{ maxWidth: '850px', margin: '0 auto', padding: '20px', textAlign: 'center' }}>
+    <div className="game-container" style={{ maxWidth: '850px', width: '100%', boxSizing: 'border-box', margin: '0 auto', padding: '12px', textAlign: 'center' }}>
       {/* 상단 생존자 현황 및 타이머 */}
       <div className="glass-panel" style={{ padding: '16px 20px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
         <div style={{ textAlign: 'left' }}>
@@ -148,8 +162,9 @@ export const BombPartyView: React.FC<Props> = ({ room, myPlayerId }) => {
               className="input-field"
               placeholder={`'${state.currentSyllable}' 글자가 들어간 단어 입력...`}
               value={wordInput}
+              maxLength={40}
               onChange={(e) => setWordInput(e.target.value)}
-              style={{ flex: 1, minWidth: 0 }}
+              style={{ flex: 1, minWidth: 0, width: '100%' }}
               autoFocus
               required
             />
@@ -172,9 +187,9 @@ export const BombPartyView: React.FC<Props> = ({ room, myPlayerId }) => {
       {/* 억지 단어 이의제기 (신고) 배너 */}
       {state.lastWord && (
         <div className="glass-panel" style={{ padding: '16px 20px', marginBottom: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', background: 'rgba(245, 158, 11, 0.1)', borderColor: 'rgba(245, 158, 11, 0.3)' }}>
-          <div style={{ textAlign: 'left' }}>
+          <div style={{ textAlign: 'left', minWidth: 0, flex: 1 }}>
             <span style={{ fontSize: '0.8rem', color: '#FDE68A' }}>방금 통과된 단어:</span>
-            <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#FFF' }}>
+            <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#FFF', overflowWrap: 'anywhere', wordBreak: 'break-word' }}>
               "{state.lastWord}" <span style={{ fontSize: '0.85rem', color: '#A5B4FC' }}>({lastSubmitter?.name} 제출)</span>
             </div>
           </div>

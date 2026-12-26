@@ -48,7 +48,7 @@ export class BombPartyEngine extends BaseEngine {
     // 1. 단어 제출 (현재 폭탄 소지자만)
     if (action.type === 'submit_word' && playerId === state.currentHolderId) {
       const word = (action.payload.word || '').trim();
-      if (word.length < 2) return;
+      if (word.length < 2 || word.length > 40) return;
 
       // 글자 포함 여부 및 중복 검사
       if (!word.includes(state.currentSyllable)) return;
@@ -77,6 +77,8 @@ export class BombPartyEngine extends BaseEngine {
         const punishedId = state.lastWordSubmitterId;
         state.lives[punishedId] = 0;
         state.challengeVotes = [];
+        state.lastWord = '';
+        state.lastWordSubmitterId = '';
         this.eliminatePlayer(room, punishedId, io);
         return;
       }

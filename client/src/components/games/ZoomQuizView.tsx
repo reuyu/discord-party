@@ -6,6 +6,7 @@ import { CountdownTimer } from '../common/CountdownTimer';
 import { sounds } from '../../utils/audio';
 import { Send, CheckCircle2, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { getLocalizedGame } from '../../../../shared/gamesData';
 
 interface Props {
   room: Room;
@@ -13,7 +14,7 @@ interface Props {
 }
 
 export const ZoomQuizView: React.FC<Props> = ({ room, myPlayerId }) => {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const state = room.gameState;
   const [guess, setGuess] = useState('');
   const [zoomScale, setZoomScale] = useState(15); // 1500% -> 100%
@@ -79,7 +80,7 @@ export const ZoomQuizView: React.FC<Props> = ({ room, myPlayerId }) => {
           <span className="badge-pill" style={{ background: '#06B6D4', color: '#FFF', whiteSpace: 'nowrap' }}>
             {t('inGameQuestion', { current: state.roundIndex + 1, total: state.totalRounds })}
           </span>
-          <h3 style={{ marginTop: '6px', fontSize: 'clamp(1rem, 3.5vw, 1.15rem)', fontWeight: 800 }}>🔍 {t('zoomQuiz') || 'Zoom Quiz'}</h3>
+          <h3 style={{ marginTop: '6px', fontSize: 'clamp(1rem, 3.5vw, 1.15rem)', fontWeight: 800 }}>{getLocalizedGame(room.gameInfo, language).title}</h3>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>

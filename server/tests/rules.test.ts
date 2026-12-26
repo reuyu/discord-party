@@ -336,6 +336,18 @@ try {
     advanceClock(bd, io);
     assert.equal(bd.gameState.phase, 'round_result');
     assert.equal(bd.gameState.correctPlayerId, null);
+
+    const bp = room('bomb-party', 3);
+    const syl = bp.gameState.currentSyllable;
+    act(bp, 'p0', 'submit_word', { word: syl.repeat(45) });
+    assert.equal(bp.gameState.currentHolderId, 'p0'); // >40 chars rejected
+    act(bp, 'p0', 'submit_word', { word: `${syl}방` });
+    assert.equal(bp.gameState.currentHolderId, 'p1');
+    act(bp, 'p1', 'challenge_word');
+    act(bp, 'p2', 'challenge_word');
+    assert.equal(bp.gameState.lives.p0, 0);
+    assert.equal(bp.gameState.lastWord, '');
+    assert.equal(bp.gameState.lastWordSubmitterId, '');
   });
   console.log(`${passed} rule suites passed.`);
 } finally { Date.now = originalNow; }

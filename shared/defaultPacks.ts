@@ -643,7 +643,7 @@ export const REAL_DEFAULT_PACKS: Record<string, CustomPack[]> = {
     {
       id: 'zoom_daily_objects',
       gameId: 'zoom-quiz',
-      title: '🔍 [공식] 초근접 줌아웃 사물 & 랜드마크 퀴즈 팩 (25선)',
+      title: '🔍 [공식] 초근접 줌아웃 사물 & 랜드마크 퀴즈 팩 (24선)',
       description: '극단적으로 줌인된 일부분을 보고 무엇인지 빠르게 맞혀보세요!',
       author: 'PartyHub 공식',
       tags: ['사물', '랜드마크', '초근접', '고화질'],
